@@ -8,6 +8,7 @@ const GameState = GameManager.GameState
 func _ready() -> void:
 	resume_button.pressed.connect(_on_resume)
 	main_menu_button.pressed.connect(_on_main_menu)
+	
 	resume_button.grab_focus()
 
 

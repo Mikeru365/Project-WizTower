@@ -43,10 +43,6 @@ focus_mode = 2
 layout_mode = 2
 text = "Wróć do gry"
 
-[node name="OptionsButton" type="Button" parent="VBoxContainer" unique_id=1180052457]
-layout_mode = 2
-text = "Opcje"
-
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=1496334371]
 layout_mode = 2
 text = "Menu główne"
