@@ -43,7 +43,7 @@ func change_state( new_state: GameState ) -> void:
 			get_tree().change_scene_to_file( game_over_scene )
 			
 			
-#Restart HP
+#HP Restart
 #func start_new_game() -> void:
 #	if PlayerManager and PlayerManager.player:
 #		PlayerManager.player.hp = PlayerManager.player.max_hp
