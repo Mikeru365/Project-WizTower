@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b1vcfolyqgyt8"]
+
+[ext_resource type="Script" uid="uid://bsgi3cf37uecu" path="res://Menus/Scripts/pause_menu.gd" id="1_kh85i"]
+
+[node name="PauseMenu" type="Control" unique_id=1713538743]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kh85i")
+
+[node name="Label" type="Label" parent="." unique_id=1366873216]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23.0
+offset_top = 78.0
+offset_right = 24.0
+offset_bottom = 101.0
+grow_horizontal = 2
+text = "Pauza"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=826253965]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -31.0
+offset_right = 57.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+
+[node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=1730842665]
+layout_mode = 2
+text = "Wróć do gry"
+
+[node name="OptionsButton" type="Button" parent="VBoxContainer" unique_id=1180052457]
+layout_mode = 2
+text = "Opcje"
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=1496334371]
+layout_mode = 2
+text = "Menu główne"

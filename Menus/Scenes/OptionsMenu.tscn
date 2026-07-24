@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://kex8va8xqhvu"]
+
+[ext_resource type="Script" uid="uid://dpeohm01rard4" path="res://Menus/Scripts/options_menu.gd" id="1_2gusx"]
+
+[node name="OptionsMenu" type="Control" unique_id=643775082]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+script = ExtResource("1_2gusx")
+
+[node name="Label" type="Label" parent="." unique_id=2117252974]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.5
+offset_top = 12.0
+offset_right = 22.5
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "Opcje"
+
+[node name="LeaveButton" type="Button" parent="." unique_id=724358808]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -46.0
+offset_right = 27.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Wyjdź"

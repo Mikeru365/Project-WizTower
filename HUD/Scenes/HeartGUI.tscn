@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b2v75sdmt148v"]
+
+[ext_resource type="Script" uid="uid://b0cg42fqtol43" path="res://HUD/Scripts/heart_gui.gd" id="1_vsqfs"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uicwk"]
+load_path = "res://.godot/imported/Heart.png-707ac7673433ca4cd5af070f88404e55.ctex"
+
+[node name="Heart_GUI" type="Control" unique_id=785799769]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_vsqfs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=400846999]
+position = Vector2(10, 10)
+texture = SubResource("CompressedTexture2D_uicwk")
+hframes = 3

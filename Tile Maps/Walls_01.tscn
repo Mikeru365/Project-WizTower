@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dq671btfga48p"]
+
+[ext_resource type="Texture2D" uid="uid://dqpmx2ncfnemf" path="res://Tile Maps/Sprites/grass.png" id="1_kpenc"]
+[ext_resource type="Texture2D" uid="uid://chp7vynp2uxmw" path="res://Tile Maps/Sprites/decor_16x16.png" id="2_vy4p5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_17imq"]
+texture = ExtResource("1_kpenc")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ugxy"]
+texture = ExtResource("2_vy4p5")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6kbra"]
+sources/0 = SubResource("TileSetAtlasSource_17imq")
+sources/1 = SubResource("TileSetAtlasSource_3ugxy")
+
+[node name="Walls-01" type="TileMapLayer" unique_id=1165114419]
+z_index = -1
+tile_set = SubResource("TileSet_6kbra")

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://5j0xwd2mvjgu"]
+
+[ext_resource type="Script" uid="uid://ckneromc5ehg7" path="res://Enemies/Slime/slime.gd" id="1_0ae7n"]
+[ext_resource type="Texture2D" uid="uid://dhew8yvwruch2" path="res://Enemies/Slime/slime.png" id="1_hsbk2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hsbk2"]
+radius = 3.0
+height = 14.0
+
+[node name="Slime" type="CharacterBody2D" unique_id=2017623349]
+collision_layer = 256
+collision_mask = 16
+script = ExtResource("1_0ae7n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1648556055]
+position = Vector2(0, -8)
+texture = ExtResource("1_hsbk2")
+hframes = 7
+vframes = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=216941032]
+position = Vector2(0, -4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_hsbk2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=982914681]

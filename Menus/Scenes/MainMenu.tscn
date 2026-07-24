@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://2kotabbev3nr"]
+
+[ext_resource type="Script" uid="uid://cilwxfj6087v5" path="res://Menus/Scripts/main_menu.gd" id="1_jcepu"]
+[ext_resource type="Texture2D" uid="uid://bfk1a3itpgs8r" path="res://Menus/Background.png" id="2_vbeh3"]
+
+[node name="MainMenu" type="Control" unique_id=1262438109]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jcepu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1698811485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -318.0
+offset_top = -70.0
+offset_right = 99.0
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vbeh3")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=524587166]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.5
+offset_top = -99.0
+offset_right = 19.5
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tytuł"
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1001383544]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -39.0
+offset_right = 48.5
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+
+[node name="ContinueButton" type="Button" parent="ButtonsContainer" unique_id=2078916521]
+layout_mode = 2
+text = "Kontynuuj"
+
+[node name="LoadButton" type="Button" parent="ButtonsContainer" unique_id=294438124]
+layout_mode = 2
+text = "Wczytaj grę"
+
+[node name="OptionButton" type="Button" parent="ButtonsContainer" unique_id=123767427]
+layout_mode = 2
+text = "Opcje"
+
+[node name="LeaveButton" type="Button" parent="ButtonsContainer" unique_id=1846680569]
+layout_mode = 2
+text = "Wyjdź z gry"

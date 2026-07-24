@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d384oukdt5vpm"]
+
+[ext_resource type="Script" uid="uid://cltai8qb3imte" path="res://Props/Plants/plant.gd" id="1_akllp"]
+[ext_resource type="Texture2D" uid="uid://5um5dchkg8tk" path="res://Props/Sprites/Bush.png" id="1_atxin"]
+[ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_e71d2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e71d2"]
+size = Vector2(14, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_akllp"]
+size = Vector2(14, 8)
+
+[node name="Plant" type="Node2D" unique_id=1919031134]
+script = ExtResource("1_akllp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1910317657]
+position = Vector2(0, -4)
+texture = ExtResource("1_atxin")
+
+[node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("2_e71d2")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1089215097]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_e71d2")
+debug_color = Color(0.7277863, 0.47251457, 0.13695216, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=176118216]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=342021011]
+shape = SubResource("RectangleShape2D_akllp")

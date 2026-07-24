@@ -1,0 +1,52 @@
+class_name PlayerHUD extends CanvasLayer
+
+@export var heart_gui_scene : PackedScene = preload("res://HUD/Scenes/HeartGUI.tscn")
+@onready var hearts_container: HBoxContainer = $HeartsContainer
+
+
+var hearts : Array[ Heart_GUI ] = []
+var player : Player
+var max_hearts : int = 0
+var current_hp : int = 0
+var heart_value : int = 0
+var new_heart : Heart_GUI
+var removed_heart : Heart_GUI
+
+
+func _ready() -> void:
+	player = PlayerManager.player
+	if player:
+		update_hud()
+		player.PlayerDamaged.connect( _on_player_damaged )
+		if player.has_signal("HealthChanged"):
+			player.connect("HealthChanged", update_hud)
+
+
+func update_hud() -> void:
+	if not player:
+		player = PlayerManager.player
+		if not player:
+			return
+
+	max_hearts = int( ceil( float(player.max_hp) / 2.0 ) )
+	current_hp = player.hp
+
+	update_max_hearts()
+
+	for i in range( max_hearts ):
+		heart_value = clamp( current_hp - (i * 2), 0, 2 )
+		hearts[i].value_changed( heart_value )
+
+
+func update_max_hearts() -> void:
+	while hearts.size() < max_hearts:
+		new_heart = heart_gui_scene.instantiate() as Heart_GUI
+		hearts_container.add_child( new_heart )
+		hearts.append( new_heart )
+
+	while hearts.size() > max_hearts:
+		removed_heart = hearts.pop_back()
+		removed_heart.queue_free()
+
+func _on_player_damaged( _hurt_box : HurtBox ) -> void:
+	update_hud()

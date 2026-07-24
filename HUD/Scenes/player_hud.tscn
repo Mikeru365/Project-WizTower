@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://di0i38wh6xoxp"]
+
+[ext_resource type="Script" uid="uid://4lml4yieschg" path="res://HUD/Scripts/player_hud.gd" id="1_58jpf"]
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=865397483]
+script = ExtResource("1_58jpf")
+
+[node name="HeartsContainer" type="HBoxContainer" parent="." unique_id=842292134]
+custom_minimum_size = Vector2(16, 16)
+offset_right = 40.0
+offset_bottom = 40.0
