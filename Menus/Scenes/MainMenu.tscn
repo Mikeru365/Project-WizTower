@@ -39,7 +39,7 @@ offset_right = 19.5
 offset_bottom = -76.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Tytuł"
+text = "WizTower"
 
 [node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1001383544]
 layout_mode = 1

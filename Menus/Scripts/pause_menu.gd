@@ -1,11 +1,19 @@
-class_name Pauze_Menu extends Control
+class_name PauseMenuUI extends CanvasLayer
 
+@onready var resume_button: Button = $VBoxContainer/ResumeButton
+@onready var main_menu_button: Button = $VBoxContainer/MainMenuButton
 
-# Called when the node enters the scene tree for the first time.
+const GameState = GameManager.GameState
+
 func _ready() -> void:
-	pass # Replace with function body.
+	resume_button.pressed.connect(_on_resume)
+	main_menu_button.pressed.connect(_on_main_menu)
+	resume_button.grab_focus()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_resume() -> void:
+	GameManager.toggle_pause()
+
+
+func _on_main_menu() -> void:
+	GameManager.change_state(GameState.MAIN_MENU)
