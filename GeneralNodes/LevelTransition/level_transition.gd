@@ -15,4 +15,4 @@ func _trigger_transition() -> void:
 		print_debug("[LevelTransition] Brak przypisanej docelowej sceny!")
 		return
 		
-	LevelManager.load_level(target_level, target_spawn_name)
+	LevelManager.load_new_level(target_level, target_spawn_name)

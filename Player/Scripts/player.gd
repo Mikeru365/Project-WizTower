@@ -20,13 +20,13 @@ var max_hp : int = 6
 
 
 func _ready() -> void:
-	PlayerManager.player = self
+	PlayerManager.set_player(self)
+	
 	state_machine.Initialize(self)
-	hit_box.Damaged.connect( _take_damage )
+	hit_box.Damaged.connect(_take_damage)
 	
 	await get_tree().process_frame
 	_teleport_to_spawn_point()
-	pass
 	
 func _process(delta: float) -> void:
 	#direction.x = Input.get_action_strength("right") - Input.get_action_strength("left")
@@ -70,19 +70,24 @@ func AnimDirection() -> String:
 	else:
 		return "side"
 		
-func _take_damage( hurt_box : HurtBox ) -> void:
+func _take_damage(hurt_box: HurtBox) -> void:
 	if invulnerable:
 		return
 	if hp > 0:
 		hp = clamp(hp - hurt_box.damage, 0, max_hp)
-		PlayerDamaged.emit( hurt_box )
+		PlayerManager.hp = hp
+		PlayerDamaged.emit(hurt_box)
 		HealthChanged.emit()
-	elif hp == 0:
+		PlayerManager.player_health_changed.emit()
+	
+	if hp <= 0:
 		state_machine.ChangeState(state_machine.get_node("Death"))
 
-func update_hp( amount : int ) -> void:
+func update_hp(amount: int) -> void:
 	hp = clamp(hp + amount, 0, max_hp)
+	PlayerManager.hp = hp
 	HealthChanged.emit()
+	PlayerManager.player_health_changed.emit()
 	
 func increase_max_hp( amount : int = 2 ) -> void:
 	max_hp += amount
