@@ -7,6 +7,6 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-func TakeDamage( hurtbox : HurtBox ) -> void:
+func TakeDamage( _hurtbox : HurtBox ) -> void:
 	queue_free()
 	pass

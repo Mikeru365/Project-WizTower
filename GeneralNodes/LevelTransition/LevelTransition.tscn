@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dt32muwg6ht6a"]
+
+[ext_resource type="Script" uid="uid://dqm3u62rrfxj8" path="res://GeneralNodes/LevelTransition/level_transition.gd" id="1_o4kbf"]
+
+[node name="LevelTransition" type="Area2D" unique_id=1262659102]
+collision_layer = 0
+script = ExtResource("1_o4kbf")

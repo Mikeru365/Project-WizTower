@@ -23,6 +23,9 @@ func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	hit_box.Damaged.connect( _take_damage )
+	
+	await get_tree().process_frame
+	_teleport_to_spawn_point()
 	pass
 	
 func _process(delta: float) -> void:
@@ -96,6 +99,26 @@ func make_invulnerable( _duration : float = 1.0 ) -> void:
 	hit_box.monitoring = true
 	
 	pass
+	
+func _teleport_to_spawn_point() -> void:
+	var spawn_name = LevelManager.target_spawn_name
+	
+	if spawn_name == "":
+		spawn_name = "PlayerSpawn"
+		
+	var current_scene = get_tree().current_scene
+	if not current_scene:
+		return
+
+	var spawn_node = current_scene.find_child(spawn_name, true, false)
+	
+	if spawn_node is Marker2D or spawn_node is Node2D:
+		global_position = spawn_node.global_position
+		print("[Player] Przeteleportowano do punktu: ", spawn_name, " na pozycji: ", global_position)
+	else:
+		print("[Player] Ostrzeżenie: Nie znaleziono punktu spawnu: '", spawn_name, "'. Gracz pozostaje na pozycji domyślnej.")
+		
+	LevelManager.target_spawn_name = ""
 	
 	
 	
