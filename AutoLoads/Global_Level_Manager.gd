@@ -6,6 +6,7 @@ signal level_loaded
 
 var current_tilemap_bounds: Array[Vector2] = []
 var target_spawn_name: String = ""
+var is_loading_save: bool = false
 
 func _ready() -> void:
 	await get_tree().process_frame

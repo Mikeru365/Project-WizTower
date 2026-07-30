@@ -19,9 +19,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -23.0
-offset_top = 78.0
+offset_top = 59.0
 offset_right = 24.0
-offset_bottom = 101.0
+offset_bottom = 82.0
 grow_horizontal = 2
 text = "Pauza"
 
@@ -46,3 +46,11 @@ text = "Wróć do gry"
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=1496334371]
 layout_mode = 2
 text = "Menu główne"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=2082251290]
+layout_mode = 2
+text = "Zapisz grę"
+
+[node name="LoadButton" type="Button" parent="VBoxContainer" unique_id=1848749587]
+layout_mode = 2
+text = "Wczytaj grę"

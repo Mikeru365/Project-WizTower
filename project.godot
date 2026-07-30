@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 LevelManager="*uid://5fnjuniofqnl"
 PlayerManager="*uid://dlyg4r2l0ycpn"
 GameManager="*uid://cdt6k1mruig40"
+SaveManager="*uid://bcqgf641q4tk1"
 
 [display]
 

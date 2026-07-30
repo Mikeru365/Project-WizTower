@@ -9,7 +9,7 @@ const DIR_4 = [ Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP ]
 var direction : Vector2 = Vector2.ZERO
 
 var invulnerable : bool = false
-var hp : int = 2
+var hp : int = 6
 var max_hp : int = 6
 
 
@@ -26,7 +26,14 @@ func _ready() -> void:
 	hit_box.Damaged.connect(_take_damage)
 	
 	await get_tree().process_frame
-	_teleport_to_spawn_point()
+	
+	# SPRAWDZAMY CZY MAMY WCZYTANĄ POZYCJĘ Z PLIKU ZAPISU
+	if PlayerManager.has_loaded_position:
+		global_position = PlayerManager.loaded_position
+		PlayerManager.has_loaded_position = false # Resetujemy flagę po użyciu
+		print("[Player] Przywrócono pozycję z pliku zapisu: ", global_position)
+	else:
+		_teleport_to_spawn_point()
 	
 func _process(delta: float) -> void:
 	#direction.x = Input.get_action_strength("right") - Input.get_action_strength("left")

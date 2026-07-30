@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c6jo7jh0ra44s"]
+
+[ext_resource type="Script" uid="uid://q0v0hpu67nkd" path="res://Menus/Scripts/saves_menu.gd" id="1_ubfjf"]
+
+[node name="SavesMenu" type="Control" unique_id=1177800851]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ubfjf")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1525700657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3083999, 0.3083999, 0.3083999, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1927623339]
+layout_mode = 0
+offset_left = 213.0
+offset_right = 267.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Zapisz"
+
+[node name="BackButton" type="Button" parent="." unique_id=1205381432]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 226.0
+offset_right = 267.0
+offset_bottom = 257.0
+size_flags_vertical = 8
+text = "Wyjdź"

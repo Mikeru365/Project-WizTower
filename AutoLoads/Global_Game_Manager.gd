@@ -60,9 +60,10 @@ func change_state( new_state: GameState ) -> void:
 		GameState.PLAYING:
 			get_tree().paused = false
 			_destroy_pause_menu()
-			if get_tree().current_scene.scene_file_path != main_game_scene:
-				get_tree().change_scene_to_file( main_game_scene )
-			
+			if get_tree().current_scene != null:
+				var current_scene_path = get_tree().current_scene.scene_file_path
+				if current_scene_path == main_menu_scene or current_scene_path == options_menu_scene:
+					get_tree().change_scene_to_file(main_game_scene)
 			GamePaused.emit( false )
 			
 		GameState.PAUSED:
