@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cgeohbs5lr4dy"]
+
+[ext_resource type="Script" uid="uid://basm2u2y3v26d" path="res://UI/Scripts/inventory_ui.gd" id="1_2anb4"]
+[ext_resource type="Texture2D" uid="uid://cp1wmuw5hkwue" path="res://UI/Sprites/Inventory_Background.png" id="2_kv7xw"]
+[ext_resource type="PackedScene" uid="uid://dmienr6jw7vkl" path="res://UI/Scenes/inventory_ui_slot.tscn" id="3_locs3"]
+
+[node name="Inventory_UI" type="Control" unique_id=1649050622]
+custom_minimum_size = Vector2(110, 85)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 110.0
+offset_bottom = 85.0
+script = ExtResource("1_2anb4")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=27474706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kv7xw")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="GridContainer" type="GridContainer" parent="NinePatchRect" unique_id=1403062832]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -38.0
+offset_right = 48.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+
+[node name="Inventory_UI_Slot1" parent="NinePatchRect/GridContainer" unique_id=938610846 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot2" parent="NinePatchRect/GridContainer" unique_id=591044811 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot3" parent="NinePatchRect/GridContainer" unique_id=2095005384 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot4" parent="NinePatchRect/GridContainer" unique_id=867304393 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot5" parent="NinePatchRect/GridContainer" unique_id=2045963986 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot6" parent="NinePatchRect/GridContainer" unique_id=730769776 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot7" parent="NinePatchRect/GridContainer" unique_id=1266664960 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot8" parent="NinePatchRect/GridContainer" unique_id=2051491682 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot9" parent="NinePatchRect/GridContainer" unique_id=807578981 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot10" parent="NinePatchRect/GridContainer" unique_id=515879698 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot11" parent="NinePatchRect/GridContainer" unique_id=689621475 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot12" parent="NinePatchRect/GridContainer" unique_id=745144272 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot13" parent="NinePatchRect/GridContainer" unique_id=1176198363 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot14" parent="NinePatchRect/GridContainer" unique_id=1979527359 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot15" parent="NinePatchRect/GridContainer" unique_id=1127831273 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot16" parent="NinePatchRect/GridContainer" unique_id=1745876781 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot17" parent="NinePatchRect/GridContainer" unique_id=134517747 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot18" parent="NinePatchRect/GridContainer" unique_id=264271952 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot19" parent="NinePatchRect/GridContainer" unique_id=684829929 instance=ExtResource("3_locs3")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot20" parent="NinePatchRect/GridContainer" unique_id=1102288653 instance=ExtResource("3_locs3")]
+layout_mode = 2

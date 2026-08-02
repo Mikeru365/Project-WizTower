@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cbwq6xljfyu3c" path="res://Player/Scripts/player.gd" id="1_q3lat"]
 [ext_resource type="Texture2D" uid="uid://ddavfsqcrb4xv" path="res://Player/Sprites/player.png" id="2_5wa8t"]
+[ext_resource type="Resource" uid="uid://cvsmtu13wgh87" path="res://UI/Scenes/player_inventory.tres" id="2_7v5gs"]
 [ext_resource type="Script" uid="uid://dr1h5o8u6rkfv" path="res://Player/Scripts/player_state_machine.gd" id="3_tok1r"]
 [ext_resource type="Script" uid="uid://b1siabyrq8w7l" path="res://Player/Scripts/States/state_idle.gd" id="4_ddoul"]
 [ext_resource type="Script" uid="uid://dasgvrln4qev6" path="res://Player/Scripts/States/state_walk.gd" id="5_8g4oa"]
@@ -15,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dkfq5rw0b15jv" path="res://Player/Scripts/States/state_magic.gd" id="11_dm7nj"]
 [ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="11_v0k0e"]
 [ext_resource type="Script" uid="uid://blq4yowyav3ai" path="res://Player/Scripts/States/state_death.gd" id="12_3mea3"]
+[ext_resource type="PackedScene" uid="uid://cgeohbs5lr4dy" path="res://UI/Scenes/inventory_ui.tscn" id="17_8sa4y"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l2ndj"]
 radius = 5.0
@@ -514,6 +516,7 @@ collision_mask = 16
 motion_mode = 1
 wall_min_slide_angle = 0.17453292
 script = ExtResource("1_q3lat")
+inv = ExtResource("2_7v5gs")
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=674121396]
 shape = SubResource("CapsuleShape2D_l2ndj")
@@ -586,3 +589,10 @@ collision_layer = 2
 position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_5wa8t")
 debug_color = Color(0.88235295, 0.58431375, 0.2509804, 0.3529412)
+
+[node name="Inventory_UI" parent="." unique_id=1649050622 instance=ExtResource("17_8sa4y")]
+z_index = 1
+offset_left = 32.0
+offset_top = -86.0
+offset_right = 142.0
+offset_bottom = -1.0

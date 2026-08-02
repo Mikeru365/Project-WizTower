@@ -3,7 +3,7 @@ class_name Inventory extends Resource
 signal inventory_updated
 
 @export var max_capacity: int = 20
-var items: Array[ItemStack] = []
+@export var items: Array[ItemStack]
 
 func _init() -> void:
 	if items.is_empty():

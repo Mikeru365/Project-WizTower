@@ -4,14 +4,15 @@ signal DirectionChanged( new_direction : Vector2)
 signal PlayerDamaged( hurt_box : HurtBox )
 signal HealthChanged
 
-var cardinal_direction : Vector2 = Vector2.DOWN
-const DIR_4 = [ Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP ]
-var direction : Vector2 = Vector2.ZERO
+@export var inv: Inventory
 
 var invulnerable : bool = false
 var hp : int = 6
 var max_hp : int = 6
 
+var direction : Vector2 = Vector2.ZERO
+var cardinal_direction : Vector2 = Vector2.DOWN
+const DIR_4 = [ Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP ]
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
