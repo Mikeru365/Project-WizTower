@@ -27,10 +27,9 @@ func _ready() -> void:
 	
 	await get_tree().process_frame
 	
-	# SPRAWDZAMY CZY MAMY WCZYTANĄ POZYCJĘ Z PLIKU ZAPISU
 	if PlayerManager.has_loaded_position:
 		global_position = PlayerManager.loaded_position
-		PlayerManager.has_loaded_position = false # Resetujemy flagę po użyciu
+		PlayerManager.has_loaded_position = false
 		print("[Player] Przywrócono pozycję z pliku zapisu: ", global_position)
 	else:
 		_teleport_to_spawn_point()

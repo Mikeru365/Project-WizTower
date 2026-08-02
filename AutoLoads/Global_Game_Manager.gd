@@ -1,7 +1,9 @@
 extends Node
 
+## Signal emitted when the game's pause state changes, passing a boolean indicating if it is paused.
 signal GamePaused( is_paused : bool )
 
+## Enumeration defining all possible game states (menus, active gameplay, pause, game over).
 enum GameState {
 	MAIN_MENU,
 	OPTIONS_MENU,
@@ -10,22 +12,35 @@ enum GameState {
 	GAME_OVER
 }
 
+## Variable storing the current state of the game.
 var current_state: GameState = GameState.MAIN_MENU
+## Variable storing the previous state of the game.
 var previous_state: GameState = GameState.PLAYING
 
+## Reference to the instantiated pause menu node, if currently active.
 var pause_menu_instance: Node = null
 
+## File path to the main menu scene file.
 @export_file("*.tscn") var main_menu_scene: String = "res://Menus/Scenes/MainMenu.tscn"
+## File path to the options menu scene file.
 @export_file("*.tscn") var options_menu_scene: String = "res://Menus/Scenes/OptionsMenu.tscn"
+## File path to the pause menu scene file.
 @export_file("*.tscn") var pause_menu_scene: String = "res://Menus/Scenes/PauseMenu.tscn"
+## File path to the game over scene file.
 @export_file("*.tscn") var game_over_scene: String = "res://Menus/Scenes/GameOver.tscn"
+## File path to the primary gameplay scene file.
 @export_file("*.tscn") var main_game_scene: String = "res://Playground.tscn"
 
+
+## Called automatically by the Godot engine when the node enters the scene tree.
 func _ready() -> void:
+	# Set process mode to always process, ensuring the manager remains active during pauses.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
+## Handles unhandled input events
 func _unhandled_input(event: InputEvent) -> void:
+	# Check if the action mapped to pausing was pressed.
 	if event.is_action_pressed("pause"):
 		if current_state == GameState.PLAYING:
 			change_state( GameState.PAUSED )
@@ -33,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			change_state( previous_state )
 
 
+## Toggles the pause state between paused and the previous active game state.
 func toggle_pause() -> void:
 	if current_state == GameState.PAUSED:
 		change_state( previous_state )
@@ -40,6 +56,7 @@ func toggle_pause() -> void:
 		change_state( GameState.PAUSED )
 
 
+## Changes the current game state, updating tree pausing, scenes, and spawning/destroying menus accordingly.
 func change_state( new_state: GameState ) -> void:
 	if current_state != GameState.PAUSED:
 		previous_state = current_state
@@ -77,6 +94,7 @@ func change_state( new_state: GameState ) -> void:
 			get_tree().change_scene_to_file( game_over_scene )
 
 
+## Instantiates and adds the pause menu scene directly to the root of the scene tree if it doesn't already exist.
 func _spawn_pause_menu() -> void:
 	if not is_instance_valid(pause_menu_instance):
 		var packed_scene = load(pause_menu_scene)
@@ -85,6 +103,7 @@ func _spawn_pause_menu() -> void:
 			get_tree().root.add_child(pause_menu_instance)
 			
 
+## Frees and clears the reference to the pause menu instance if it is currently active.
 func _destroy_pause_menu() -> void:
 	if is_instance_valid(pause_menu_instance):
 		pause_menu_instance.queue_free()

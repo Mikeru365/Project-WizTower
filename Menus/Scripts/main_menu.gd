@@ -14,7 +14,7 @@ func _ready() -> void:
 	option_button.pressed.connect(_option_menu)
 	leave_button.pressed.connect(_quit_game)
 	continue_button.grab_focus()
-	pass # Replace with function body.
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
