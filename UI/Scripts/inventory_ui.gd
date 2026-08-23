@@ -7,7 +7,14 @@ var is_open = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if inv:
+		inv.inventory_updated.connect(update_inventory_slots)
+	update_inventory_slots()
 	close()
+	
+func update_inventory_slots():
+	for i in range(min(inv.items.size(), slots.size())):
+		slots[i].update(inv.items[i])
 	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("inv"):

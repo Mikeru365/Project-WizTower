@@ -5,4 +5,5 @@
 
 [resource]
 script = ExtResource("2_h3g3i")
+items = Array[ExtResource("1_yolio")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 metadata/_custom_type_script = "uid://cks5krkojyhlr"

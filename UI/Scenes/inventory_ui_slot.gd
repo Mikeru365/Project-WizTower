@@ -1,13 +1,16 @@
 extends Panel
 
 @onready var item_visual: Sprite2D = $item_display
+@onready var count_display: Label = $count_display
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func update(item_stack: ItemStack):
+	if !item_stack or !item_stack.item:
+		item_visual.visible = false
+		if count_display: count_display.text = ""
+	else:
+		item_visual.visible = true
+		item_visual.texture = item_stack.item.texture
+		if count_display:
+			count_display.text = str(item_stack.count) if item_stack.count > 1 else ""
+	
+	return

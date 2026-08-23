@@ -10,11 +10,20 @@ func _init() -> void:
 		for slot in max_capacity:
 			items.append(ItemStack.new(null, 0))
 
+
 ## Adds an ItemStack to the inventory. 
 ## Returns any leftover ItemStack if the inventory is full or cannot hold it all.
 func add_item(new_stack: ItemStack) -> ItemStack:
 	if not new_stack or new_stack.item == null or new_stack.count <= 0:
 		return null
+
+	# Zapewnij, że tablica ma odpowiednią wielkość i nie zawiera nulli
+	if items.size() < max_capacity:
+		items.resize(max_capacity)
+
+	for i in range(items.size()):
+		if items[i] == null:
+			items[i] = ItemStack.new(null, 0)
 
 	# 1. Try to stack with existing matching items if stackable
 	if new_stack.item.is_stackable:

@@ -9,6 +9,7 @@ signal HealthChanged
 var invulnerable : bool = false
 var hp : int = 6
 var max_hp : int = 6
+var blue_gem = preload("res://Items/Craftable_Items/blue_gem.tres")
 
 var direction : Vector2 = Vector2.ZERO
 var cardinal_direction : Vector2 = Vector2.DOWN
@@ -25,7 +26,7 @@ func _ready() -> void:
 	
 	state_machine.Initialize(self)
 	hit_box.Damaged.connect(_take_damage)
-	
+	inv.add_item(ItemStack.new(blue_gem, 5))
 	await get_tree().process_frame
 	
 	if PlayerManager.has_loaded_position:
