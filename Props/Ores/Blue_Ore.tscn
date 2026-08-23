@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://x8quxkm46wav"]
+
+[ext_resource type="Script" uid="uid://cfdsolm65yh7y" path="res://Props/Ores/blue_ore.gd" id="1_5owh7"]
+[ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="1_sh0w8"]
+[ext_resource type="Texture2D" uid="uid://bc8q22svcmgea" path="res://Props/Sprites/Blue_ore.png" id="1_wxqv7"]
+[ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="2_oq688"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wxqv7"]
+radius = 16.0
+height = 48.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5owh7"]
+
+[node name="BlueOre" type="Node2D" unique_id=1207356337]
+script = ExtResource("1_5owh7")
+item_to_drop = ExtResource("2_oq688")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1199329582]
+texture = ExtResource("1_wxqv7")
+
+[node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("1_sh0w8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1970602120]
+shape = SubResource("CapsuleShape2D_wxqv7")
+debug_color = Color(0.94562274, 0, 0.173538, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1298534571]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=447291865]
+position = Vector2(0, 10)
+shape = SubResource("CapsuleShape2D_5owh7")

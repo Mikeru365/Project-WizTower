@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://di0i38wh6xoxp" path="res://HUD/Scenes/player_hud.tscn" id="3_242wt"]
 [ext_resource type="Script" uid="uid://bkxct263dncv6" path="res://Tile Maps/Level_Tile_Map.gd" id="5_0rdfk"]
 [ext_resource type="PackedScene" uid="uid://5j0xwd2mvjgu" path="res://Enemies/Slime/Slime.tscn" id="5_urffd"]
+[ext_resource type="PackedScene" uid="uid://x8quxkm46wav" path="res://Props/Ores/Blue_Ore.tscn" id="8_88iwc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
@@ -456,6 +457,7 @@ texture = ExtResource("2_qekoa")
 sources/0 = SubResource("TileSetAtlasSource_j1og5")
 
 [node name="Dungeon01" type="Node2D" unique_id=2096144062]
+y_sort_enabled = true
 
 [node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("1_j1og5")]
 position = Vector2(-118.637665, -101.05129)
@@ -501,3 +503,6 @@ position = Vector2(74, -2)
 
 [node name="Slime6" parent="." unique_id=1744939183 instance=ExtResource("5_urffd")]
 position = Vector2(486, -32)
+
+[node name="BlueOre" parent="." unique_id=1207356337 instance=ExtResource("8_88iwc")]
+position = Vector2(82, 150)

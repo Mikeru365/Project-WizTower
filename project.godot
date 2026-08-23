@@ -45,6 +45,10 @@ folder_colors={
 "res://UI/": "green"
 }
 
+[gui]
+
+theme/custom_font="uid://bghhbcpmy47a5"
+
 [input]
 
 ui_accept={
