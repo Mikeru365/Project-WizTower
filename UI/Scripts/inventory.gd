@@ -17,7 +17,6 @@ func add_item(new_stack: ItemStack) -> ItemStack:
 	if not new_stack or new_stack.item == null or new_stack.count <= 0:
 		return null
 
-	# Zapewnij, że tablica ma odpowiednią wielkość i nie zawiera nulli
 	if items.size() < max_capacity:
 		items.resize(max_capacity)
 

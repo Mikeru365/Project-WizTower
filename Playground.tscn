@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://5j0xwd2mvjgu" path="res://Enemies/Slime/Slime.tscn" id="6_bia53"]
 [ext_resource type="PackedScene" uid="uid://b0h6dklcbsjhr" path="res://Tile Maps/grass_01.tscn" id="6_s2wwn"]
 [ext_resource type="PackedScene" uid="uid://dt32muwg6ht6a" path="res://GeneralNodes/LevelTransition/LevelTransition.tscn" id="6_ta15a"]
+[ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="10_5ejyp"]
+[ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="11_q63b2"]
+[ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="11_qpvxo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ta15a"]
 radius = 14.0
@@ -177,3 +180,20 @@ position = Vector2(33, 100)
 
 [node name="Slime5" parent="." unique_id=750645442 instance=ExtResource("6_bia53")]
 position = Vector2(429, 228)
+
+[node name="PickupArea3" parent="." unique_id=397673611 instance=ExtResource("10_5ejyp")]
+position = Vector2(201, 78)
+item = ExtResource("11_qpvxo")
+is_instant_use = true
+
+[node name="PickupArea2" parent="." unique_id=983507307 instance=ExtResource("10_5ejyp")]
+position = Vector2(51, -89)
+item = ExtResource("11_q63b2")
+count = 0
+randomize_count = true
+
+[node name="PickupArea" parent="." unique_id=1081316556 instance=ExtResource("10_5ejyp")]
+position = Vector2(-39, -68)
+item = ExtResource("11_q63b2")
+count = 0
+randomize_count = true

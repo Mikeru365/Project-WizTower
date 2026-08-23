@@ -1,7 +1,7 @@
 extends Panel
 
-@onready var item_visual: Sprite2D = $item_display
-@onready var count_display: Label = $count_display
+@onready var item_visual: Sprite2D = $CenterContainer/Panel/item_display
+@onready var count_display: Label = $CenterContainer/Panel/count_display
 
 func update(item_stack: ItemStack):
 	if !item_stack or !item_stack.item:

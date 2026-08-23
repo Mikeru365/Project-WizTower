@@ -14,12 +14,24 @@ script = ExtResource("1_teg3g")
 texture = ExtResource("1_c61r3")
 centered = false
 
-[node name="item_display" type="Sprite2D" parent="." unique_id=1747077736]
-
-[node name="count_display" type="Label" parent="." unique_id=710278000]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1883505940]
+custom_minimum_size = Vector2(16, 16)
 layout_mode = 0
-offset_left = 9.0
-offset_top = 8.0
-offset_right = 15.0
+offset_right = 16.0
 offset_bottom = 16.0
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=1965832003]
+layout_mode = 2
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=1747077736]
+
+[node name="count_display" type="Label" parent="CenterContainer/Panel" unique_id=710278000]
+z_index = 1
+texture_filter = 1
+custom_minimum_size = Vector2(6, 8)
+layout_mode = 0
+offset_left = 1.0
+offset_right = 7.0
+offset_bottom = 8.0
 theme_override_font_sizes/font_size = 5
+horizontal_alignment = 2

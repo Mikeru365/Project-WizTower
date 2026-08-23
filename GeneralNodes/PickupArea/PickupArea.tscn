@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://deotggec65m70"]
+
+[ext_resource type="Script" uid="uid://g71y0asrdqds" path="res://GeneralNodes/PickupArea/pickup_area.gd" id="1_jow3g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ifyvq"]
+
+[node name="PickupArea" type="Area2D" unique_id=397673611]
+script = ExtResource("1_jow3g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1974488810]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1518563472]
+shape = SubResource("CircleShape2D_ifyvq")
+debug_color = Color(0.20901388, 0.88652337, 0.2553758, 0.41960785)
