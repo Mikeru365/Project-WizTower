@@ -3,6 +3,10 @@ class_name LevelTransition extends Area2D
 @export_file("*.tscn") var target_level: String
 @export var target_spawn_name: String = ""
 
+@export_category("Dungeon Settings")
+@export var is_dungeon_entrance: bool = false
+@export var is_dungeon_exit: bool = false
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
@@ -15,4 +19,15 @@ func _trigger_transition() -> void:
 		print_debug("[LevelTransition] Brak przypisanej docelowej sceny!")
 		return
 		
+	if is_dungeon_entrance:
+		DungeonManager.enter_dungeon()
+		print("[LevelTransition] Wejście do dungeonu – włączono skażenie.")
+	elif is_dungeon_exit:
+		DungeonManager.exit_dungeon()
+		print("[LevelTransition] Wyjście z dungeonu – wyłączono skażenie.")
+	else:
+		if DungeonManager.is_in_dungeon:
+			DungeonManager.exit_dungeon()
+			print("[LevelTransition] Przejście do normalnej sceny – automatycznie wyłączono skażenie.")
+	
 	LevelManager.load_new_level(target_level, target_spawn_name)

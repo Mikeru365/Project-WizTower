@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://di0i38wh6xoxp"]
 
 [ext_resource type="Script" uid="uid://4lml4yieschg" path="res://HUD/Scripts/player_hud.gd" id="1_58jpf"]
+[ext_resource type="Texture2D" uid="uid://cokhu1ujekm7m" path="res://HUD/Sprites/Progress_Bar_Over.png" id="2_xx6jp"]
+[ext_resource type="Texture2D" uid="uid://4egbam28183g" path="res://HUD/Sprites/Progress_Bar.png" id="3_wsmxh"]
 
 [node name="PlayerHUD" type="CanvasLayer" unique_id=865397483]
 script = ExtResource("1_58jpf")
@@ -9,3 +11,15 @@ script = ExtResource("1_58jpf")
 custom_minimum_size = Vector2(16, 16)
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="ContaminationBar" type="TextureProgressBar" parent="." unique_id=1438877746]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -32.0
+offset_top = 25.0
+offset_right = 32.0
+offset_bottom = 33.0
+grow_horizontal = 2
+texture_over = ExtResource("2_xx6jp")
+texture_progress = ExtResource("3_wsmxh")

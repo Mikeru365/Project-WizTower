@@ -463,6 +463,7 @@ y_sort_enabled = true
 position = Vector2(-118.637665, -101.05129)
 target_level = "uid://pxwxctkt32qp"
 target_spawn_name = "SpawnFromCave"
+is_dungeon_exit = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=2032579837]
 position = Vector2(310.63766, 376.0513)

@@ -133,6 +133,22 @@ func _teleport_to_spawn_point() -> void:
 		
 	LevelManager.target_spawn_name = ""
 	
+func take_contamination_damage() -> void:
+	update_hp(-1)
+	print("[Player] Skażenie zadało obrażenia! Aktualne HP: ", hp)
+	
+	if hp <= 1:
+		hp = 1
+		teleport_to_cave_entrance()
+
+func teleport_to_cave_entrance() -> void:
+	DungeonManager.exit_dungeon()
+	
+	var main_world_scene = "res://Playground.tscn" 
+	
+	LevelManager.target_spawn_name = "SpawnFromCave"
+	LevelManager.load_new_level(main_world_scene, "SpawnFromCave")
+	
 	
 	
 	

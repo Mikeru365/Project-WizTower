@@ -2,7 +2,7 @@ class_name PlayerHUD extends CanvasLayer
 
 @export var heart_gui_scene : PackedScene = preload("res://HUD/Scenes/HeartGUI.tscn")
 @onready var hearts_container: HBoxContainer = $HeartsContainer
-
+@onready var contamination_bar: TextureProgressBar = $ContaminationBar
 
 var hearts : Array[ Heart_GUI ] = []
 var player : Player
@@ -20,6 +20,31 @@ func _ready() -> void:
 		player.PlayerDamaged.connect( _on_player_damaged )
 		if player.has_signal("HealthChanged"):
 			player.connect("HealthChanged", update_hud)
+
+	DungeonManager.dungeon_entered.connect(_on_dungeon_entered)
+	DungeonManager.dungeon_exited.connect(_on_dungeon_exited)
+	DungeonManager.contamination_updated.connect(_on_contamination_updated)
+	
+	if DungeonManager.is_in_dungeon:
+		contamination_bar.visible = true
+		contamination_bar.value = DungeonManager.contamination_level
+	else:
+		contamination_bar.visible = false
+
+
+func _on_dungeon_entered() -> void:
+	contamination_bar.visible = true
+	contamination_bar.value = 0
+
+
+func _on_dungeon_exited() -> void:
+	contamination_bar.visible = false
+	contamination_bar.value = 0
+
+
+func _on_contamination_updated(current: float, max_val: float) -> void:
+	contamination_bar.max_value = max_val
+	contamination_bar.value = current
 
 
 func update_hud() -> void:

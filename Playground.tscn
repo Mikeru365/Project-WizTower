@@ -138,6 +138,7 @@ y_sort_enabled = true
 [node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("6_ta15a")]
 target_level = "uid://c53giqk30v37"
 target_spawn_name = "SpawnFromWorld"
+is_dungeon_entrance = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=996249821]
 position = Vector2(-119, -133)
