@@ -57,7 +57,6 @@ func get_player_item_count() -> int:
 		return 0
 		
 	var total_count = 0
-	# Poprawiono z 'slots' na 'items' zgodnie z Twoją klasą Inventory
 	for slot in inventory.items:
 		if slot and slot.item == required_item:
 			total_count += slot.count
@@ -69,11 +68,9 @@ func try_open_door() -> void:
 	if not inventory:
 		return
 		
-	# Używamy wbudowanej metody z klasy Inventory
 	if inventory.has_count(required_item, required_count):
 		is_opened = true
 		
-		# Używamy wbudowanej metody usuwania z klasy Inventory
 		inventory.remove_item(required_item, required_count)
 		
 		$CollisionShape2D.set_deferred("disabled", true)

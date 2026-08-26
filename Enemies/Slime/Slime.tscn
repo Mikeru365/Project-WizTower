@@ -2,13 +2,27 @@
 
 [ext_resource type="Script" uid="uid://ckneromc5ehg7" path="res://Enemies/Scripts/enemy.gd" id="1_0ae7n"]
 [ext_resource type="Texture2D" uid="uid://dhew8yvwruch2" path="res://Enemies/Slime/slime.png" id="1_hsbk2"]
+[ext_resource type="Script" uid="uid://b5in8ngfqw4w5" path="res://Enemies/Scripts/EnemyDropData.gd" id="2_5fs0k"]
 [ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_dkpye"]
+[ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="3_j1ull"]
 [ext_resource type="Script" uid="uid://cfgirthnrjkiq" path="res://Enemies/Scripts/enemy_state_machine.gd" id="3_wyclx"]
 [ext_resource type="Script" uid="uid://b8615qpnwxxmr" path="res://Enemies/Scripts/enemy_state_idle.gd" id="4_mjfjn"]
 [ext_resource type="Script" uid="uid://28vorghskggp" path="res://Enemies/Scripts/enemy_state_wander.gd" id="5_qsqqn"]
 [ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="6_2osmb"]
 [ext_resource type="Script" uid="uid://c166034hvu1na" path="res://Enemies/Scripts/enemy_state_stun.gd" id="6_puctb"]
 [ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="9_3of0s"]
+
+[sub_resource type="Resource" id="Resource_36jae"]
+script = ExtResource("2_5fs0k")
+item = ExtResource("3_j1ull")
+metadata/_custom_type_script = "uid://b5in8ngfqw4w5"
+
+[sub_resource type="Resource" id="Resource_62dmb"]
+script = ExtResource("2_5fs0k")
+item = ExtResource("3_j1ull")
+max_count = 2
+drop_chance = 0.325
+metadata/_custom_type_script = "uid://b5in8ngfqw4w5"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_puctb"]
 radius = 6.0
@@ -350,6 +364,7 @@ _data = {
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_0ae7n")
+drops = Array[ExtResource("2_5fs0k")]([SubResource("Resource_36jae"), SubResource("Resource_62dmb")])
 
 [node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("2_dkpye")]
 

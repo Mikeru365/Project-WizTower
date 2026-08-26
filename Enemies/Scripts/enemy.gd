@@ -6,6 +6,10 @@ signal EnemyDestroyed( hurt_box : HurtBox )
 
 const DIR_4 = [ Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP ]
 
+@export_category("Drop")
+@export var drops: Array[EnemyDropData] = []
+@export var item_pickup_scene: PackedScene = preload("res://GeneralNodes/PickupArea/PickupArea.tscn")
+
 @export var hp : int = 3
 
 var cardinal_direction : Vector2 = Vector2.DOWN
@@ -72,4 +76,30 @@ func _take_damage( hurt_box : HurtBox ) -> void:
 		EnemyDamaged.emit( hurt_box )
 	else:
 		EnemyDestroyed.emit( hurt_box )
+		
+func drop_items() -> void:
+	if drops.is_empty() or not item_pickup_scene:
+		return
+		
+	var current_scene = get_tree().current_scene
+	if not current_scene:
+		return
+	
+	for drop_data in drops:
+		if not drop_data or not drop_data.item:
+			continue
+			
+		if randf() > drop_data.drop_chance:
+			continue
+			
+		var drop_count = randi_range(drop_data.min_count, drop_data.max_count)
+		
+		for i in range(drop_count):
+			var pickup = item_pickup_scene.instantiate()
+			var random_offset = Vector2(randf_range(-15, 15), randf_range(-15, 15))
+			pickup.global_position = global_position + random_offset
+			
+			pickup.item = drop_data.item
+			pickup.count = 1
+			current_scene.add_child(pickup)
 	

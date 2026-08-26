@@ -182,8 +182,18 @@ position = Vector2(33, 100)
 [node name="Slime5" parent="." unique_id=750645442 instance=ExtResource("6_bia53")]
 position = Vector2(429, 228)
 
+[node name="PickupArea5" parent="." unique_id=1479336692 instance=ExtResource("10_5ejyp")]
+position = Vector2(16, -116)
+item = ExtResource("11_qpvxo")
+is_instant_use = true
+
+[node name="PickupArea4" parent="." unique_id=848307887 instance=ExtResource("10_5ejyp")]
+position = Vector2(-13, -116)
+item = ExtResource("11_qpvxo")
+is_instant_use = true
+
 [node name="PickupArea3" parent="." unique_id=397673611 instance=ExtResource("10_5ejyp")]
-position = Vector2(201, 78)
+position = Vector2(-41, -115)
 item = ExtResource("11_qpvxo")
 is_instant_use = true
 

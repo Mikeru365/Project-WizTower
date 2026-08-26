@@ -18,6 +18,8 @@ func init() -> void:
 func Enter() -> void:
 	enemy.invulnerable = true
 	
+	enemy.drop_items.call_deferred()
+	
 	_direction =  enemy.global_position.direction_to( _damage_position )
 	enemy.direction = _direction
 	enemy.SetDirection( _direction )
