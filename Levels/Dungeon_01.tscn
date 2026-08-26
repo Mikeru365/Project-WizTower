@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://bkxct263dncv6" path="res://Tile Maps/Level_Tile_Map.gd" id="5_0rdfk"]
 [ext_resource type="PackedScene" uid="uid://5j0xwd2mvjgu" path="res://Enemies/Slime/Slime.tscn" id="5_urffd"]
 [ext_resource type="PackedScene" uid="uid://x8quxkm46wav" path="res://Props/Ores/Blue_Ore.tscn" id="8_88iwc"]
+[ext_resource type="PackedScene" uid="uid://cyl43102ubv1w" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoor.tscn" id="9_3noik"]
+[ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="10_hvc0q"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
@@ -507,3 +509,8 @@ position = Vector2(486, -32)
 
 [node name="BlueOre" parent="." unique_id=1207356337 instance=ExtResource("8_88iwc")]
 position = Vector2(82, 150)
+
+[node name="ItemRequirementDoor" parent="." unique_id=440031228 instance=ExtResource("9_3noik")]
+position = Vector2(104, 62)
+required_item = ExtResource("10_hvc0q")
+required_count = 110
