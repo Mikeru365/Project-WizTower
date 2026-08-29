@@ -35,12 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func show_door_ui() -> void:
 	instantiated_ui = door_ui_scene.instantiate()
-	
-	if ui_spawn_position:
-		ui_spawn_position.add_child(instantiated_ui)
-	else:
-		add_child(instantiated_ui)
-		
+	ui_spawn_position.add_child(instantiated_ui)
 	update_ui_values()
 
 func hide_door_ui() -> void:

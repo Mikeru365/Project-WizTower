@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dhew8yvwruch2" path="res://Enemies/Slime/slime.png" id="1_hsbk2"]
 [ext_resource type="Script" uid="uid://b5in8ngfqw4w5" path="res://Enemies/Scripts/EnemyDropData.gd" id="2_5fs0k"]
 [ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_dkpye"]
-[ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="3_j1ull"]
+[ext_resource type="Resource" uid="uid://5wjny0hbajvi" path="res://Items/Craftable_Items/slime_drop.tres" id="3_5fs0k"]
 [ext_resource type="Script" uid="uid://cfgirthnrjkiq" path="res://Enemies/Scripts/enemy_state_machine.gd" id="3_wyclx"]
 [ext_resource type="Script" uid="uid://b8615qpnwxxmr" path="res://Enemies/Scripts/enemy_state_idle.gd" id="4_mjfjn"]
 [ext_resource type="Script" uid="uid://28vorghskggp" path="res://Enemies/Scripts/enemy_state_wander.gd" id="5_qsqqn"]
@@ -14,12 +14,12 @@
 
 [sub_resource type="Resource" id="Resource_36jae"]
 script = ExtResource("2_5fs0k")
-item = ExtResource("3_j1ull")
+item = ExtResource("3_5fs0k")
 metadata/_custom_type_script = "uid://b5in8ngfqw4w5"
 
 [sub_resource type="Resource" id="Resource_62dmb"]
 script = ExtResource("2_5fs0k")
-item = ExtResource("3_j1ull")
+item = ExtResource("3_5fs0k")
 max_count = 2
 drop_chance = 0.325
 metadata/_custom_type_script = "uid://b5in8ngfqw4w5"

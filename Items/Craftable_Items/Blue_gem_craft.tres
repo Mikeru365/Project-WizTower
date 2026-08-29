@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://drv7da82r208b"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_ts146"]
+[ext_resource type="Texture2D" uid="uid://c115f8p2jjj27" path="res://Items/Craftable_Items/Sprites/Blue_gem_craft.png" id="2_2h7aq"]
+
+[resource]
+script = ExtResource("1_ts146")
+item_name = "Blue gem craft"
+texture = ExtResource("2_2h7aq")
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

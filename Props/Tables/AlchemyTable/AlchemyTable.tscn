@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://l4rbxa88mt7w"]
+
+[ext_resource type="Script" uid="uid://dwqwn8odrbro8" path="res://Props/Tables/AlchemyTable/alchemy_table.gd" id="1_yga8h"]
+[ext_resource type="PackedScene" uid="uid://ciotlsqvhvuwd" path="res://UI/Scenes/AlchemyTableUI/AlchemyTableUI.tscn" id="3_om06m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yga8h"]
+size = Vector2(32, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_om06m"]
+size = Vector2(32, 24)
+
+[node name="AlchemyTable" type="StaticBody2D" unique_id=1492422166 node_paths=PackedStringArray("ui_spawn_position")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_yga8h")
+table_ui_scene = ExtResource("3_om06m")
+ui_spawn_position = NodePath("Marker2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1881544486]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_yga8h")
+debug_color = Color(0.9450533, 0.19338778, 0.35176584, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=648392348]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1649123333]
+shape = SubResource("RectangleShape2D_om06m")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=276886417]
+position = Vector2(0, -18)

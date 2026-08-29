@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ciotlsqvhvuwd"]
+
+[ext_resource type="Script" uid="uid://c1cququ8oqkny" path="res://UI/Scenes/AlchemyTableUI/TableUI.gd" id="1_3funu"]
+
+[node name="AlchemyTableUi" type="Control" unique_id=1147522060]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3funu")
+
+[node name="RequiredIcon" type="Sprite2D" parent="." unique_id=1181318028]
+
+[node name="RequiredLabel" type="Label" parent="." unique_id=1461353883]
+layout_mode = 0
+offset_left = 7.0
+offset_top = -7.0
+offset_right = 34.0
+offset_bottom = 8.0
+
+[node name="RewardIcon" type="Sprite2D" parent="." unique_id=1076525042]
+position = Vector2(48, 0)
+
+[node name="RewardLabel" type="Label" parent="." unique_id=749347282]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -7.0
+offset_right = 81.0
+offset_bottom = 8.0
