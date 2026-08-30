@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ctykg8xyvbjhe"]
+
+[ext_resource type="Script" uid="uid://dn65x24ojbfj5" path="res://UI/Scenes/MainTableUI/main_table_ui.gd" id="1_83ksg"]
+
+[node name="MainTableUi" type="Control" unique_id=1795775073]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_83ksg")
+
+[node name="RequiredIcon1" type="Sprite2D" parent="." unique_id=946872099]
+position = Vector2(0, -27)
+
+[node name="RequiredLabel1" type="Label" parent="." unique_id=1946496918]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 34.0
+offset_bottom = -19.0
+
+[node name="RequiredIcon2" type="Sprite2D" parent="." unique_id=2088448438]
+position = Vector2(0, -1)
+
+[node name="RequiredLabel2" type="Label" parent="." unique_id=604942244]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 35.0
+offset_bottom = 7.0
+
+[node name="RequiredIcon3" type="Sprite2D" parent="." unique_id=589008566]
+position = Vector2(0, 23)
+
+[node name="RequiredLabel3" type="Label" parent="." unique_id=1880421983]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 34.0
+offset_bottom = 31.0
+
+[node name="RewardIcon" type="Sprite2D" parent="." unique_id=1437053782]
+position = Vector2(59, -1)
+
+[node name="RewardLabel" type="Label" parent="." unique_id=47391234]
+layout_mode = 0
+offset_left = 67.0
+offset_top = -8.0
+offset_right = 79.0
+offset_bottom = 7.0

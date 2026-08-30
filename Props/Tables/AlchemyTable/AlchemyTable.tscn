@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ciotlsqvhvuwd" path="res://UI/Scenes/AlchemyTableUI/AlchemyTableUI.tscn" id="3_om06m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yga8h"]
-size = Vector2(32, 21)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_om06m"]
 size = Vector2(32, 24)
@@ -17,7 +17,7 @@ table_ui_scene = ExtResource("3_om06m")
 ui_spawn_position = NodePath("Marker2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1881544486]
-position = Vector2(0, -1.5)
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_yga8h")
 debug_color = Color(0.9450533, 0.19338778, 0.35176584, 0.41960785)
 

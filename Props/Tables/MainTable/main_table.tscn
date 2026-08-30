@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://rn2sq7ypluoo"]
+
+[ext_resource type="Script" uid="uid://dmq1ta20nfrgm" path="res://Props/Tables/MainTable/main_table.gd" id="1_qex6x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ymbcy"]
+size = Vector2(32.125, 18)
+
+[node name="MainTable" type="StaticBody2D" unique_id=1623586684 node_paths=PackedStringArray("ui_spawn_position")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_qex6x")
+ui_spawn_position = NodePath("Marker2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1283900469]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ymbcy")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1899605484]
+position = Vector2(0, -17)
