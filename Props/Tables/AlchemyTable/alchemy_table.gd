@@ -15,6 +15,20 @@ var current_level_index: int = 0
 var is_fully_completed: bool = false
 var player_in_range: bool = false
 var instantiated_ui: Node = null
+var deposited_amount: int = 0
+
+func _ready() -> void:
+	add_to_group("saved_tables")
+	load_table_data()
+
+func load_table_data() -> void:
+	var tables_data = SaveManager.save_data.get("tables", {})
+	
+	if tables_data.has(name):
+		var my_data = tables_data[name]
+		current_level_index = int(my_data.get("current_level_index", 0))
+		is_fully_completed = my_data.get("is_fully_completed", false)
+		deposited_amount = int(my_data.get("deposited_amount", 0))
 
 func _process(_delta: float) -> void:
 	if is_fully_completed or not PlayerManager.player:
@@ -40,16 +54,19 @@ func show_table_ui() -> void:
 	update_ui_values()
 
 func hide_table_ui() -> void:
-	instantiated_ui.queue_free()
-	instantiated_ui = null
+	if instantiated_ui:
+		instantiated_ui.queue_free()
+		instantiated_ui = null
 
 func update_ui_values() -> void:
+	if current_level_index >= levels.size() or not instantiated_ui:
+		return
+		
 	var current_level_data = levels[current_level_index]
-	var current_amount = get_player_item_count(current_level_data.required_item)
-	
+
 	instantiated_ui.setup(
 		current_level_data.required_item,
-		current_amount,
+		deposited_amount, 
 		current_level_data.required_count,
 		current_level_data.reward_item,
 		current_level_data.reward_count
@@ -62,43 +79,40 @@ func get_player_item_count(target_item: Item) -> int:
 			total_count += slot.count
 	return total_count
 
+
 func try_progress_table() -> void:
 	if current_level_index >= levels.size():
 		return
 		
 	var current_level_data = levels[current_level_index]
 	var inventory: Inventory = PlayerManager.player.inv
+	var amount_needed = current_level_data.required_count - deposited_amount
+	var player_has = get_player_item_count(current_level_data.required_item)
+	var amount_to_deposit = min(amount_needed, player_has)
+	
+	if amount_to_deposit > 0:
+		inventory.remove_item(current_level_data.required_item, amount_to_deposit)
+		deposited_amount += amount_to_deposit
 		
-	if inventory.has_count(current_level_data.required_item, current_level_data.required_count):
-		inventory.remove_item(current_level_data.required_item, current_level_data.required_count)
+	if deposited_amount >= current_level_data.required_count:
 		spawn_reward(current_level_data.reward_item, current_level_data.reward_count)
+		deposited_amount = 0
+		current_level_index += 1
 		
-		match current_level_index:
-			0:
-				current_level_index = 1
-			1:
-				current_level_index = 2
-			2:
-				is_fully_completed = true
-				hide_table_ui()
-				return
-			_:
-				current_level_index += 1
-				if current_level_index >= levels.size():
-					is_fully_completed = true
-					hide_table_ui()
-					return
+		if current_level_index >= levels.size():
+			is_fully_completed = true
+			hide_table_ui()
+			return
+			
+	update_ui_values()
 
-		update_ui_values()
-	else:
-		update_ui_values()
 
 func spawn_reward(item: Item, count: int) -> void:
 	var current_scene = get_tree().current_scene
 
 	for i in range(count):
 		var pickup = item_pickup_scene.instantiate()
-		var random_offset = Vector2(randf_range(15, 15), randf_range(15, 15))
+		var random_offset = Vector2(randf_range(-1, 15), randf_range(-1, 15))
 		pickup.global_position = global_position + random_offset
 		
 		pickup.item = item

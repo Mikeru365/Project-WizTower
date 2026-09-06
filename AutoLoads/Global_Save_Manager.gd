@@ -23,9 +23,9 @@ var save_data: Dictionary = {
 	"dungeon": {
 		"is_in_dungeon": false,
 		"contamination_level": 0.0
-	}
+	},
+	"tables": {}
 
-	
 }
 
 ## Gathers current player and scene data, serializes the dictionary to JSON, and writes it to the save file.
@@ -34,6 +34,7 @@ func save() -> void:
 	update_inventory_data()
 	update_scene_data()
 	update_dungeon_data()
+	update_tables_data()
 	var file := FileAccess.open( FILE_PATH + "SAVE.sav", FileAccess.WRITE)
 	var json = JSON.stringify( save_data )
 	file.store_line( json )
@@ -109,10 +110,6 @@ func update_inventory_data() -> void:
 
 func load_inventory_data() -> void:
 	var inventory = inventory_resource
-	
-	if not inventory:
-		print("Błąd: Nie znaleziono zasobu ekwipunku!")
-		return
 
 	var saved_inventory = save_data.get("inventory", [])
 
@@ -146,9 +143,27 @@ func load_dungeon_data() -> void:
 	else:
 		DungeonManager.load_dungeon_state(false, 0.0)
 
+
 ## Updates the save_data dictionary with the file path of the currently active scene tree node.
 func update_scene_data() -> void:
 	var current_scene = get_tree().current_scene
 	if current_scene:
 		save_data["scene_path"] = current_scene.scene_file_path
-	
+		
+func update_tables_data() -> void:
+	var tables_dict = save_data.get("tables", {})
+	var tables = get_tree().get_nodes_in_group("saved_tables")
+	for table in tables:
+		var t_data = {
+			"current_level_index": table.current_level_index,
+			"is_fully_completed": table.is_fully_completed
+		}
+		
+		if "deposited_amounts" in table:
+			t_data["deposited_amounts"] = table.deposited_amounts
+		elif "deposited_amount" in table:
+			t_data["deposited_amount"] = table.deposited_amount
+			
+		tables_dict[table.name] = t_data
+		
+	save_data["tables"] = tables_dict

@@ -1035,10 +1035,17 @@ metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_w6edt"]
 script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 50
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 2"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_vi5q4"]
 script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 3"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_vvn27"]
@@ -1049,10 +1056,16 @@ metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_7v62n"]
 script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 2"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_n3bop"]
 script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 3"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_smitr"]
