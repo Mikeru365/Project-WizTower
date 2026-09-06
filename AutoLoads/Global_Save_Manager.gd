@@ -16,14 +16,22 @@ var save_data: Dictionary = {
 		"pos_x": 0.0,
 		"pos_y": 0.0
 	},
-	"scene_path": ""
+	"inventory": [],
+	"scene_path": "",
+	"dungeon": {
+		"is_in_dungeon": false,
+		"contamination_level": 0.0
+	}
+
 	
 }
 
 ## Gathers current player and scene data, serializes the dictionary to JSON, and writes it to the save file.
 func save() -> void:
 	update_player_data()
+	update_inventory_data()
 	update_scene_data()
+	update_dungeon_data()
 	var file := FileAccess.open( FILE_PATH + "SAVE.sav", FileAccess.WRITE)
 	var json = JSON.stringify( save_data )
 	file.store_line( json )
@@ -51,6 +59,8 @@ func load() -> void:
 		save_data = json.get_data()
 		
 		PlayerManager.load_player_data(save_data)
+		load_inventory_data()
+		load_dungeon_data()
 		
 		var scene_path = save_data.get("scene_path", "")
 		if scene_path != "" and ResourceLoader.exists(scene_path):
@@ -72,6 +82,66 @@ func update_player_data() -> void:
 	save_data["player"]["pos_x"] = p.global_position.x
 	save_data["player"]["pos_y"] = p.global_position.y
 	
+	
+func update_inventory_data() -> void:
+	if not PlayerManager.player or not PlayerManager.player.inv:
+		return
+
+	var inventory: Inventory = PlayerManager.player.inv
+	var serialized_items = []
+
+	for slot in inventory.items:
+		if slot and slot.item != null and slot.count > 0:
+			serialized_items.append({
+				"item_path": slot.item.resource_path,
+				"count": slot.count
+			})
+		else:
+			serialized_items.append({
+				"item_path": "",
+				"count": 0
+			})
+			
+	save_data["inventory"] = serialized_items
+
+
+func load_inventory_data() -> void:
+	if not PlayerManager.player or not PlayerManager.player.inv:
+		return
+
+	var inventory: Inventory = PlayerManager.player.inv
+	var saved_inventory = save_data.get("inventory", [])
+
+	for i in range(inventory.items.size()):
+		inventory.items[i] = ItemStack.new(null, 0)
+
+	for i in range(min(saved_inventory.size(), inventory.items.size())):
+		var slot_data = saved_inventory[i]
+		var item_path = slot_data.get("item_path", "")
+		var count = slot_data.get("count", 0)
+
+		if item_path != "" and ResourceLoader.exists(item_path):
+			var loaded_item = load(item_path) as Item
+			if loaded_item:
+				inventory.items[i] = ItemStack.new(loaded_item, count)
+
+	inventory.inventory_updated.emit()
+
+
+func update_dungeon_data() -> void:
+	save_data["dungeon"]["is_in_dungeon"] = DungeonManager.is_in_dungeon
+	save_data["dungeon"]["contamination_level"] = DungeonManager.contamination_level
+
+
+func load_dungeon_data() -> void:
+	var dungeon_data = save_data.get("dungeon", {})
+	var in_dungeon = dungeon_data.get("is_in_dungeon", false)
+	var cont_level = dungeon_data.get("contamination_level", 0.0)
+	
+	if in_dungeon:
+		DungeonManager.load_dungeon_state(true, cont_level)
+	else:
+		DungeonManager.load_dungeon_state(false, 0.0)
 
 ## Updates the save_data dictionary with the file path of the currently active scene tree node.
 func update_scene_data() -> void:

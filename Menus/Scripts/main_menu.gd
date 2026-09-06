@@ -16,22 +16,15 @@ func _ready() -> void:
 	continue_button.grab_focus()
 	pass
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
+
 func _continue_game() -> void:
 	GameManager.change_state(GameState.PLAYING)
-	pass
 	
 func _quit_game() -> void:
 	get_tree().quit()
-	pass
 	
 func _option_menu() -> void:
 	GameManager.change_state(GameState.OPTIONS_MENU)
-	pass
 	
 func _load_save_file() -> void:
 	SaveManager.load()
-	pass

@@ -27,6 +27,7 @@ func _ready() -> void:
 	
 	if DungeonManager.is_in_dungeon:
 		contamination_bar.visible = true
+		contamination_bar.max_value = DungeonManager.max_contamination
 		contamination_bar.value = DungeonManager.contamination_level
 	else:
 		contamination_bar.visible = false

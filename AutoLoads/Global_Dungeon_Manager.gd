@@ -22,6 +22,16 @@ func _process(delta: float) -> void:
 			if damage_timer >= damage_interval:
 				damage_timer = 0.0
 				trigger_contamination_damage()
+				
+func load_dungeon_state(in_dungeon: bool, cont_level: float) -> void:
+	is_in_dungeon = in_dungeon
+	contamination_level = cont_level
+	damage_timer = 0.0
+	contamination_updated.emit(contamination_level, max_contamination)
+	if is_in_dungeon:
+		dungeon_entered.emit()
+	else:
+		dungeon_exited.emit()
 
 func enter_dungeon() -> void:
 	is_in_dungeon = true

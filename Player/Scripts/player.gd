@@ -26,7 +26,6 @@ func _ready() -> void:
 	
 	state_machine.Initialize(self)
 	hit_box.Damaged.connect(_take_damage)
-	inv.add_item(ItemStack.new(blue_gem, 5))
 	await get_tree().process_frame
 	
 	if PlayerManager.has_loaded_position:
@@ -148,7 +147,3 @@ func teleport_to_cave_entrance() -> void:
 	
 	LevelManager.target_spawn_name = "SpawnFromCave"
 	LevelManager.load_new_level(main_world_scene, "SpawnFromCave")
-	
-	
-	
-	
