@@ -8,6 +8,8 @@ signal game_saved
 ## Signal emitted when the game state has been successfully loaded from disk.
 signal game_loaded
 
+@onready var inventory_resource: Inventory = preload("res://UI/Scenes/player_inventory.tres")
+
 ## Dictionary structuring the default save data, containing player stats and current scene path.
 var save_data: Dictionary = {
 	"player": {
@@ -106,10 +108,12 @@ func update_inventory_data() -> void:
 
 
 func load_inventory_data() -> void:
-	if not PlayerManager.player or not PlayerManager.player.inv:
+	var inventory = inventory_resource
+	
+	if not inventory:
+		print("Błąd: Nie znaleziono zasobu ekwipunku!")
 		return
 
-	var inventory: Inventory = PlayerManager.player.inv
 	var saved_inventory = save_data.get("inventory", [])
 
 	for i in range(inventory.items.size()):
@@ -126,7 +130,6 @@ func load_inventory_data() -> void:
 				inventory.items[i] = ItemStack.new(loaded_item, count)
 
 	inventory.inventory_updated.emit()
-
 
 func update_dungeon_data() -> void:
 	save_data["dungeon"]["is_in_dungeon"] = DungeonManager.is_in_dungeon
