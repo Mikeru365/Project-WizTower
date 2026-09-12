@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cilwxfj6087v5" path="res://Menus/Scripts/main_menu.gd" id="1_jcepu"]
 [ext_resource type="Texture2D" uid="uid://bfk1a3itpgs8r" path="res://Menus/Background.png" id="2_vbeh3"]
+[ext_resource type="Theme" uid="uid://wmwvkq8kfvv7" path="res://Menus/MainTheme.tres" id="3_0jrdo"]
 
 [node name="MainMenu" type="Control" unique_id=1262438109]
 layout_mode = 3
@@ -17,10 +18,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -318.0
-offset_top = -70.0
-offset_right = 99.0
-offset_bottom = 126.0
+offset_left = -357.0
+offset_top = -52.0
+offset_right = 60.0
+offset_bottom = 144.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_vbeh3")
@@ -39,6 +40,7 @@ offset_right = 19.5
 offset_bottom = -76.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 64
 text = "WizTower"
 
 [node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1001383544]
@@ -48,26 +50,36 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -48.5
-offset_top = -39.0
-offset_right = 48.5
-offset_bottom = 97.0
+offset_left = -24.25
+offset_top = -40.0
+offset_right = 24.25
+offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 2
 
 [node name="ContinueButton" type="Button" parent="ButtonsContainer" unique_id=2078916521]
 layout_mode = 2
-text = "Kontynuuj"
+theme = ExtResource("3_0jrdo")
+theme_type_variation = &"StarGameButton"
+theme_override_font_sizes/font_size = 34
+text = "                 "
 
 [node name="LoadButton" type="Button" parent="ButtonsContainer" unique_id=294438124]
 layout_mode = 2
-text = "Wczytaj grę"
+theme = ExtResource("3_0jrdo")
+theme_type_variation = &"LoadButton"
+theme_override_font_sizes/font_size = 16
+text = " "
 
 [node name="OptionButton" type="Button" parent="ButtonsContainer" unique_id=123767427]
 layout_mode = 2
-text = "Opcje"
+theme = ExtResource("3_0jrdo")
+theme_type_variation = &"Option"
+text = " "
 
 [node name="LeaveButton" type="Button" parent="ButtonsContainer" unique_id=1846680569]
 layout_mode = 2
-text = "Wyjdź z gry"
+theme = ExtResource("3_0jrdo")
+theme_type_variation = &"ExitButton"
+text = " "

@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://dmienr6jw7vkl"]
 
-[ext_resource type="Texture2D" uid="uid://cx3m1rw8voavo" path="res://UI/Sprites/Inventory_Slot.png" id="1_c61r3"]
 [ext_resource type="Script" uid="uid://cuyge7x3s3b35" path="res://UI/Scenes/inventory_ui_slot.gd" id="1_teg3g"]
+[ext_resource type="Texture2D" uid="uid://brlicu1c5sajr" path="res://UI/Sprites/Inventory system.png" id="2_teg3g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky3s8"]
+atlas = ExtResource("2_teg3g")
+region = Rect2(103, 184, 17, 17)
 
 [node name="Inventory_UI_Slot" type="Panel" unique_id=938610846]
 self_modulate = Color(1, 1, 1, 0)
@@ -11,7 +15,7 @@ offset_bottom = 16.0
 script = ExtResource("1_teg3g")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2142197679]
-texture = ExtResource("1_c61r3")
+texture = SubResource("AtlasTexture_ky3s8")
 centered = false
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1883505940]

@@ -1,0 +1,208 @@
+[gd_resource type="Theme" format=3 uid="uid://wmwvkq8kfvv7"]
+
+[ext_resource type="Texture2D" uid="uid://0hqn50xun6no" path="res://Menus/Menu system.png" id="1_t64k2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3dxgn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glfr2"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(304, 175, 48, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eqc8o"]
+texture = SubResource("AtlasTexture_glfr2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r80sb"]
+texture = SubResource("AtlasTexture_glfr2")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a30mj"]
+load_path = "res://.godot/imported/Menu system.png-d03cef2304ce2a499d8115abc070be33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ou6m5"]
+atlas = SubResource("CompressedTexture2D_a30mj")
+region = Rect2(240, 175, 48, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n8icg"]
+texture = SubResource("AtlasTexture_ou6m5")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56v3t"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(368, 177, 48, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_42cq0"]
+texture = SubResource("AtlasTexture_56v3t")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t64k2"]
+load_path = "res://.godot/imported/Menu system.png-d03cef2304ce2a499d8115abc070be33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dxgn"]
+atlas = SubResource("CompressedTexture2D_t64k2")
+region = Rect2(512, 112, 16, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jxn03"]
+texture = SubResource("AtlasTexture_3dxgn")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cx7qt"]
+texture = SubResource("AtlasTexture_3dxgn")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t64k2"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(512, 144, 16, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lel4p"]
+texture = SubResource("AtlasTexture_t64k2")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3dxgn"]
+load_path = "res://.godot/imported/Menu system.png-d03cef2304ce2a499d8115abc070be33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxn03"]
+atlas = SubResource("CompressedTexture2D_3dxgn")
+region = Rect2(512, 177, 16, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glfr2"]
+texture = SubResource("AtlasTexture_jxn03")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yws1o"]
+load_path = "res://.godot/imported/Menu system.png-d03cef2304ce2a499d8115abc070be33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt33s"]
+atlas = SubResource("CompressedTexture2D_yws1o")
+region = Rect2(304, 111, 48, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_if6sr"]
+texture = SubResource("AtlasTexture_mt33s")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uscm7"]
+texture = SubResource("AtlasTexture_mt33s")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j8kdc"]
+load_path = "res://.godot/imported/Menu system.png-d03cef2304ce2a499d8115abc070be33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_611us"]
+atlas = SubResource("CompressedTexture2D_j8kdc")
+region = Rect2(240, 111, 48, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6kghf"]
+texture = SubResource("AtlasTexture_611us")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h7v0"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(368, 113, 48, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0upk"]
+texture = SubResource("AtlasTexture_7h7v0")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8qua"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(304, 143, 48, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33lqy"]
+texture = SubResource("AtlasTexture_u8qua")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8tlc6"]
+texture = SubResource("AtlasTexture_u8qua")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_equu1"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(240, 143, 48, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihay7"]
+texture = SubResource("AtlasTexture_equu1")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_42p6y"]
+load_path = "res://.godot/imported/Menu system.png-d03cef2304ce2a499d8115abc070be33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tg3ix"]
+atlas = SubResource("CompressedTexture2D_42p6y")
+region = Rect2(368, 145, 48, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mo1ry"]
+texture = SubResource("AtlasTexture_tg3ix")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lel4p"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(198, 272, 85, 158)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yvdf7"]
+texture = SubResource("AtlasTexture_lel4p")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvdf7"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(582, 457, 53, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q3q2g"]
+texture = SubResource("AtlasTexture_yvdf7")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ew2yh"]
+load_path = "res://.godot/imported/Menu system.png-d03cef2304ce2a499d8115abc070be33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uslcc"]
+atlas = SubResource("CompressedTexture2D_ew2yh")
+region = Rect2(91, 51, 58, 26)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yrl3r"]
+texture = SubResource("AtlasTexture_uslcc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p1gxa"]
+texture = SubResource("AtlasTexture_uslcc")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_klv3w"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(91, 19, 58, 26)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8eld3"]
+texture = SubResource("AtlasTexture_klv3w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xinhq"]
+texture = SubResource("AtlasTexture_klv3w")
+
+[resource]
+Button/styles/normal = SubResource("StyleBoxTexture_3dxgn")
+ExitButton/base_type = &"Button"
+ExitButton/styles/focus = SubResource("StyleBoxTexture_eqc8o")
+ExitButton/styles/hover = SubResource("StyleBoxTexture_r80sb")
+ExitButton/styles/normal = SubResource("StyleBoxTexture_n8icg")
+ExitButton/styles/pressed = SubResource("StyleBoxTexture_42cq0")
+GameMenuButton/base_type = &"Button"
+GameMenuButton/styles/focus = SubResource("StyleBoxTexture_jxn03")
+GameMenuButton/styles/hover = SubResource("StyleBoxTexture_cx7qt")
+GameMenuButton/styles/normal = SubResource("StyleBoxTexture_lel4p")
+GameMenuButton/styles/pressed = SubResource("StyleBoxTexture_glfr2")
+LoadButton/base_type = &"Button"
+LoadButton/styles/focus = SubResource("StyleBoxTexture_if6sr")
+LoadButton/styles/hover = SubResource("StyleBoxTexture_uscm7")
+LoadButton/styles/normal = SubResource("StyleBoxTexture_6kghf")
+LoadButton/styles/pressed = SubResource("StyleBoxTexture_g0upk")
+Option/base_type = &"Button"
+Option/styles/focus = SubResource("StyleBoxTexture_33lqy")
+Option/styles/hover = SubResource("StyleBoxTexture_8tlc6")
+Option/styles/normal = SubResource("StyleBoxTexture_ihay7")
+Option/styles/pressed = SubResource("StyleBoxTexture_mo1ry")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_yvdf7")
+Pauselabel/base_type = &"Label"
+Pauselabel/styles/focus = null
+Pauselabel/styles/normal = SubResource("StyleBoxTexture_q3q2g")
+StarGameButton/base_type = &"Button"
+StarGameButton/styles/focus = SubResource("StyleBoxTexture_yrl3r")
+StarGameButton/styles/hover = SubResource("StyleBoxTexture_p1gxa")
+StarGameButton/styles/normal = SubResource("StyleBoxTexture_8eld3")
+StarGameButton/styles/pressed = SubResource("StyleBoxTexture_xinhq")

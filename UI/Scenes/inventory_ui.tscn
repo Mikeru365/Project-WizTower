@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://cgeohbs5lr4dy"]
 
 [ext_resource type="Script" uid="uid://basm2u2y3v26d" path="res://UI/Scripts/inventory_ui.gd" id="1_2anb4"]
-[ext_resource type="Texture2D" uid="uid://cp1wmuw5hkwue" path="res://UI/Sprites/Inventory_Background.png" id="2_kv7xw"]
+[ext_resource type="Texture2D" uid="uid://brlicu1c5sajr" path="res://UI/Sprites/Inventory system.png" id="2_locs3"]
 [ext_resource type="PackedScene" uid="uid://dmienr6jw7vkl" path="res://UI/Scenes/inventory_ui_slot.tscn" id="3_locs3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7o0lq"]
+atlas = ExtResource("2_locs3")
+region = Rect2(272, 144, 128, 130)
 
 [node name="Inventory_UI" type="Control" unique_id=1649050622]
 custom_minimum_size = Vector2(110, 85)
@@ -17,13 +21,15 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_kv7xw")
-patch_margin_left = 6
-patch_margin_top = 6
-patch_margin_right = 6
-patch_margin_bottom = 6
+texture = SubResource("AtlasTexture_7o0lq")
+region_rect = Rect2(0, 0, 127, 130)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 1
+patch_margin_bottom = 4
 
 [node name="GridContainer" type="GridContainer" parent="NinePatchRect" unique_id=1403062832]
 layout_mode = 1

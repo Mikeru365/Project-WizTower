@@ -1,9 +1,9 @@
 class_name PauseMenuUI extends CanvasLayer
 
-@onready var resume_button: Button = $VBoxContainer/ResumeButton
-@onready var main_menu_button: Button = $VBoxContainer/MainMenuButton
-@onready var save_button: Button = $VBoxContainer/SaveButton
-@onready var load_button: Button = $VBoxContainer/LoadButton
+@onready var resume_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ResumeButton
+@onready var main_menu_button: Button = $PanelContainer/MarginContainer/VBoxContainer/MainMenuButton
+@onready var save_button: Button = $PanelContainer/MarginContainer/VBoxContainer/SaveButton
+@onready var load_button: Button = $PanelContainer/MarginContainer/VBoxContainer/LoadButton
 
 const GameState = GameManager.GameState
 
