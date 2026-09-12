@@ -8,6 +8,8 @@ class_name EnemyStateWander extends EnemyState
 @export var state_cycles_min : int =  1
 @export var state_cycles_max : int =  3
 @export var next_state : EnemyState
+@export var chase_state : EnemyState
+@export var vision_range : float = 80.0
 
 var _timer : float = 0.0
 var _direction : Vector2
@@ -33,6 +35,11 @@ func Exit() -> void:
 	
 ## What happens during the _process in this state
 func Process( _delta : float ) -> EnemyState:
+	if enemy.player and chase_state:
+		var distance = enemy.global_position.distance_to(enemy.player.global_position)
+		if distance <= vision_range:
+			return chase_state
+			
 	_timer -= _delta
 	if _timer <= 0:
 		return next_state
