@@ -4,8 +4,8 @@ class_name EnemyStateRetreat extends EnemyState
 @export var retreat_speed : float = 45.0
 
 @export_category("AI")
-@export var state_duration_min : float = 0.5 # Minimalny czas wycofywania
-@export var state_duration_max : float = 1.0 # Maksymalny czas wycofywania
+@export var state_duration_min : float = 0.5
+@export var state_duration_max : float = 1.0
 @export var next_state : EnemyState
 
 var _timer : float = 0.0
