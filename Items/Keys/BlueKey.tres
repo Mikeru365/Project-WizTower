@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cgk21pbw6ywhg"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_lav7i"]
+[ext_resource type="Texture2D" uid="uid://cbq2s7c61bdr0" path="res://Items/Keys/Set 2.1 no shadow.png" id="2_kcqt7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouj6b"]
+atlas = ExtResource("2_kcqt7")
+region = Rect2(129, 33, 14, 10)
+
+[resource]
+script = ExtResource("1_lav7i")
+item_name = "Blue Key"
+texture = SubResource("AtlasTexture_ouj6b")
+max_stack_size = 1
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

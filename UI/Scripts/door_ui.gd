@@ -1,7 +1,7 @@
 class_name DoorUI extends Control
 
 @onready var count_label: Label = $CountLabel
-@onready var item_icon: Sprite2D = $ItemIcon
+@onready var item_icon: Sprite2D = $PanelContainer/ItemIcon
 
 func setup(item: Item, current: int, required: int) -> void:
 	if item and item_icon:

@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cyl43102ubv1w"]
 
-[ext_resource type="Texture2D" uid="uid://byta7armaht50" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoorSprite.png" id="1_fu6xr"]
 [ext_resource type="Script" uid="uid://cotutoeodu6mb" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoor.gd" id="1_rrsbs"]
 [ext_resource type="PackedScene" uid="uid://dq6sl7j5ktrut" path="res://UI/Scenes/DoorsUI/DoorUI.tscn" id="2_iglf3"]
 
@@ -17,20 +16,17 @@ script = ExtResource("1_rrsbs")
 door_ui_scene = ExtResource("2_iglf3")
 ui_spawn_position = NodePath("Marker2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2055321159]
-texture = ExtResource("1_fu6xr")
-
 [node name="InteractionArea" type="Area2D" parent="." unique_id=291885353]
 collision_layer = 16
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1996114880]
 shape = SubResource("RectangleShape2D_fu6xr")
-debug_color = Color(0.2767258, 0.5319785, 0.91714853, 0.59607846)
+debug_color = Color(0.30440977, 0.52013695, 0.9447185, 0.59607846)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1731858994]
 shape = SubResource("RectangleShape2D_rrsbs")
 debug_color = Color(0.8778167, 0.34127772, 0.080667056, 0.41960785)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=15311285]
-position = Vector2(0, -12)
+position = Vector2(-24, -37)

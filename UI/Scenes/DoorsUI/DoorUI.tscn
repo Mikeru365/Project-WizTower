@@ -1,21 +1,29 @@
 [gd_scene format=3 uid="uid://dq6sl7j5ktrut"]
 
 [ext_resource type="Script" uid="uid://dk0s3e6xqrfi0" path="res://UI/Scripts/door_ui.gd" id="1_hqqle"]
+[ext_resource type="Theme" uid="uid://b04eu7dqsxs5a" path="res://UI/Sprites/Items_Req_Menu.tres" id="2_jeymt"]
 
 [node name="DoorUi" type="Control" unique_id=638103213]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+size_flags_horizontal = 0
+size_flags_vertical = 0
 script = ExtResource("1_hqqle")
 
-[node name="ItemIcon" type="Sprite2D" parent="." unique_id=1839464891]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=913873631]
+layout_mode = 1
+offset_right = 48.0
+offset_bottom = 25.0
+theme = ExtResource("2_jeymt")
+
+[node name="ItemIcon" type="Sprite2D" parent="PanelContainer" unique_id=1839464891]
+position = Vector2(10, 12)
 
 [node name="CountLabel" type="Label" parent="." unique_id=1341052913]
 layout_mode = 0
-offset_left = 7.0
-offset_top = -8.0
-offset_right = 33.0
-offset_bottom = 8.0
+offset_left = 19.0
+offset_top = 4.0
+offset_right = 46.0
+offset_bottom = 19.0
+size_flags_horizontal = 8
+horizontal_alignment = 1

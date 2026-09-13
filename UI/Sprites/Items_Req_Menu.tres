@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://b04eu7dqsxs5a"]
+
+[ext_resource type="Texture2D" uid="uid://23qd6wd1vvoq" path="res://UI/Sprites/Dialogue system.png" id="1_ag3rr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puvvg"]
+atlas = ExtResource("1_ag3rr")
+region = Rect2(100, 465, 136, 46)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mcuya"]
+texture = SubResource("AtlasTexture_puvvg")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+
+[resource]
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_mcuya")

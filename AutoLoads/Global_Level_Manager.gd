@@ -37,8 +37,8 @@ func load_new_level(level_path: String, spawn_name: String) -> void:
 	target_spawn_name = spawn_name
 	level_load_started.emit()
 	
-	if SaveManager.has_method("update_tables_data"):
-		SaveManager.update_tables_data()
+	SaveManager.update_tables_data()
+	SaveManager.update_doors_data()
 	
 	# Wait briefly to allow any cleanup or loading indicators to display.
 	await get_tree().create_timer(0.1).timeout

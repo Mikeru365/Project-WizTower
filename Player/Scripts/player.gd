@@ -7,8 +7,8 @@ signal HealthChanged
 @export var inv: Inventory
 
 var invulnerable : bool = false
-var hp : int = 6
-var max_hp : int = 6
+var hp : int = 16
+var max_hp : int = 16
 var blue_gem = preload("res://Items/Craftable_Items/blue_gem.tres")
 
 var direction : Vector2 = Vector2.ZERO

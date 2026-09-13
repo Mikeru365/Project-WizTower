@@ -4,9 +4,9 @@ extends Node
 var player: Player
 
 ## Current health points of the player. Defaults to 6.
-var hp: int = 6
+var hp: int = 16
 ## Maximum health points capacity of the player. Defaults to 6.
-var max_hp: int = 6
+var max_hp: int = 16
 ## The 2D world position loaded from a save file, used to restore player placement.
 var loaded_position: Vector2 = Vector2.ZERO
 ## Flag indicating whether a valid saved position has been loaded and is pending application.

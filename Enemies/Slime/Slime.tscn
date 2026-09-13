@@ -475,10 +475,12 @@ script = ExtResource("12_j1ull")
 lost_state = NodePath("../Idle")
 attack_state = NodePath("../Attack")
 
-[node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=159413]
+[node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=159413 node_paths=PackedStringArray("next_state")]
 script = ExtResource("13_36jae")
+next_state = NodePath("../Retreat")
 
-[node name="Retreat" type="Node" parent="EnemyStateMachine" unique_id=1890401082]
+[node name="Retreat" type="Node" parent="EnemyStateMachine" unique_id=1890401082 node_paths=PackedStringArray("next_state")]
 script = ExtResource("14_62dmb")
+next_state = NodePath("../Idle")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=815846672]
