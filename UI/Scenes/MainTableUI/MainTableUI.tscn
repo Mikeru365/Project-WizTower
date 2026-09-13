@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ctykg8xyvbjhe"]
 
 [ext_resource type="Script" uid="uid://dn65x24ojbfj5" path="res://UI/Scenes/MainTableUI/main_table_ui.gd" id="1_83ksg"]
+[ext_resource type="Theme" uid="uid://b04eu7dqsxs5a" path="res://UI/Sprites/Items_Req_Menu.tres" id="2_em7j4"]
+[ext_resource type="Texture2D" uid="uid://btwmtyqxwocs2" path="res://Items/Craftable_Items/Sprites/blue_gem.png" id="3_lsokw"]
 
 [node name="MainTableUi" type="Control" unique_id=1795775073]
 layout_mode = 3
@@ -11,42 +13,101 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_83ksg")
 
-[node name="RequiredIcon1" type="Sprite2D" parent="." unique_id=946872099]
-position = Vector2(0, -27)
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=41209638]
+layout_mode = 1
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 100.0
+offset_bottom = 62.0
+theme = ExtResource("2_em7j4")
 
-[node name="RequiredLabel1" type="Label" parent="." unique_id=1946496918]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=765791444]
 layout_mode = 0
-offset_left = 8.0
-offset_top = -34.0
-offset_right = 34.0
-offset_bottom = -19.0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="RequiredIcon2" type="Sprite2D" parent="." unique_id=2088448438]
-position = Vector2(0, -1)
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1846230994]
+layout_mode = 2
+size_flags_horizontal = 4
 
-[node name="RequiredLabel2" type="Label" parent="." unique_id=604942244]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=435149740]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1638834698]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme = ExtResource("2_em7j4")
+
+[node name="RequiredIcon1" type="Sprite2D" parent="HBoxContainer/VBoxContainer/HBoxContainer/Panel" unique_id=946872099]
+position = Vector2(8, 8)
+texture = ExtResource("3_lsokw")
+
+[node name="RequiredLabel1" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1946496918]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1045079931]
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=495393191]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme = ExtResource("2_em7j4")
+
+[node name="RequiredIcon2" type="Sprite2D" parent="HBoxContainer/VBoxContainer/HBoxContainer2/Panel2" unique_id=2088448438]
+position = Vector2(8, 8)
+texture = ExtResource("3_lsokw")
+
+[node name="RequiredLabel2" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=604942244]
+layout_mode = 2
+text = "100/100"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1574879248]
+layout_mode = 2
+
+[node name="Panel3" type="Panel" parent="HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=886126593]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme = ExtResource("2_em7j4")
+
+[node name="RequiredIcon3" type="Sprite2D" parent="HBoxContainer/VBoxContainer/HBoxContainer3/Panel3" unique_id=589008566]
+position = Vector2(8, 8)
+texture = ExtResource("3_lsokw")
+
+[node name="RequiredLabel3" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1880421983]
+layout_mode = 2
+text = "100/100"
+
+[node name="GridContainer2" type="GridContainer" parent="HBoxContainer" unique_id=1146914474]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Panel" type="Panel" parent="HBoxContainer/GridContainer2" unique_id=1028395547]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme = ExtResource("2_em7j4")
+theme_type_variation = &"arrow"
+
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer" unique_id=662154425]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="Panel4" type="Panel" parent="HBoxContainer/GridContainer" unique_id=1273480736]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme = ExtResource("2_em7j4")
+
+[node name="RewardIcon" type="Sprite2D" parent="HBoxContainer/GridContainer/Panel4" unique_id=1437053782]
+position = Vector2(8, 8)
+texture = ExtResource("3_lsokw")
+
+[node name="RewardLabel" type="Label" parent="HBoxContainer/GridContainer/Panel4" unique_id=47391234]
 layout_mode = 0
-offset_left = 8.0
-offset_top = -8.0
-offset_right = 35.0
-offset_bottom = 7.0
-
-[node name="RequiredIcon3" type="Sprite2D" parent="." unique_id=589008566]
-position = Vector2(0, 23)
-
-[node name="RequiredLabel3" type="Label" parent="." unique_id=1880421983]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 16.0
-offset_right = 34.0
-offset_bottom = 31.0
-
-[node name="RewardIcon" type="Sprite2D" parent="." unique_id=1437053782]
-position = Vector2(59, -1)
-
-[node name="RewardLabel" type="Label" parent="." unique_id=47391234]
-layout_mode = 0
-offset_left = 67.0
-offset_top = -8.0
-offset_right = 79.0
-offset_bottom = 7.0
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 29.0
+offset_bottom = 16.0
+text = "100"

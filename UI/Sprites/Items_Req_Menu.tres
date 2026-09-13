@@ -1,6 +1,15 @@
 [gd_resource type="Theme" format=3 uid="uid://b04eu7dqsxs5a"]
 
 [ext_resource type="Texture2D" uid="uid://23qd6wd1vvoq" path="res://UI/Sprites/Dialogue system.png" id="1_ag3rr"]
+[ext_resource type="Texture2D" uid="uid://brlicu1c5sajr" path="res://UI/Sprites/Inventory system.png" id="1_puvvg"]
+[ext_resource type="Texture2D" uid="uid://gej6jlqqhi7m" path="res://UI/Sprites/DG UI All sets export.png" id="3_mcuya"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcuya"]
+atlas = ExtResource("1_puvvg")
+region = Rect2(103, 184, 17, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uhjeq"]
+texture = SubResource("AtlasTexture_mcuya")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_puvvg"]
 atlas = ExtResource("1_ag3rr")
@@ -13,5 +22,15 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 4.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhjeq"]
+atlas = ExtResource("3_mcuya")
+region = Rect2(994, 1473, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xhuo6"]
+texture = SubResource("AtlasTexture_uhjeq")
+
 [resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_uhjeq")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_mcuya")
+arrow/base_type = &"Panel"
+arrow/styles/panel = SubResource("StyleBoxTexture_xhuo6")

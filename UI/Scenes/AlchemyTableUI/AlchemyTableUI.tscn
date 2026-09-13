@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ciotlsqvhvuwd"]
 
 [ext_resource type="Script" uid="uid://c1cququ8oqkny" path="res://UI/Scenes/AlchemyTableUI/TableUI.gd" id="1_3funu"]
+[ext_resource type="Theme" uid="uid://b04eu7dqsxs5a" path="res://UI/Sprites/Items_Req_Menu.tres" id="2_rboqo"]
 
 [node name="AlchemyTableUi" type="Control" unique_id=1147522060]
 layout_mode = 3
@@ -11,21 +12,60 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3funu")
 
-[node name="RequiredIcon" type="Sprite2D" parent="." unique_id=1181318028]
-
-[node name="RequiredLabel" type="Label" parent="." unique_id=1461353883]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1482327822]
 layout_mode = 0
-offset_left = 7.0
-offset_top = -7.0
-offset_right = 34.0
-offset_bottom = 8.0
+offset_right = 105.0
+offset_bottom = 28.0
+theme = ExtResource("2_rboqo")
 
-[node name="RewardIcon" type="Sprite2D" parent="." unique_id=1076525042]
-position = Vector2(48, 0)
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=721444238]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="RewardLabel" type="Label" parent="." unique_id=749347282]
-layout_mode = 0
-offset_left = 55.0
-offset_top = -7.0
-offset_right = 81.0
-offset_bottom = 8.0
+[node name="Panel" type="Panel" parent="PanelContainer/HBoxContainer" unique_id=192082585]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme = ExtResource("2_rboqo")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer/HBoxContainer/Panel" unique_id=1643138401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RequiredIcon" type="Sprite2D" parent="PanelContainer/HBoxContainer/Panel/CenterContainer" unique_id=1181318028]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+
+[node name="RequiredLabel" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1461353883]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Panel3" type="Panel" parent="PanelContainer/HBoxContainer" unique_id=1624863687]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme_type_variation = &"arrow"
+
+[node name="Panel2" type="Panel" parent="PanelContainer/HBoxContainer" unique_id=548840046]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+theme = ExtResource("2_rboqo")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer/HBoxContainer/Panel2" unique_id=171677201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RewardIcon" type="Sprite2D" parent="PanelContainer/HBoxContainer/Panel2/CenterContainer" unique_id=1076525042]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+
+[node name="RewardLabel" type="Label" parent="PanelContainer/HBoxContainer" unique_id=749347282]
+layout_mode = 2
+horizontal_alignment = 1

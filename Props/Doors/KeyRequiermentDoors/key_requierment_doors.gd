@@ -59,13 +59,11 @@ func show_door_ui() -> void:
 	update_ui_values()
 
 func hide_door_ui() -> void:
-	if instantiated_ui:
-		instantiated_ui.queue_free()
-		instantiated_ui = null
+	instantiated_ui.queue_free()
+	instantiated_ui = null
 
 func update_ui_values() -> void:
-	if instantiated_ui:
-		instantiated_ui.setup(required_item, current_deposited, required_count)
+	instantiated_ui.setup(required_item, current_deposited, required_count)
 
 func get_player_item_count() -> int:
 	var inventory: Inventory = PlayerManager.player.inv

@@ -16,4 +16,4 @@ position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_ymbcy")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1899605484]
-position = Vector2(0, -17)
+position = Vector2(-50, -75)
