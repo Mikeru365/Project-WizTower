@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://byta7armaht50" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoorSprite.png" id="11_hvc0q"]
 [ext_resource type="PackedScene" uid="uid://oom1yfeqn2d3" path="res://Props/Doors/KeyRequiermentDoors/KeyRequiermentDoors.tscn" id="12_qs1g0"]
 [ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="14_2qpym"]
+[ext_resource type="PackedScene" uid="uid://bd1d3vlry0cxu" path="res://Enemies/Zombie/Zombie.tscn" id="15_dqboi"]
+[ext_resource type="PackedScene" uid="uid://cp6ij1jc01p3b" path="res://Enemies/Skeleton/Skeleton.tscn" id="16_7o5xw"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
@@ -531,23 +533,11 @@ tile_map_data = PackedByteArray("AAADABEAAAACAAAAAAAEABEAAAACAAAAAAAFABEAAAACAAA
 tile_set = SubResource("TileSet_bemcp")
 script = ExtResource("5_0rdfk")
 
-[node name="Slime" parent="." unique_id=2017623349 instance=ExtResource("5_urffd")]
-position = Vector2(138, 149)
-
-[node name="Slime2" parent="." unique_id=1350176869 instance=ExtResource("5_urffd")]
-position = Vector2(229, 169)
-
 [node name="Slime3" parent="." unique_id=614817374 instance=ExtResource("5_urffd")]
 position = Vector2(372, -30)
 
 [node name="Slime4" parent="." unique_id=830848636 instance=ExtResource("5_urffd")]
 position = Vector2(-66, -6)
-
-[node name="Slime5" parent="." unique_id=125849238 instance=ExtResource("5_urffd")]
-position = Vector2(74, -2)
-
-[node name="Slime6" parent="." unique_id=1744939183 instance=ExtResource("5_urffd")]
-position = Vector2(486, -32)
 
 [node name="BlueOre" parent="." unique_id=1207356337 instance=ExtResource("8_88iwc")]
 position = Vector2(82, 150)
@@ -571,3 +561,15 @@ item = ExtResource("5_vqs4s")
 [node name="PickupArea3" parent="." unique_id=789778109 instance=ExtResource("14_2qpym")]
 position = Vector2(263, 24)
 item = ExtResource("5_vqs4s")
+
+[node name="Zombie" parent="." unique_id=1966054713 instance=ExtResource("15_dqboi")]
+position = Vector2(224, 169)
+
+[node name="Zombie2" parent="." unique_id=1019766062 instance=ExtResource("15_dqboi")]
+position = Vector2(157, 135)
+
+[node name="Zombie3" parent="." unique_id=736759031 instance=ExtResource("15_dqboi")]
+position = Vector2(190, 162)
+
+[node name="Skeleton" parent="." unique_id=46321416 instance=ExtResource("16_7o5xw")]
+position = Vector2(269, 166)

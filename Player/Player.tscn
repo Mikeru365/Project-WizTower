@@ -20,7 +20,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l2ndj"]
 radius = 5.0
-height = 12.0
+height = 10.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s1rgi"]
 radius = 8.0
