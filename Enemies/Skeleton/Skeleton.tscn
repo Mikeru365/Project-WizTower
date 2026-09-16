@@ -5,6 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_2btid"]
 [ext_resource type="Texture2D" uid="uid://ffd1c0i1w2ne" path="res://Enemies/Skeleton/1Skeleton-All.png" id="3_2btid"]
 [ext_resource type="Script" uid="uid://cfgirthnrjkiq" path="res://Enemies/Scripts/enemy_state_machine.gd" id="5_g22im"]
+[ext_resource type="Script" uid="uid://2tsbtuk6sn4q" path="res://Enemies/Skeleton/skeleton_state_idle.gd" id="6_g22im"]
+[ext_resource type="Script" uid="uid://bo3hj05j5n06b" path="res://Enemies/Skeleton/skeleton_state_wander.gd" id="7_and3r"]
+[ext_resource type="Script" uid="uid://grkqsdxxhdom" path="res://Enemies/Skeleton/skeleton_state_chase.gd" id="7_v7rdr"]
+[ext_resource type="Script" uid="uid://c166034hvu1na" path="res://Enemies/Scripts/enemy_state_stun.gd" id="8_vb502"]
+[ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="9_jyjs1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dpndv"]
 radius = 7.0
@@ -348,14 +353,19 @@ libraries/ = SubResource("AnimationLibrary_ivhqf")
 script = ExtResource("5_g22im")
 
 [node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=1351266324]
+script = ExtResource("6_g22im")
 
 [node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=1272521157]
+script = ExtResource("7_and3r")
 
 [node name="Stun" type="Node" parent="EnemyStateMachine" unique_id=1016933657]
+script = ExtResource("8_vb502")
 
 [node name="Destroy" type="Node" parent="EnemyStateMachine" unique_id=977529897]
+script = ExtResource("9_jyjs1")
 
 [node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=56028836]
+script = ExtResource("7_v7rdr")
 
 [node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=953262263]
 
