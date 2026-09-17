@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="1_45qf2"]
 [ext_resource type="Script" uid="uid://ckneromc5ehg7" path="res://Enemies/Scripts/enemy.gd" id="1_syf1c"]
 [ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_kiqji"]
+[ext_resource type="Texture2D" uid="uid://xtennduaycfh" path="res://Player/Sprites/Shadow.png" id="2_lwpbj"]
 [ext_resource type="Texture2D" uid="uid://bwitphblvqitd" path="res://Enemies/Zombie/1Zombie-Run.png" id="3_kiqji"]
 [ext_resource type="Texture2D" uid="uid://cmqr2fxfliswh" path="res://Enemies/Zombie/1Zombie-Idle.png" id="4_fb1lh"]
 [ext_resource type="Texture2D" uid="uid://bfkm6ecff7fln" path="res://Enemies/Zombie/1Zombie-Death1.png" id="4_yrnr0"]
@@ -840,6 +841,12 @@ debug_color = Color(0.92941177, 0.22745098, 0.3529412, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=830994195]
 shape = SubResource("CapsuleShape2D_fb1lh")
 debug_color = Color(0.7760494, 0.43757108, 0.14280182, 0.41960785)
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=659223149]
+modulate = Color(1, 1, 1, 0.49803922)
+position = Vector2(4.7683716e-07, 2.5)
+scale = Vector2(0.87500006, 0.9375)
+texture = ExtResource("2_lwpbj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=435978300]
 texture = ExtResource("3_kiqji")

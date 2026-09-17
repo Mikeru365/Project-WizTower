@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://djd1n51tdeixk"]
+
+[ext_resource type="Texture2D" uid="uid://cytrgjysk0pwm" path="res://Enemies/Skeleton/Arrow.png" id="1_hajf4"]
+[ext_resource type="Script" uid="uid://bbqano1igcxbf" path="res://Enemies/Scripts/enemy_arrow.gd" id="1_u5uvh"]
+[ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_o0ynu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5uvh"]
+size = Vector2(9, 5)
+
+[sub_resource type="Animation" id="Animation_o0ynu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_u5uvh"]
+resource_name = "shoot"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e7t3t"]
+_data = {
+&"RESET": SubResource("Animation_o0ynu"),
+&"shoot": SubResource("Animation_u5uvh")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o0ynu"]
+size = Vector2(9, 5)
+
+[node name="EnemyArrow" type="Node2D" unique_id=688909186]
+script = ExtResource("1_u5uvh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1858091250]
+texture = ExtResource("1_hajf4")
+hframes = 2
+
+[node name="HurtBox" parent="." unique_id=354014473 instance=ExtResource("2_o0ynu")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=985374311]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_u5uvh")
+debug_color = Color(0.94781464, 0.19008768, 0.33795607, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=226934185]
+libraries/ = SubResource("AnimationLibrary_e7t3t")
+
+[node name="WallDetector" type="Area2D" parent="." unique_id=713944985]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallDetector" unique_id=575486573]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_o0ynu")
+debug_color = Color(0.09886169, 0.5641621, 0.86113286, 0.41960785)

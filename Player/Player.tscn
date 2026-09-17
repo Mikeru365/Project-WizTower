@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cbwq6xljfyu3c" path="res://Player/Scripts/player.gd" id="1_q3lat"]
 [ext_resource type="Resource" uid="uid://cvsmtu13wgh87" path="res://UI/Scenes/player_inventory.tres" id="2_7v5gs"]
 [ext_resource type="Texture2D" uid="uid://e3r3b681tc6d" path="res://Player/Sprites/Green Asha Idle 32x32.png" id="3_3nb2p"]
+[ext_resource type="Texture2D" uid="uid://xtennduaycfh" path="res://Player/Sprites/Shadow.png" id="3_7uipr"]
 [ext_resource type="Script" uid="uid://dr1h5o8u6rkfv" path="res://Player/Scripts/player_state_machine.gd" id="3_tok1r"]
 [ext_resource type="Script" uid="uid://b1siabyrq8w7l" path="res://Player/Scripts/States/state_idle.gd" id="4_ddoul"]
 [ext_resource type="Script" uid="uid://dasgvrln4qev6" path="res://Player/Scripts/States/state_walk.gd" id="5_8g4oa"]
@@ -220,7 +221,7 @@ tracks/5/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_p7tob"]
-resource_name = "attack_side"
+resource_name = "attack_left"
 length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -245,6 +246,82 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-9, -10)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/PSwordHurtBox/CollisionShape2D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_d7xyo")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:hframes")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D:vframes")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_7uipr"]
+resource_name = "attack_right"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [5, 9]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/PSwordHurtBox/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(11, -10)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -424,7 +501,7 @@ tracks/3/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_roy6y"]
-resource_name = "magic_side"
+resource_name = "casting_left"
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -437,6 +514,58 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [8, 15]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_ps8ct")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:vframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_yifbt"]
+resource_name = "casting_right"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [24, 31]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -580,7 +709,7 @@ tracks/3/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_d7xyo"]
-resource_name = "dash_side"
+resource_name = "dash_left"
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -593,6 +722,58 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [8, 12, 15]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_u5tep")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:vframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_s0mko"]
+resource_name = "dash_right"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [24, 27, 29]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -789,7 +970,7 @@ tracks/3/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_8g4oa"]
-resource_name = "idle_side"
+resource_name = "idle_left"
 length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
@@ -803,6 +984,59 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [8, 15]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_3nb2p")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:vframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_hqjia"]
+resource_name = "idle_right"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [24, 31]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -959,7 +1193,7 @@ tracks/4/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_7v5gs"]
-resource_name = "stun_side"
+resource_name = "stun_left"
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -972,6 +1206,70 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [6, 11]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_roy6y")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:vframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.6901961, 0.0039215684, 0.18039215, 1), Color(0.91764706, 0.011764706, 0.2509804, 0.9411765), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wo5nf"]
+resource_name = "stun_right"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [18, 23]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1140,7 +1438,7 @@ tracks/3/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_s1rgi"]
-resource_name = "walk_side"
+resource_name = "walk_left"
 length = 0.8
 loop_mode = 1
 tracks/0/type = "value"
@@ -1154,6 +1452,59 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [8, 15]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_evw08")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:vframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_x70vp"]
+resource_name = "walk_right"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [24, 31]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -1249,23 +1600,29 @@ tracks/3/keys = {
 _data = {
 &"RESET": SubResource("Animation_q3lat"),
 &"attack_down": SubResource("Animation_v0k0e"),
-&"attack_side": SubResource("Animation_p7tob"),
+&"attack_left": SubResource("Animation_p7tob"),
+&"attack_right": SubResource("Animation_7uipr"),
 &"attack_up": SubResource("Animation_5wa8t"),
 &"casting_down": SubResource("Animation_evw08"),
-&"casting_side": SubResource("Animation_roy6y"),
+&"casting_left": SubResource("Animation_roy6y"),
+&"casting_right": SubResource("Animation_yifbt"),
 &"casting_up": SubResource("Animation_u5tep"),
 &"dash_down": SubResource("Animation_3nb2p"),
-&"dash_side": SubResource("Animation_d7xyo"),
+&"dash_left": SubResource("Animation_d7xyo"),
+&"dash_right": SubResource("Animation_s0mko"),
 &"dash_up": SubResource("Animation_8sa4y"),
 &"death": SubResource("Animation_ps8ct"),
 &"idle_down": SubResource("Animation_tok1r"),
-&"idle_side": SubResource("Animation_8g4oa"),
+&"idle_left": SubResource("Animation_8g4oa"),
+&"idle_right": SubResource("Animation_hqjia"),
 &"idle_up": SubResource("Animation_6ysni"),
 &"stun_down": SubResource("Animation_dm7nj"),
-&"stun_side": SubResource("Animation_7v5gs"),
+&"stun_left": SubResource("Animation_7v5gs"),
+&"stun_right": SubResource("Animation_wo5nf"),
 &"stun_up": SubResource("Animation_3mea3"),
 &"walk_down": SubResource("Animation_vlldt"),
-&"walk_side": SubResource("Animation_s1rgi"),
+&"walk_left": SubResource("Animation_s1rgi"),
+&"walk_right": SubResource("Animation_x70vp"),
 &"walk_up": SubResource("Animation_0j2ni")
 }
 
@@ -1279,6 +1636,11 @@ motion_mode = 1
 wall_min_slide_angle = 0.17453292
 script = ExtResource("1_q3lat")
 inv = ExtResource("2_7v5gs")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1206419231]
+modulate = Color(1, 1, 1, 0.49803922)
+position = Vector2(0, -5)
+texture = ExtResource("3_7uipr")
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=674121396]
 position = Vector2(0, -4)
@@ -1346,10 +1708,11 @@ max_polyphony = 4
 script = ExtResource("8_j23h2")
 
 [node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("11_v0k0e")]
+position = Vector2(0, 2)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=54316880]
-position = Vector2(0, -6)
+position = Vector2(0, -4)
 shape = SubResource("CapsuleShape2D_5wa8t")
 debug_color = Color(0.88235295, 0.58431375, 0.2509804, 0.3529412)
 

@@ -62,7 +62,7 @@ func SetDirection() -> bool:
 		
 	cardinal_direction = new_dir
 	DirectionChanged.emit( new_dir )
-	sprite.scale.x = -1 if cardinal_direction == Vector2.RIGHT else 1
+	#sprite.scale.x = -1 if cardinal_direction == Vector2.RIGHT else 1
 	return true
 		
 func UpdateAnimation( state : String ) -> void:
@@ -74,8 +74,12 @@ func AnimDirection() -> String:
 		return "down"
 	elif cardinal_direction == Vector2.UP:
 		return "up"
+	elif cardinal_direction == Vector2.RIGHT:
+		return "right"
+	elif cardinal_direction == Vector2.LEFT:
+		return "left"
 	else:
-		return "side"
+		return "down"
 		
 func _take_damage(hurt_box: HurtBox) -> void:
 	if invulnerable:

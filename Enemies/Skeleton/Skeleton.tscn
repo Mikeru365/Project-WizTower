@@ -4,12 +4,15 @@
 [ext_resource type="Script" uid="uid://ckneromc5ehg7" path="res://Enemies/Scripts/enemy.gd" id="1_ygee8"]
 [ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_2btid"]
 [ext_resource type="Texture2D" uid="uid://ffd1c0i1w2ne" path="res://Enemies/Skeleton/1Skeleton-All.png" id="3_2btid"]
+[ext_resource type="Texture2D" uid="uid://xtennduaycfh" path="res://Player/Sprites/Shadow.png" id="4_pxdd2"]
 [ext_resource type="Script" uid="uid://cfgirthnrjkiq" path="res://Enemies/Scripts/enemy_state_machine.gd" id="5_g22im"]
-[ext_resource type="Script" uid="uid://2tsbtuk6sn4q" path="res://Enemies/Skeleton/skeleton_state_idle.gd" id="6_g22im"]
-[ext_resource type="Script" uid="uid://bo3hj05j5n06b" path="res://Enemies/Skeleton/skeleton_state_wander.gd" id="7_and3r"]
-[ext_resource type="Script" uid="uid://grkqsdxxhdom" path="res://Enemies/Skeleton/skeleton_state_chase.gd" id="7_v7rdr"]
+[ext_resource type="Script" uid="uid://2tsbtuk6sn4q" path="res://Enemies/Skeleton/Scripts/skeleton_state_idle.gd" id="6_g22im"]
+[ext_resource type="Script" uid="uid://bo3hj05j5n06b" path="res://Enemies/Skeleton/Scripts/skeleton_state_wander.gd" id="7_and3r"]
+[ext_resource type="Script" uid="uid://grkqsdxxhdom" path="res://Enemies/Skeleton/Scripts/skeleton_state_chase.gd" id="7_v7rdr"]
 [ext_resource type="Script" uid="uid://c166034hvu1na" path="res://Enemies/Scripts/enemy_state_stun.gd" id="8_vb502"]
 [ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="9_jyjs1"]
+[ext_resource type="Script" uid="uid://c2dwscctkc2gf" path="res://Enemies/Skeleton/Scripts/skeleton_state_shoot.gd" id="11_jyjs1"]
+[ext_resource type="PackedScene" uid="uid://djd1n51tdeixk" path="res://Enemies/EnemyArrow.tscn" id="12_qqoon"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dpndv"]
 radius = 7.0
@@ -337,6 +340,11 @@ position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_ygee8")
 debug_color = Color(0.9254902, 0.23137255, 0.38039216, 0.7882353)
 
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1790919253]
+modulate = Color(1, 1, 1, 0.49803922)
+position = Vector2(0, 3)
+texture = ExtResource("4_pxdd2")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1624335363]
 texture = ExtResource("3_2btid")
 hframes = 10
@@ -352,21 +360,37 @@ libraries/ = SubResource("AnimationLibrary_ivhqf")
 [node name="EnemyStateMachine" type="Node" parent="." unique_id=1994321158]
 script = ExtResource("5_g22im")
 
-[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=1351266324]
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=1351266324 node_paths=PackedStringArray("after_idle_state", "chase_state")]
 script = ExtResource("6_g22im")
+after_idle_state = NodePath("../Wander")
+chase_state = NodePath("../Chase")
 
-[node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=1272521157]
+[node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=1272521157 node_paths=PackedStringArray("next_state", "chase_state")]
 script = ExtResource("7_and3r")
+next_state = NodePath("../Idle")
+chase_state = NodePath("../Chase")
 
-[node name="Stun" type="Node" parent="EnemyStateMachine" unique_id=1016933657]
+[node name="Stun" type="Node" parent="EnemyStateMachine" unique_id=1016933657 node_paths=PackedStringArray("next_state")]
 script = ExtResource("8_vb502")
+next_state = NodePath("../Idle")
 
 [node name="Destroy" type="Node" parent="EnemyStateMachine" unique_id=977529897]
 script = ExtResource("9_jyjs1")
 
-[node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=56028836]
+[node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=56028836 node_paths=PackedStringArray("lost_state", "shoot_state")]
 script = ExtResource("7_v7rdr")
+lost_state = NodePath("../Idle")
+shoot_state = NodePath("../Shoot")
 
 [node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=953262263]
 
 [node name="Retreat" type="Node" parent="EnemyStateMachine" unique_id=2090441587]
+
+[node name="Shoot" type="Node" parent="EnemyStateMachine" unique_id=1778331786 node_paths=PackedStringArray("next_state")]
+script = ExtResource("11_jyjs1")
+projectile_scene = ExtResource("12_qqoon")
+next_state = NodePath("../Chase")
+
+[node name="WallCheckRayCast" type="RayCast2D" parent="." unique_id=478522017]
+enabled = false
+collision_mask = 16
