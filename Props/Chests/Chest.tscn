@@ -1,3 +1,74 @@
 [gd_scene format=3 uid="uid://uwl72kpgie4v"]
 
+[ext_resource type="Texture2D" uid="uid://bilcyg4d76yiw" path="res://Props/Chests/Chest 3 Sheet.png" id="1_ic8re"]
+[ext_resource type="Script" uid="uid://wxa3y4a1167" path="res://Props/Chests/chest.gd" id="1_irmv1"]
+[ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="2_0aa73"]
+
+[sub_resource type="Animation" id="Animation_rru0x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_0aa73"]
+resource_name = "open"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rru0x"]
+_data = {
+&"RESET": SubResource("Animation_rru0x"),
+&"open": SubResource("Animation_0aa73")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqb53"]
+size = Vector2(14, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ic8re"]
+size = Vector2(14, 14)
+
 [node name="Chest" type="StaticBody2D" unique_id=1674457388]
+y_sort_enabled = true
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_irmv1")
+drop_scene = ExtResource("2_0aa73")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1402611745]
+texture = ExtResource("1_ic8re")
+hframes = 8
+vframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1629539874]
+libraries/ = SubResource("AnimationLibrary_rru0x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1169516292]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_yqb53")
+debug_color = Color(0.8822755, 0.31091788, 0.34309763, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1197829557]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=642623798]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_ic8re")

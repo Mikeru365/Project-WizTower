@@ -25,9 +25,9 @@
 [ext_resource type="Script" uid="uid://blq4yowyav3ai" path="res://Player/Scripts/States/state_death.gd" id="12_3mea3"]
 [ext_resource type="PackedScene" uid="uid://cgeohbs5lr4dy" path="res://UI/Scenes/inventory_ui.tscn" id="17_8sa4y"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l2ndj"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yifbt"]
 radius = 3.0
-height = 8.0
+height = 10.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s1rgi"]
 radius = 8.0
@@ -1626,9 +1626,9 @@ _data = {
 &"walk_up": SubResource("Animation_0j2ni")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5wa8t"]
-radius = 4.0
-height = 12.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7uipr"]
+radius = 5.0
+height = 10.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1685239699]
 collision_mask = 16
@@ -1643,8 +1643,9 @@ position = Vector2(0, -5)
 texture = ExtResource("3_7uipr")
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=674121396]
-position = Vector2(0, -4)
-shape = SubResource("CapsuleShape2D_l2ndj")
+position = Vector2(0, -3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_yifbt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1862755086]
 position = Vector2(0, -8)
@@ -1712,8 +1713,8 @@ position = Vector2(0, 2)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=54316880]
-position = Vector2(0, -4)
-shape = SubResource("CapsuleShape2D_5wa8t")
+position = Vector2(0, -6)
+shape = SubResource("CapsuleShape2D_7uipr")
 debug_color = Color(0.88235295, 0.58431375, 0.2509804, 0.3529412)
 
 [node name="Inventory_UI" parent="." unique_id=1649050622 instance=ExtResource("17_8sa4y")]

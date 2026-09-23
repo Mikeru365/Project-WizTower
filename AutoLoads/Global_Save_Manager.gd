@@ -25,7 +25,8 @@ var save_data: Dictionary = {
 		"contamination_level": 0.0
 	},
 	"tables": {},
-	"doors": {}
+	"doors": {},
+	"chests": {}
 
 }
 
@@ -37,6 +38,7 @@ func save() -> void:
 	update_dungeon_data()
 	update_tables_data()
 	update_doors_data()
+	update_chests_data()
 	var file := FileAccess.open( FILE_PATH + "SAVE.sav", FileAccess.WRITE)
 	var json = JSON.stringify( save_data )
 	file.store_line( json )
@@ -182,3 +184,15 @@ func update_doors_data() -> void:
 		doors_dict[door.name] = d_data
 		
 	save_data["doors"] = doors_dict
+	
+func update_chests_data() -> void:
+	var chests_dict = save_data.get("chests", {})
+	var chests = get_tree().get_nodes_in_group("saved_chests")
+	
+	for chest in chests:
+		var c_data = {
+			"is_opened": chest.is_opened
+		}
+		chests_dict[chest.name] = c_data
+		
+	save_data["chests"] = chests_dict

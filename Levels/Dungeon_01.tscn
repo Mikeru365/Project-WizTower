@@ -13,12 +13,12 @@
 [ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="10_hvc0q"]
 [ext_resource type="Texture2D" uid="uid://byta7armaht50" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoorSprite.png" id="11_hvc0q"]
 [ext_resource type="PackedScene" uid="uid://oom1yfeqn2d3" path="res://Props/Doors/KeyRequiermentDoors/KeyRequiermentDoors.tscn" id="12_qs1g0"]
-[ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="14_2qpym"]
 [ext_resource type="PackedScene" uid="uid://bd1d3vlry0cxu" path="res://Enemies/Zombie/Zombie.tscn" id="15_dqboi"]
 [ext_resource type="PackedScene" uid="uid://cp6ij1jc01p3b" path="res://Enemies/Skeleton/Skeleton.tscn" id="16_7o5xw"]
 [ext_resource type="PackedScene" uid="uid://cn2oant1gyadm" path="res://Props/Signs/Sign.tscn" id="17_2tmwb"]
 [ext_resource type="Texture2D" uid="uid://bdm3m7tkaqdmq" path="res://UI/Sprites/Keyboards.png" id="18_x2eoa"]
 [ext_resource type="Texture2D" uid="uid://cjg1n05c8bwm6" path="res://UI/Sprites/Console buttons.png" id="19_rdajs"]
+[ext_resource type="PackedScene" uid="uid://uwl72kpgie4v" path="res://Props/Chests/Chest.tscn" id="19_x2eoa"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
@@ -565,18 +565,6 @@ required_count = 110
 [node name="ItemRequirementDoorSprite" type="Sprite2D" parent="ItemRequirementDoor" unique_id=1693396778]
 texture = ExtResource("11_hvc0q")
 
-[node name="PickupArea" parent="." unique_id=397673611 instance=ExtResource("14_2qpym")]
-position = Vector2(142, 215)
-item = ExtResource("5_vqs4s")
-
-[node name="PickupArea2" parent="." unique_id=925337595 instance=ExtResource("14_2qpym")]
-position = Vector2(89, 191)
-item = ExtResource("5_vqs4s")
-
-[node name="PickupArea3" parent="." unique_id=789778109 instance=ExtResource("14_2qpym")]
-position = Vector2(263, 24)
-item = ExtResource("5_vqs4s")
-
 [node name="Zombie3" parent="." unique_id=736759031 instance=ExtResource("15_dqboi")]
 position = Vector2(557, -22)
 
@@ -584,8 +572,20 @@ position = Vector2(557, -22)
 position = Vector2(602, -55)
 
 [node name="Sign" parent="." unique_id=712451015 instance=ExtResource("17_2tmwb")]
-position = Vector2(207, 128)
+position = Vector2(76, 242)
 tutorial_text = "Attack action"
 keyboard_sprite = SubResource("AtlasTexture_s7nnb")
 xbox_nintendo_sprite = SubResource("AtlasTexture_ibvji")
 playstation_sprite = SubResource("AtlasTexture_glvj4")
+
+[node name="Chest" parent="." unique_id=1674457388 instance=ExtResource("19_x2eoa")]
+position = Vector2(152, 88)
+item_to_drop = ExtResource("5_vqs4s")
+
+[node name="Chest2" parent="." unique_id=595406993 instance=ExtResource("19_x2eoa")]
+position = Vector2(184, 88)
+item_to_drop = ExtResource("5_vqs4s")
+
+[node name="Chest3" parent="." unique_id=307209049 instance=ExtResource("19_x2eoa")]
+position = Vector2(216, 88)
+item_to_drop = ExtResource("5_vqs4s")
