@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cn2oant1gyadm"]
+
+[ext_resource type="Script" uid="uid://ba5ucdrnlakuy" path="res://Props/Signs/sign.gd" id="1_8qi28"]
+[ext_resource type="Texture2D" uid="uid://h7qsulups3lr" path="res://Props/Signs/Set 2.0.png" id="1_l17vg"]
+[ext_resource type="PackedScene" uid="uid://dji770ll1gmf1" path="res://UI/Scenes/SignsUI/SignUI.tscn" id="2_c2yk2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qi28"]
+atlas = ExtResource("1_l17vg")
+region = Rect2(97, 178, 14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmwno"]
+size = Vector2(14, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l17vg"]
+size = Vector2(14, 6)
+
+[node name="Sign" type="StaticBody2D" unique_id=712451015 node_paths=PackedStringArray("ui_spawn_position")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_8qi28")
+sign_ui_scene = ExtResource("2_c2yk2")
+ui_spawn_position = NodePath("Marker2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2118110648]
+texture = SubResource("AtlasTexture_8qi28")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1437874278]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_xmwno")
+debug_color = Color(0.96344036, 0.16489664, 0.23412326, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=26421406]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2099177966]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_l17vg")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=413982463]
+position = Vector2(-26, -35)

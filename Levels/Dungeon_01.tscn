@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="14_2qpym"]
 [ext_resource type="PackedScene" uid="uid://bd1d3vlry0cxu" path="res://Enemies/Zombie/Zombie.tscn" id="15_dqboi"]
 [ext_resource type="PackedScene" uid="uid://cp6ij1jc01p3b" path="res://Enemies/Skeleton/Skeleton.tscn" id="16_7o5xw"]
+[ext_resource type="PackedScene" uid="uid://cn2oant1gyadm" path="res://Props/Signs/Sign.tscn" id="17_2tmwb"]
+[ext_resource type="Texture2D" uid="uid://bdm3m7tkaqdmq" path="res://UI/Sprites/Keyboards.png" id="18_x2eoa"]
+[ext_resource type="Texture2D" uid="uid://cjg1n05c8bwm6" path="res://UI/Sprites/Console buttons.png" id="19_rdajs"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
@@ -495,6 +498,18 @@ texture = ExtResource("2_qekoa")
 physics_layer_0/collision_layer = 16
 sources/0 = SubResource("TileSetAtlasSource_j1og5")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7nnb"]
+atlas = ExtResource("18_x2eoa")
+region = Rect2(146, 51, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibvji"]
+atlas = ExtResource("19_rdajs")
+region = Rect2(49, 51, 14, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glvj4"]
+atlas = ExtResource("19_rdajs")
+region = Rect2(49, 35, 14, 10)
+
 [node name="Dungeon01" type="Node2D" unique_id=2096144062]
 y_sort_enabled = true
 
@@ -562,14 +577,15 @@ item = ExtResource("5_vqs4s")
 position = Vector2(263, 24)
 item = ExtResource("5_vqs4s")
 
-[node name="Zombie" parent="." unique_id=1966054713 instance=ExtResource("15_dqboi")]
-position = Vector2(224, 169)
-
-[node name="Zombie2" parent="." unique_id=1019766062 instance=ExtResource("15_dqboi")]
-position = Vector2(157, 135)
-
 [node name="Zombie3" parent="." unique_id=736759031 instance=ExtResource("15_dqboi")]
-position = Vector2(190, 162)
+position = Vector2(557, -22)
 
 [node name="Skeleton" parent="." unique_id=46321416 instance=ExtResource("16_7o5xw")]
-position = Vector2(269, 166)
+position = Vector2(602, -55)
+
+[node name="Sign" parent="." unique_id=712451015 instance=ExtResource("17_2tmwb")]
+position = Vector2(207, 128)
+tutorial_text = "Attack action"
+keyboard_sprite = SubResource("AtlasTexture_s7nnb")
+xbox_nintendo_sprite = SubResource("AtlasTexture_ibvji")
+playstation_sprite = SubResource("AtlasTexture_glvj4")

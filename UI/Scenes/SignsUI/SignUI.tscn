@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dji770ll1gmf1"]
+
+[ext_resource type="Theme" uid="uid://b04eu7dqsxs5a" path="res://UI/Sprites/Items_Req_Menu.tres" id="1_2c30p"]
+[ext_resource type="Script" uid="uid://dp14k344bdg2u" path="res://UI/Scenes/SignsUI/sign_ui.gd" id="1_7tjvh"]
+
+[node name="SignUi" type="Control" unique_id=1118968735 node_paths=PackedStringArray("text_label", "icon_sprite")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7tjvh")
+text_label = NodePath("Label")
+icon_sprite = NodePath("Sprite2D")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=40748740]
+layout_mode = 0
+offset_right = 54.0
+offset_bottom = 27.0
+theme = ExtResource("1_2c30p")
+
+[node name="Label" type="Label" parent="." unique_id=1375773474]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 52.0
+offset_bottom = 23.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=505516226]
+position = Vector2(27, 18)
+scale = Vector2(0.6, 0.6)
