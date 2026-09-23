@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="1_s34es"]
 [ext_resource type="Script" uid="uid://ckneromc5ehg7" path="res://Enemies/Scripts/enemy.gd" id="1_ygee8"]
 [ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_2btid"]
+[ext_resource type="Script" uid="uid://b5in8ngfqw4w5" path="res://Enemies/Scripts/EnemyDropData.gd" id="2_jjepw"]
 [ext_resource type="Texture2D" uid="uid://ffd1c0i1w2ne" path="res://Enemies/Skeleton/1Skeleton-All.png" id="3_2btid"]
+[ext_resource type="Resource" uid="uid://bxmjiamuuj152" path="res://Items/Craftable_Items/skeleton_drop.tres" id="3_n2ckn"]
 [ext_resource type="Texture2D" uid="uid://xtennduaycfh" path="res://Player/Sprites/Shadow.png" id="4_pxdd2"]
 [ext_resource type="Script" uid="uid://cfgirthnrjkiq" path="res://Enemies/Scripts/enemy_state_machine.gd" id="5_g22im"]
 [ext_resource type="Script" uid="uid://2tsbtuk6sn4q" path="res://Enemies/Skeleton/Scripts/skeleton_state_idle.gd" id="6_g22im"]
@@ -13,6 +15,11 @@
 [ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="9_jyjs1"]
 [ext_resource type="Script" uid="uid://c2dwscctkc2gf" path="res://Enemies/Skeleton/Scripts/skeleton_state_shoot.gd" id="11_jyjs1"]
 [ext_resource type="PackedScene" uid="uid://djd1n51tdeixk" path="res://Enemies/EnemyArrow.tscn" id="12_qqoon"]
+
+[sub_resource type="Resource" id="Resource_r768l"]
+script = ExtResource("2_jjepw")
+item = ExtResource("3_n2ckn")
+metadata/_custom_type_script = "uid://b5in8ngfqw4w5"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dpndv"]
 radius = 7.0
@@ -325,6 +332,7 @@ _data = {
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_ygee8")
+drops = Array[ExtResource("2_jjepw")]([SubResource("Resource_r768l")])
 
 [node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("1_s34es")]
 

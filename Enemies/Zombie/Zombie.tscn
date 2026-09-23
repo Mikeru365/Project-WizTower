@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="1_45qf2"]
 [ext_resource type="Script" uid="uid://ckneromc5ehg7" path="res://Enemies/Scripts/enemy.gd" id="1_syf1c"]
+[ext_resource type="Script" uid="uid://b5in8ngfqw4w5" path="res://Enemies/Scripts/EnemyDropData.gd" id="2_8tvyn"]
 [ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_kiqji"]
 [ext_resource type="Texture2D" uid="uid://xtennduaycfh" path="res://Player/Sprites/Shadow.png" id="2_lwpbj"]
+[ext_resource type="Resource" uid="uid://d3hmbbld46t0k" path="res://Items/Craftable_Items/zombie_drop.tres" id="3_j3nd0"]
 [ext_resource type="Texture2D" uid="uid://bwitphblvqitd" path="res://Enemies/Zombie/1Zombie-Run.png" id="3_kiqji"]
 [ext_resource type="Texture2D" uid="uid://cmqr2fxfliswh" path="res://Enemies/Zombie/1Zombie-Idle.png" id="4_fb1lh"]
 [ext_resource type="Texture2D" uid="uid://bfkm6ecff7fln" path="res://Enemies/Zombie/1Zombie-Death1.png" id="4_yrnr0"]
@@ -15,6 +17,11 @@
 [ext_resource type="Script" uid="uid://c166034hvu1na" path="res://Enemies/Scripts/enemy_state_stun.gd" id="11_5jyxy"]
 [ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="12_u3pa8"]
 [ext_resource type="Script" uid="uid://55rx8p3katsp" path="res://Enemies/Zombie/Scripts/zombie_state_chase.gd" id="13_u3pa8"]
+
+[sub_resource type="Resource" id="Resource_t7frv"]
+script = ExtResource("2_8tvyn")
+item = ExtResource("3_j3nd0")
+metadata/_custom_type_script = "uid://b5in8ngfqw4w5"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kiqji"]
 radius = 5.0
@@ -828,7 +835,10 @@ _data = {
 }
 
 [node name="Zombie" type="CharacterBody2D" unique_id=1966054713]
+collision_layer = 256
+collision_mask = 16
 script = ExtResource("1_syf1c")
+drops = Array[ExtResource("2_8tvyn")]([SubResource("Resource_t7frv")])
 
 [node name="HurtBox" parent="." unique_id=354014473 instance=ExtResource("1_45qf2")]
 

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d3hmbbld46t0k"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_xfdy2"]
+[ext_resource type="Texture2D" uid="uid://bdjeawooc72b" path="res://Items/Craftable_Items/Sprites/Zombie_Heart.png" id="2_inwap"]
+
+[resource]
+script = ExtResource("1_xfdy2")
+item_name = "Zombie Heart"
+texture = ExtResource("2_inwap")
+is_stackable = true
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"
