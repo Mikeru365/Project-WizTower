@@ -1,11 +1,42 @@
 class_name Lever extends StaticBody2D
 
+@export_category("Identity")
+@export var lever_id: String = ""
 
-# Called when the node enters the scene tree for the first time.
+@export_category("Detection")
+@export var detection_range: float = 15.0
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer 
+
+var is_active: bool = false
+var player_in_range: bool = false
+
 func _ready() -> void:
-	pass # Replace with function body.
+	add_to_group("saved_levers") 
+	
+	is_active = SaveManager.get_lever_state(lever_id)
+	
+	if is_active:
+		animation_player.play("on")
+		animation_player.seek(animation_player.current_animation_length, true)
 
+func _process(_delta: float) -> void:
+	if not PlayerManager.player:
+		return
+		
+	var distance = global_position.distance_to(PlayerManager.player.global_position)
+	player_in_range = distance <= detection_range
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _unhandled_input(event: InputEvent) -> void:
+	if player_in_range and event.is_action_pressed("interaction"):
+		toggle_lever()
+
+func toggle_lever() -> void:
+	is_active = !is_active
+	
+	if is_active:
+		animation_player.play("on")
+	else:
+		animation_player.play("off")
+		
+	SaveManager.set_lever_state(lever_id, is_active)

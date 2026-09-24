@@ -7,6 +7,8 @@ const FILE_PATH: String = "user://"
 signal game_saved
 ## Signal emitted when the game state has been successfully loaded from disk.
 signal game_loaded
+## Signal emitted when the lever change state
+signal lever_state_changed(lever_id: String, is_active: bool)
 
 @onready var inventory_resource: Inventory = preload("res://UI/Scenes/player_inventory.tres")
 
@@ -26,7 +28,8 @@ var save_data: Dictionary = {
 	},
 	"tables": {},
 	"doors": {},
-	"chests": {}
+	"chests": {},
+	"levers": {}
 
 }
 
@@ -39,6 +42,7 @@ func save() -> void:
 	update_tables_data()
 	update_doors_data()
 	update_chests_data()
+	update_levers_data()
 	var file := FileAccess.open( FILE_PATH + "SAVE.sav", FileAccess.WRITE)
 	var json = JSON.stringify( save_data )
 	file.store_line( json )
@@ -132,6 +136,7 @@ func load_inventory_data() -> void:
 
 	inventory.inventory_updated.emit()
 
+
 func update_dungeon_data() -> void:
 	save_data["dungeon"]["is_in_dungeon"] = DungeonManager.is_in_dungeon
 	save_data["dungeon"]["contamination_level"] = DungeonManager.contamination_level
@@ -154,6 +159,7 @@ func update_scene_data() -> void:
 	if current_scene:
 		save_data["scene_path"] = current_scene.scene_file_path
 		
+		
 func update_tables_data() -> void:
 	var tables_dict = save_data.get("tables", {})
 	var tables = get_tree().get_nodes_in_group("saved_tables")
@@ -172,6 +178,7 @@ func update_tables_data() -> void:
 		
 	save_data["tables"] = tables_dict
 	
+	
 func update_doors_data() -> void:
 	var doors_dict = save_data.get("doors", {})
 	var doors = get_tree().get_nodes_in_group("saved_doors")
@@ -184,7 +191,8 @@ func update_doors_data() -> void:
 		doors_dict[door.name] = d_data
 		
 	save_data["doors"] = doors_dict
-	
+
+
 func update_chests_data() -> void:
 	var chests_dict = save_data.get("chests", {})
 	var chests = get_tree().get_nodes_in_group("saved_chests")
@@ -196,3 +204,27 @@ func update_chests_data() -> void:
 		chests_dict[chest.name] = c_data
 		
 	save_data["chests"] = chests_dict
+	
+	
+func update_levers_data() -> void:
+	var levers_dict = save_data.get("levers", {})
+	var levers = get_tree().get_nodes_in_group("saved_levers")
+	
+	for lever in levers:
+		if lever.lever_id != "":
+			levers_dict[lever.lever_id] = lever.is_active
+			
+	save_data["levers"] = levers_dict
+	
+	
+func set_lever_state(lever_id: String, is_active: bool) -> void:
+	if not save_data.has("levers"):
+		save_data["levers"] = {}
+	save_data["levers"][lever_id] = is_active
+	lever_state_changed.emit(lever_id, is_active)
+	
+	
+func get_lever_state(lever_id: String) -> bool:
+	var levers_dict = save_data.get("levers", {})
+	return levers_dict.get(lever_id, false)
+	

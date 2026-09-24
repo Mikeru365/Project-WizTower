@@ -40,6 +40,7 @@ func load_new_level(level_path: String, spawn_name: String) -> void:
 	SaveManager.update_tables_data()
 	SaveManager.update_doors_data()
 	SaveManager.update_chests_data()
+	SaveManager.update_levers_data()
 	
 	# Wait briefly to allow any cleanup or loading indicators to display.
 	await get_tree().create_timer(0.1).timeout

@@ -94,9 +94,7 @@ func try_interact_with_door() -> void:
 
 func open_door() -> void:
 	is_opened = true
-	
 	$CollisionShape2D.set_deferred("disabled", true)
-	
 	hide_door_ui()
 	play_open_animation()
 

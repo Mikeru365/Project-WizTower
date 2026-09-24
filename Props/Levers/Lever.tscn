@@ -3,11 +3,65 @@
 [ext_resource type="Script" uid="uid://6jvu745pwvr5" path="res://Props/Levers/lever.gd" id="1_pa1c4"]
 [ext_resource type="Texture2D" uid="uid://bnkiir22bl01o" path="res://Props/Levers/New Levers.png" id="2_02ija"]
 
+[sub_resource type="Animation" id="Animation_pa1c4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_02ija"]
+resource_name = "off"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [5, 4]
+}
+
+[sub_resource type="Animation" id="Animation_y8ibn"]
+resource_name = "on"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1km5j"]
+_data = {
+&"RESET": SubResource("Animation_pa1c4"),
+&"off": SubResource("Animation_02ija"),
+&"on": SubResource("Animation_y8ibn")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bkf0d"]
 size = Vector2(14, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ryor"]
-size = Vector2(15, 14)
+size = Vector2(16, 14)
 
 [node name="Lever" type="StaticBody2D" unique_id=1072303011]
 collision_layer = 16
@@ -21,6 +75,7 @@ vframes = 2
 frame = 4
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1735079432]
+libraries/ = SubResource("AnimationLibrary_1km5j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=244854231]
 position = Vector2(0, 3)
@@ -30,5 +85,4 @@ debug_color = Color(0.8967521, 0.27797005, 0.4019381, 0.41960785)
 [node name="Area2D" type="Area2D" parent="." unique_id=1567874593]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=949427685]
-position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_1ryor")

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="10_5ejyp"]
 [ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="11_q63b2"]
 [ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="11_qpvxo"]
+[ext_resource type="PackedScene" uid="uid://dotgu8731lij7" path="res://Props/Levers/Lever.tscn" id="13_qpvxo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ta15a"]
 radius = 14.0
@@ -223,3 +224,7 @@ position = Vector2(-39, -68)
 item = ExtResource("11_q63b2")
 count = 0
 randomize_count = true
+
+[node name="Lever" parent="." unique_id=1072303011 instance=ExtResource("13_qpvxo")]
+position = Vector2(-185, -103)
+lever_id = "Grey_lever_playground_1"
