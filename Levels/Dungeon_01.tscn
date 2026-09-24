@@ -595,11 +595,14 @@ item_to_drop = ExtResource("5_vqs4s")
 [node name="Lever" parent="." unique_id=1072303011 instance=ExtResource("20_rdajs")]
 position = Vector2(248, 122)
 lever_id = "Grey_lever_dungeon_1"
+connection_color = Color(0.7976438, 0.015678136, 0.24509278, 1)
 
 [node name="Lever2" parent="." unique_id=363720388 instance=ExtResource("20_rdajs")]
-position = Vector2(250, 39)
+position = Vector2(255, -32)
 lever_id = "Grey_lever_dungeon_2"
+connection_color = Color(0.79607844, 0.015686275, 0.24313726, 1)
 
 [node name="LeverDoor" parent="." unique_id=1482975238 instance=ExtResource("21_s7nnb")]
 position = Vector2(264, -88)
 required_lever_ids = Array[String](["Grey_lever_dungeon_1", "Grey_lever_dungeon_2", "Grey_lever_playground_1"])
+connection_color = Color(0.79607844, 0.015686275, 0.24313726, 1)

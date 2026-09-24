@@ -30,7 +30,6 @@ var save_data: Dictionary = {
 	"doors": {},
 	"chests": {},
 	"levers": {}
-
 }
 
 ## Gathers current player and scene data, serializes the dictionary to JSON, and writes it to the save file.

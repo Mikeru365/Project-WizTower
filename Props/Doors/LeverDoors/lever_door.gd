@@ -3,12 +3,17 @@ class_name LeverDoor extends StaticBody2D
 @export_category("Logic")
 @export var required_lever_ids: Array[String]
 
+@export_category("Visuals")
+@export var connection_color: Color = Color.WHITE
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var color_indicator: Sprite2D = $ColorIndicator
 
 var is_opened: bool = false
 
 func _ready() -> void:
+	color_indicator.modulate = connection_color
 	SaveManager.lever_state_changed.connect(_on_any_lever_toggled)
 	check_levers(true)
 

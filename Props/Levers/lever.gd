@@ -3,10 +3,14 @@ class_name Lever extends StaticBody2D
 @export_category("Identity")
 @export var lever_id: String = ""
 
+@export_category("Visuals")
+@export var connection_color: Color = Color.WHITE
+
 @export_category("Detection")
 @export var detection_range: float = 15.0
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer 
+@onready var color_indicator: Sprite2D = $ColorIndicator
 
 var is_active: bool = false
 var player_in_range: bool = false
@@ -14,6 +18,8 @@ var player_in_range: bool = false
 func _ready() -> void:
 	add_to_group("saved_levers") 
 	
+	color_indicator.modulate = connection_color
+		
 	is_active = SaveManager.get_lever_state(lever_id)
 	
 	if is_active:
