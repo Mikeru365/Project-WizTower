@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Resilience_Potion" format=3 uid="uid://b0wisvh4dkpxm"]
+
+[ext_resource type="Script" uid="uid://cmrv4x43mty8h" path="res://Items/Consumable_Items/Scripts/Resilience_potion.gd" id="1_c2ksi"]
+[ext_resource type="Texture2D" uid="uid://ctby0t1hrsh17" path="res://Items/Consumable_Items/Sprites/All potions.png" id="2_66j4s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk253"]
+atlas = ExtResource("2_66j4s")
+region = Rect2(162, 0, 12, 16)
+
+[resource]
+script = ExtResource("1_c2ksi")
+texture = SubResource("AtlasTexture_bk253")
+max_stack_size = 1
+is_instant_use = true
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

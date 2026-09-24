@@ -6,7 +6,7 @@ signal contamination_updated(current: float, max_val: float)
 
 var is_in_dungeon: bool = false
 var contamination_level: float = 0.0
-@export var max_contamination: float = 1000.0
+@export var max_contamination: float = 100.0
 @export var contamination_rate: float = 10.0
 @export var damage_interval: float = 2.0 
 var damage_timer: float = 0.0
@@ -23,9 +23,10 @@ func _process(delta: float) -> void:
 				damage_timer = 0.0
 				trigger_contamination_damage()
 				
-func load_dungeon_state(in_dungeon: bool, cont_level: float) -> void:
+func load_dungeon_state(in_dungeon: bool, cont_level: float, max_cont: float) -> void:
 	is_in_dungeon = in_dungeon
 	contamination_level = cont_level
+	max_contamination = max_cont
 	damage_timer = 0.0
 	contamination_updated.emit(contamination_level, max_contamination)
 	if is_in_dungeon:

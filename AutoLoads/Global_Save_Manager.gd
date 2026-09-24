@@ -24,7 +24,8 @@ var save_data: Dictionary = {
 	"scene_path": "",
 	"dungeon": {
 		"is_in_dungeon": false,
-		"contamination_level": 0.0
+		"contamination_level": 0.0,
+		"max_contamination": 100.0
 	},
 	"tables": {},
 	"doors": {},
@@ -139,17 +140,19 @@ func load_inventory_data() -> void:
 func update_dungeon_data() -> void:
 	save_data["dungeon"]["is_in_dungeon"] = DungeonManager.is_in_dungeon
 	save_data["dungeon"]["contamination_level"] = DungeonManager.contamination_level
+	save_data["dungeon"]["max_contamination"] = DungeonManager.max_contamination
 
 
 func load_dungeon_data() -> void:
 	var dungeon_data = save_data.get("dungeon", {})
 	var in_dungeon = dungeon_data.get("is_in_dungeon", false)
 	var cont_level = dungeon_data.get("contamination_level", 0.0)
+	var max_cont = dungeon_data.get("max_contamination", 100.0)
 	
 	if in_dungeon:
-		DungeonManager.load_dungeon_state(true, cont_level)
+		DungeonManager.load_dungeon_state(true, cont_level, max_cont)
 	else:
-		DungeonManager.load_dungeon_state(false, 0.0)
+		DungeonManager.load_dungeon_state(false, 0.0, max_cont)
 
 
 ## Updates the save_data dictionary with the file path of the currently active scene tree node.
