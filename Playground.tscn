@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://di0i38wh6xoxp" path="res://HUD/Scenes/player_hud.tscn" id="1_bia53"]
 [ext_resource type="PackedScene" uid="uid://ckt3ie3w861tg" path="res://Player/Player.tscn" id="1_f3sb7"]
+[ext_resource type="AudioStream" uid="uid://b7w3t3nyfqxyc" path="res://Music/samuelfjohanns-crawling-danger-303228.mp3" id="2_8fsar"]
 [ext_resource type="PackedScene" uid="uid://dq671btfga48p" path="res://Tile Maps/Walls_01.tscn" id="2_d17em"]
 [ext_resource type="Texture2D" uid="uid://chp7vynp2uxmw" path="res://Tile Maps/Sprites/decor_16x16.png" id="5_3px5j"]
 [ext_resource type="Texture2D" uid="uid://1kcb0kl12bmi" path="res://Tile Maps/Sprites/plains.png" id="5_bia53"]
@@ -149,7 +150,10 @@ y_sort_enabled = true
 [node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("6_ta15a")]
 target_level = "uid://c53giqk30v37"
 target_spawn_name = "SpawnFromWorld"
+next_level_music = ExtResource("2_8fsar")
 is_dungeon_entrance = true
+is_dungeon_exit = null
+new_contamination_rate = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=996249821]
 position = Vector2(-119, -133)
@@ -160,6 +164,10 @@ shape = SubResource("CapsuleShape2D_ta15a")
 position = Vector2(552, 230)
 target_level = "uid://b7xg2de73d7ju"
 target_spawn_name = "SpawnFromWorld_02"
+next_level_music = ExtResource("2_8fsar")
+is_dungeon_entrance = null
+is_dungeon_exit = null
+new_contamination_rate = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=310790021]
 rotation = 1.5707964

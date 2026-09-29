@@ -31,11 +31,17 @@ var pause_menu_instance: Node = null
 ## File path to the primary gameplay scene file.
 @export_file("*.tscn") var main_game_scene: String = "res://Playground.tscn"
 
+@export var menu_music: AudioStream = preload("res://Music/foggysunrise-glass-gardens-loop-371924.mp3")
+var main_game_music: AudioStream = preload("res://Music/big_reggie-zelda-style-343928.mp3")
+
 
 ## Called automatically by the Godot engine when the node enters the scene tree.
 func _ready() -> void:
 	# Set process mode to always process, ensuring the manager remains active during pauses.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	await get_tree().process_frame
+	AudioManager.play_music(menu_music)
+	
 
 
 ## Handles unhandled input events
@@ -68,30 +74,52 @@ func change_state( new_state: GameState ) -> void:
 			get_tree().paused = false
 			_destroy_pause_menu()
 			get_tree().change_scene_to_file( main_menu_scene )
+			AudioManager.play_music(menu_music)
 			
 		GameState.OPTIONS_MENU:
 			get_tree().paused = false
 			_destroy_pause_menu()
 			get_tree().change_scene_to_file( options_menu_scene )
+			AudioManager.play_music(menu_music)
 			
 		GameState.PLAYING:
 			get_tree().paused = false
 			_destroy_pause_menu()
-			if get_tree().current_scene != null:
-				var current_scene_path = get_tree().current_scene.scene_file_path
-				if current_scene_path == main_menu_scene or current_scene_path == options_menu_scene:
-					get_tree().change_scene_to_file(main_game_scene)
+			
+			if not LevelManager.is_loading_save:
+				var starting_new_game = false
+				
+				if get_tree().current_scene != null:
+					var current_scene_path = get_tree().current_scene.scene_file_path
+					if current_scene_path == main_menu_scene or current_scene_path == options_menu_scene:
+						get_tree().change_scene_to_file(main_game_scene)
+						starting_new_game = true
+						
+				if starting_new_game:
+					if main_game_music:
+						AudioManager.play_music(main_game_music, true) 
+					else:
+						AudioManager.stop_music()
+				else:
+					AudioManager.resume_level_music()
+			else:
+				LevelManager.is_loading_save = false
+				
 			GamePaused.emit( false )
 			
 		GameState.PAUSED:
 			get_tree().paused = true
 			_spawn_pause_menu()
 			GamePaused.emit( true )
+			AudioManager.play_music(menu_music)
+			
 			
 		GameState.GAME_OVER:
 			get_tree().paused = false
 			_destroy_pause_menu()
 			get_tree().change_scene_to_file( game_over_scene )
+			AudioManager.play_music(menu_music)
+			
 
 
 ## Instantiates and adds the pause menu scene directly to the root of the scene tree if it doesn't already exist.

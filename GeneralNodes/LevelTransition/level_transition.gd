@@ -2,6 +2,10 @@ class_name LevelTransition extends Area2D
 
 @export_file("*.tscn") var target_level: String
 @export var target_spawn_name: String = ""
+@export var next_level_music: AudioStream
+
+@export_category("Audio Settings")
+@export var keep_current_music: bool = false
 
 @export_category("Dungeon Settings")
 @export var is_dungeon_entrance: bool = false
@@ -31,4 +35,4 @@ func _trigger_transition() -> void:
 			DungeonManager.exit_dungeon()
 			print("[LevelTransition] Przejście do normalnej sceny – automatycznie wyłączono skażenie.")
 	
-	LevelManager.load_new_level(target_level, target_spawn_name)
+	LevelManager.load_new_level(target_level, target_spawn_name, next_level_music)

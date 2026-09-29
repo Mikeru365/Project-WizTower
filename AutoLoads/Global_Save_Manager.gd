@@ -24,6 +24,7 @@ var save_data: Dictionary = {
 	},
 	"inventory": [],
 	"scene_path": "",
+	"scene_music_path": "",
 	"dungeon": {
 		"is_in_dungeon": false,
 		"contamination_level": 0.0,
@@ -80,6 +81,11 @@ func load() -> void:
 		if scene_path != "" and ResourceLoader.exists(scene_path):
 			get_tree().change_scene_to_file(scene_path)
 			
+		var music_path = save_data.get("scene_music_path", "")
+		if music_path != "" and ResourceLoader.exists(music_path):
+			var loaded_music = load(music_path) as AudioStream
+			AudioManager.play_music(loaded_music, true)
+		
 		GameManager.change_state(GameManager.GameState.PLAYING)
 		
 		game_loaded.emit()
@@ -168,7 +174,11 @@ func update_scene_data() -> void:
 	var current_scene = get_tree().current_scene
 	if current_scene:
 		save_data["scene_path"] = current_scene.scene_file_path
-		
+	
+	if AudioManager.current_level_music:
+		save_data["scene_music_path"] = AudioManager.current_level_music.resource_path
+	else:
+		save_data["scene_music_path"] = ""
 		
 func update_tables_data() -> void:
 	var tables_dict = save_data.get("tables", {})

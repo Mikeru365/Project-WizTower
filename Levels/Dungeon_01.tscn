@@ -3,8 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://dt32muwg6ht6a" path="res://GeneralNodes/LevelTransition/LevelTransition.tscn" id="1_j1og5"]
 [ext_resource type="Texture2D" uid="uid://hjrntqmu0ti4" path="res://Tile Maps/Sprites/Set 1.2.png" id="1_xy3w1"]
 [ext_resource type="PackedScene" uid="uid://ckt3ie3w861tg" path="res://Player/Player.tscn" id="2_bemcp"]
+[ext_resource type="AudioStream" uid="uid://de0y81gt8kxdt" path="res://Music/big_reggie-zelda-style-343928.mp3" id="2_glvj4"]
 [ext_resource type="Texture2D" uid="uid://c86sh6l3oq6ch" path="res://Tile Maps/Sprites/Set 1.0.png" id="2_qekoa"]
 [ext_resource type="PackedScene" uid="uid://di0i38wh6xoxp" path="res://HUD/Scenes/player_hud.tscn" id="3_242wt"]
+[ext_resource type="AudioStream" uid="uid://b7w3t3nyfqxyc" path="res://Music/samuelfjohanns-crawling-danger-303228.mp3" id="3_mov2h"]
 [ext_resource type="Script" uid="uid://bkxct263dncv6" path="res://Tile Maps/Level_Tile_Map.gd" id="5_0rdfk"]
 [ext_resource type="PackedScene" uid="uid://5j0xwd2mvjgu" path="res://Enemies/Slime/Slime.tscn" id="5_urffd"]
 [ext_resource type="Resource" uid="uid://cgk21pbw6ywhg" path="res://Items/Keys/BlueKey.tres" id="5_vqs4s"]
@@ -522,6 +524,7 @@ y_sort_enabled = true
 position = Vector2(-118.637665, -101.05129)
 target_level = "uid://pxwxctkt32qp"
 target_spawn_name = "SpawnFromCave"
+next_level_music = ExtResource("2_glvj4")
 is_dungeon_exit = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=2032579837]
@@ -532,6 +535,8 @@ shape = SubResource("CapsuleShape2D_bemcp")
 [node name="LevelTransition2" parent="." unique_id=372683929 instance=ExtResource("1_j1og5")]
 target_level = "uid://vj31eyxtocbt"
 target_spawn_name = "SpawnFromDungeon_01"
+next_level_music = ExtResource("3_mov2h")
+keep_current_music = true
 is_dungeon_entrance = true
 new_contamination_rate = 100.0
 

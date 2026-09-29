@@ -46,6 +46,7 @@ folder_colors={
 "res://Items/": "purple",
 "res://Levels/": "orange",
 "res://Menus/": "green",
+"res://Music/": "blue",
 "res://Player/": "red",
 "res://Props/": "yellow",
 "res://Tile Maps/": "yellow",

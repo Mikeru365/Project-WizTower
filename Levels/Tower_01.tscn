@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dt32muwg6ht6a" path="res://GeneralNodes/LevelTransition/LevelTransition.tscn" id="1_87cgn"]
 [ext_resource type="PackedScene" uid="uid://ckt3ie3w861tg" path="res://Player/Player.tscn" id="2_ntrve"]
 [ext_resource type="Texture2D" uid="uid://c86sh6l3oq6ch" path="res://Tile Maps/Sprites/Set 1.0.png" id="2_rn3p8"]
+[ext_resource type="AudioStream" uid="uid://de0y81gt8kxdt" path="res://Music/big_reggie-zelda-style-343928.mp3" id="2_vi5q4"]
 [ext_resource type="PackedScene" uid="uid://di0i38wh6xoxp" path="res://HUD/Scenes/player_hud.tscn" id="3_1icbn"]
 [ext_resource type="Script" uid="uid://bkxct263dncv6" path="res://Tile Maps/Level_Tile_Map.gd" id="6_ceyx6"]
 [ext_resource type="PackedScene" uid="uid://l4rbxa88mt7w" path="res://Props/Tables/AlchemyTable/AlchemyTable.tscn" id="7_kmulc"]
@@ -1097,6 +1098,7 @@ y_sort_enabled = true
 [node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("1_87cgn")]
 target_level = "uid://pxwxctkt32qp"
 target_spawn_name = "SpawnFromTower"
+next_level_music = ExtResource("2_vi5q4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=953657912]
 position = Vector2(256, 171)

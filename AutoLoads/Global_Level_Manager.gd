@@ -31,8 +31,7 @@ func ChangedTileMapBounds(bounds: Array[Vector2]) -> void:
 ## Asynchronously loads a new level scene file, pauses the game during transition, and manages spawn points.
 ## [param level_path]: The file path to the target scene (.tscn) to be loaded.
 ## [param spawn_name]: The name of the marker or node where the player should spawn.
-func load_new_level(level_path: String, spawn_name: String) -> void:
-	# Pause the game tree to prevent actions while transitioning levels.
+func load_new_level(level_path: String, spawn_name: String, target_music: AudioStream = null) -> void:
 	get_tree().paused = true
 	target_spawn_name = spawn_name
 	level_load_started.emit()
@@ -42,18 +41,23 @@ func load_new_level(level_path: String, spawn_name: String) -> void:
 	SaveManager.update_chests_data()
 	SaveManager.update_levers_data()
 	
-	# Wait briefly to allow any cleanup or loading indicators to display.
+	if target_music != null:
+		AudioManager.play_music(target_music, true)
+		SaveManager.save_data["scene_music_path"] = target_music.resource_path
+	else:
+		if AudioManager.current_level_music:
+			SaveManager.save_data["scene_music_path"] = AudioManager.current_level_music.resource_path
+		else:
+			SaveManager.save_data["scene_music_path"] = ""
+
 	await get_tree().create_timer(0.1).timeout
 	
-	# Attempt to change the current scene to the specified file path.
 	var error = get_tree().change_scene_to_file(level_path)
 	if error != OK:
 		print("[LevelManager] Błąd podczas ładowania sceny: ", level_path)
-		# Resume the game if loading failed right away.
 		get_tree().paused = false
 		return
 	
-	# Wait for the next frame for the new scene to enter the tree, then unpause.
 	await get_tree().process_frame
 	get_tree().paused = false
 	level_loaded.emit()
