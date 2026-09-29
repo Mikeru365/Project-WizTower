@@ -4,36 +4,35 @@ var attacking : bool = false
 
 @export var attack_sound : AudioStream
 @export_range(1,20,0.5) var decelerate_speed : float = 5.0
+@export var spawn_offset : float = 20.0
 
-@onready var audio: AudioStreamPlayer2D = $"../../Audio/AudioStreamPlayer2D"
 @onready var animation_player: AnimationPlayer = $"../../AnimationPlayer"
 @onready var walk: State = $"../Walk"
 @onready var idle: State = $"../Idle"
-@onready var hurt_box: HurtBox = %PSwordHurtBox
 
-
-## What happens when player enters this state
 func Enter() -> void:
+	var spell_data = SpellManager.get_current_spell()
+	var cost = spell_data.get("mana_cost", 0)
+	
+	if player.mana < cost:
+		print("Brak many!")
+		attacking = false
+		return
+		
 	player.UpdateAnimation("casting")
 	animation_player.animation_finished.connect( EndAttack )
 	
-	audio.stream = attack_sound
-	audio.pitch_scale = randf_range(0.9, 1.1)
-	audio.play()
-	
 	attacking = true
 	
-	await get_tree().create_timer(0.075).timeout
-	hurt_box.monitoring = true
-	pass
+	await get_tree().create_timer(0.2).timeout
+	cast_spell(cost)
 	
-## What happens when player exit this state
 func Exit() -> void:
-	animation_player.animation_finished.disconnect( EndAttack )
+	if animation_player.animation_finished.is_connected(EndAttack):
+		animation_player.animation_finished.disconnect(EndAttack)
+		
 	attacking = false
-	pass
 	
-## What happens during the _process in this state
 func Process( _delta : float ) -> State:
 	player.velocity -= player.velocity * decelerate_speed * _delta
 	
@@ -43,16 +42,16 @@ func Process( _delta : float ) -> State:
 		else:
 			return walk
 	return null
+
+func cast_spell(cost: int) -> void:
+	player.consume_mana(cost)
 	
-## What happens during the _physics_process in this state
-func Physics( _delta : float ) -> State:
-	return null
-	
-## What happens with input events in this state
-func HandleInput( _event : InputEvent ) -> State:
-	return null
-	
+	var spell_data = SpellManager.get_current_spell()
+	if spell_data["scene"] != null:
+		var spell_instance = spell_data["scene"].instantiate()
+		get_tree().current_scene.add_child(spell_instance)
+		spell_instance.global_position = player.global_position + (player.cardinal_direction * spawn_offset)
+		spell_instance.set_direction(player.cardinal_direction)
+
 func EndAttack( _newAnimName : String ) -> void:
 	attacking = false
-	hurt_box.monitoring = false
-	

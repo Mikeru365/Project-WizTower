@@ -1,5 +1,4 @@
-extends Node2D
-class_name EnemyProjectile
+class_name EnemyProjectile extends Node2D
 
 @export var speed : float = 200.0
 @export var lifespan : float = 3.0

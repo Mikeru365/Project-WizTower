@@ -24,6 +24,9 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7nnb"]
+size = Vector2(32, 20)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qekoa"]
 texture = ExtResource("1_xy3w1")
 0:0/0 = 0
@@ -525,6 +528,20 @@ is_dungeon_exit = true
 position = Vector2(310.63766, 376.0513)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_bemcp")
+
+[node name="LevelTransition2" parent="." unique_id=372683929 instance=ExtResource("1_j1og5")]
+target_level = "uid://vj31eyxtocbt"
+target_spawn_name = "SpawnFromDungeon_01"
+is_dungeon_entrance = true
+new_contamination_rate = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=1769604494]
+position = Vector2(336, -95)
+shape = SubResource("RectangleShape2D_s7nnb")
+debug_color = Color(0.2424007, 0.6502573, 0.2546191, 0.41960785)
+
+[node name="SpawnFromDungeon_02" type="Marker2D" parent="." unique_id=1166594516]
+position = Vector2(336, -68)
 
 [node name="SpawnFromWorld" type="Marker2D" parent="." unique_id=1905171598]
 position = Vector2(193, 241)

@@ -22,6 +22,7 @@ func _process(delta: float) -> void:
 			close()
 		else:
 			open()
+		
 
 func open() -> void:
 	self.visible = true

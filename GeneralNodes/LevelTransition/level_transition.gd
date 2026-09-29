@@ -6,6 +6,7 @@ class_name LevelTransition extends Area2D
 @export_category("Dungeon Settings")
 @export var is_dungeon_entrance: bool = false
 @export var is_dungeon_exit: bool = false
+@export var new_contamination_rate: float = 10.0
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -20,7 +21,7 @@ func _trigger_transition() -> void:
 		return
 		
 	if is_dungeon_entrance:
-		DungeonManager.enter_dungeon()
+		DungeonManager.enter_dungeon(new_contamination_rate)
 		print("[LevelTransition] Wejście do dungeonu – włączono skażenie.")
 	elif is_dungeon_exit:
 		DungeonManager.exit_dungeon()

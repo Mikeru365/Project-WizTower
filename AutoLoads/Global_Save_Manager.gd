@@ -17,6 +17,8 @@ var save_data: Dictionary = {
 	"player": {
 		"hp": 6,
 		"max_hp": 6,
+		"mana": 20,
+		"max_mana": 20,
 		"pos_x": 0.0,
 		"pos_y": 0.0
 	},
@@ -25,7 +27,8 @@ var save_data: Dictionary = {
 	"dungeon": {
 		"is_in_dungeon": false,
 		"contamination_level": 0.0,
-		"max_contamination": 100.0
+		"max_contamination": 100.0,
+		"contamination_rate": 10.0
 	},
 	"tables": {},
 	"doors": {},
@@ -90,6 +93,8 @@ func update_player_data() -> void:
 	var p : Player = PlayerManager.player
 	save_data["player"]["hp"] = p.hp
 	save_data["player"]["max_hp"] = p.max_hp
+	save_data["player"]["mana"] = p.mana
+	save_data["player"]["max_mana"] = p.max_mana
 	save_data["player"]["pos_x"] = p.global_position.x
 	save_data["player"]["pos_y"] = p.global_position.y
 	
@@ -141,6 +146,7 @@ func update_dungeon_data() -> void:
 	save_data["dungeon"]["is_in_dungeon"] = DungeonManager.is_in_dungeon
 	save_data["dungeon"]["contamination_level"] = DungeonManager.contamination_level
 	save_data["dungeon"]["max_contamination"] = DungeonManager.max_contamination
+	save_data["dungeon"]["contamination_rate"] = DungeonManager.contamination_rate
 
 
 func load_dungeon_data() -> void:
@@ -148,11 +154,13 @@ func load_dungeon_data() -> void:
 	var in_dungeon = dungeon_data.get("is_in_dungeon", false)
 	var cont_level = dungeon_data.get("contamination_level", 0.0)
 	var max_cont = dungeon_data.get("max_contamination", 100.0)
+	var cont_rate = dungeon_data.get("contamination_rate", 10.0)
+	
 	
 	if in_dungeon:
-		DungeonManager.load_dungeon_state(true, cont_level, max_cont)
+		DungeonManager.load_dungeon_state(true, cont_level, max_cont,cont_rate)
 	else:
-		DungeonManager.load_dungeon_state(false, 0.0, max_cont)
+		DungeonManager.load_dungeon_state(false, 0.0, max_cont, cont_rate)
 
 
 ## Updates the save_data dictionary with the file path of the currently active scene tree node.

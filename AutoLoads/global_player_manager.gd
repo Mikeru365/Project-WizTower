@@ -7,11 +7,15 @@ var player: Player
 var hp: int = 16
 ## Maximum health points capacity of the player. Defaults to 6.
 var max_hp: int = 16
+var mana: int = 20
+var max_mana: int = 20
 ## The 2D world position loaded from a save file, used to restore player placement.
 var loaded_position: Vector2 = Vector2.ZERO
 ## Flag indicating whether a valid saved position has been loaded and is pending application.
 var has_loaded_position: bool = false
 
+## Signal emitted whenever the player's mana status changes.
+signal player_mana_changed
 ## Signal emitted whenever the player's health status changes (hp value or max_hp updates).
 signal player_health_changed
 
@@ -22,6 +26,8 @@ func set_player(_player: Player) -> void:
 	player = _player
 	player.hp = hp
 	player.max_hp = max_hp
+	player.max_mana = max_mana
+	player.mana = mana
 
 
 ## Modifies the player's current health by a specified amount (can be positive or negative), clamped between 0 and max_hp.
@@ -31,8 +37,8 @@ func update_hp(amount: int) -> void:
 	if player:
 		player.hp = hp
 	player_health_changed.emit()
-
-
+	
+	
 ## Sets both the current health and maximum health to new specific values, clamping hp safely.
 ## [param current_hp]: The target current health value.
 ## [param new_max_hp]: The target maximum health value.
@@ -44,7 +50,25 @@ func set_health(current_hp: int, new_max_hp: int) -> void:
 		player.max_hp = max_hp
 	player_health_changed.emit()
 	
-
+	
+func update_mana(amount: int) -> void:
+	mana = clamp(mana + amount, 0, max_mana)
+	if player:
+		player.mana = mana
+		player.ManaChanged.emit()
+	player_mana_changed.emit()
+	
+	
+func set_mana(current_mana: int, new_max_mana: int) -> void:
+	max_mana = new_max_mana
+	mana = clamp(current_mana, 0, max_mana)
+	if player:
+		player.mana = mana
+		player.max_mana = max_mana
+		player.ManaChanged.emit()
+	player_mana_changed.emit()
+	
+	
 ## Parses a dictionary containing saved game data to restore the player's health, stats, and world position.
 ## [param data]: The dictionary containing saved state structures.
 func load_player_data(data: Dictionary) -> void:
@@ -53,7 +77,10 @@ func load_player_data(data: Dictionary) -> void:
 	if not player_data.is_empty():
 		var loaded_hp = player_data.get("hp", hp)
 		var loaded_max_hp = player_data.get("max_hp", max_hp)
-
+		var loaded_mana = player_data.get("mana", mana)
+		var loaded_max_mana = player_data.get("max_mana", max_mana)
+		
+		set_mana(loaded_mana, loaded_max_mana)
 		set_health(loaded_hp, loaded_max_hp)
 		
 		var pos_x = player_data.get("pos_x", 0.0)

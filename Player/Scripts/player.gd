@@ -3,13 +3,15 @@ class_name Player extends CharacterBody2D
 signal DirectionChanged( new_direction : Vector2)
 signal PlayerDamaged( hurt_box : HurtBox )
 signal HealthChanged
+signal ManaChanged
 
 @export var inv: Inventory
 
 var invulnerable : bool = false
 var hp : int = 16
 var max_hp : int = 16
-var blue_gem = preload("res://Items/Craftable_Items/blue_gem.tres")
+var max_mana: int = 20
+var mana: int = 20
 
 var direction : Vector2 = Vector2.ZERO
 var cardinal_direction : Vector2 = Vector2.DOWN
@@ -151,3 +153,10 @@ func teleport_to_cave_entrance() -> void:
 	
 	LevelManager.target_spawn_name = "SpawnFromCave"
 	LevelManager.load_new_level(main_world_scene, "SpawnFromCave")
+	
+func consume_mana(amount: int) -> bool:
+	if mana >= amount:
+		mana -= amount
+		ManaChanged.emit()
+		return true
+	return false

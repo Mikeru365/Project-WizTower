@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://4lml4yieschg" path="res://HUD/Scripts/player_hud.gd" id="1_58jpf"]
 [ext_resource type="Texture2D" uid="uid://cokhu1ujekm7m" path="res://HUD/Sprites/Progress_Bar_Over.png" id="2_xx6jp"]
 [ext_resource type="Texture2D" uid="uid://4egbam28183g" path="res://HUD/Sprites/Progress_Bar.png" id="3_wsmxh"]
+[ext_resource type="Texture2D" uid="uid://df6lsj27kmurj" path="res://HUD/Sprites/SpellContainer.png" id="4_wsmxh"]
 
 [node name="PlayerHUD" type="CanvasLayer" unique_id=865397483]
 script = ExtResource("1_58jpf")
@@ -23,3 +24,36 @@ offset_bottom = 14.0
 grow_horizontal = 2
 texture_over = ExtResource("2_xx6jp")
 texture_progress = ExtResource("3_wsmxh")
+
+[node name="ManaBar" type="TextureProgressBar" parent="." unique_id=2066845655]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -233.0
+offset_top = 30.0
+offset_right = -169.0
+offset_bottom = 38.0
+grow_horizontal = 2
+texture_over = ExtResource("2_xx6jp")
+texture_progress = ExtResource("3_wsmxh")
+
+[node name="SpellContainer" type="VBoxContainer" parent="." unique_id=1770239608]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -36.0
+offset_right = -7.0
+offset_bottom = -7.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="SpellContainer" unique_id=731868269]
+position = Vector2(-4, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("4_wsmxh")
+
+[node name="SpellIcon" type="Sprite2D" parent="SpellContainer/Sprite2D" unique_id=193802156]
