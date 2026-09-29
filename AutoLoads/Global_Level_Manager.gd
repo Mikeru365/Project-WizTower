@@ -17,7 +17,6 @@ var is_loading_save: bool = false
 
 ## Called automatically by the Godot engine when the node enters the scene tree.
 func _ready() -> void:
-	# Wait for one frame to ensure everything is properly initialized before proceeding.
 	await get_tree().process_frame
 
 

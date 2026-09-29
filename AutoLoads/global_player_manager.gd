@@ -26,6 +26,7 @@ func set_player(_player: Player) -> void:
 	player = _player
 	player.hp = hp
 	player.max_hp = max_hp
+	player.max_hp = max_hp
 	player.max_mana = max_mana
 	player.mana = mana
 
@@ -34,8 +35,7 @@ func set_player(_player: Player) -> void:
 ## [param amount]: The amount of health points to add or subtract.
 func update_hp(amount: int) -> void:
 	hp = clamp(hp + amount, 0, max_hp)
-	if player:
-		player.hp = hp
+	player.hp = hp
 	player_health_changed.emit()
 	
 	
@@ -45,27 +45,22 @@ func update_hp(amount: int) -> void:
 func set_health(current_hp: int, new_max_hp: int) -> void:
 	max_hp = new_max_hp
 	hp = clamp(current_hp, 0, max_hp)
-	if player:
-		player.hp = hp
-		player.max_hp = max_hp
+	player.hp = hp
+	player.max_hp = max_hp
 	player_health_changed.emit()
 	
 	
 func update_mana(amount: int) -> void:
 	mana = clamp(mana + amount, 0, max_mana)
-	if player:
-		player.mana = mana
-		player.ManaChanged.emit()
+	player.mana = mana
 	player_mana_changed.emit()
 	
 	
 func set_mana(current_mana: int, new_max_mana: int) -> void:
 	max_mana = new_max_mana
 	mana = clamp(current_mana, 0, max_mana)
-	if player:
-		player.mana = mana
-		player.max_mana = max_mana
-		player.ManaChanged.emit()
+	player.mana = mana
+	player.max_mana = max_mana
 	player_mana_changed.emit()
 	
 	
@@ -80,8 +75,16 @@ func load_player_data(data: Dictionary) -> void:
 		var loaded_mana = player_data.get("mana", mana)
 		var loaded_max_mana = player_data.get("max_mana", max_mana)
 		
-		set_mana(loaded_mana, loaded_max_mana)
-		set_health(loaded_hp, loaded_max_hp)
+		max_mana = loaded_max_mana
+		mana = loaded_mana
+		max_hp = loaded_max_hp
+		hp = loaded_hp
+		
+		if player:
+			player.mana = mana
+			player.max_mana = max_mana
+			player.hp = hp
+			player.max_hp = max_hp
 		
 		var pos_x = player_data.get("pos_x", 0.0)
 		var pos_y = player_data.get("pos_y", 0.0)

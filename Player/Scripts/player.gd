@@ -150,9 +150,10 @@ func teleport_to_cave_entrance() -> void:
 	DungeonManager.exit_dungeon()
 	
 	var main_world_scene = "res://Playground.tscn" 
+	var world_music = preload("res://Music/foggysunrise-glass-gardens-loop-371924.mp3") 
 	
 	LevelManager.target_spawn_name = "SpawnFromCave"
-	LevelManager.load_new_level(main_world_scene, "SpawnFromCave")
+	LevelManager.load_new_level(main_world_scene, "SpawnFromCave", world_music)
 	
 func consume_mana(amount: int) -> bool:
 	if mana >= amount:

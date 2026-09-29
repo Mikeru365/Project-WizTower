@@ -1731,7 +1731,7 @@ debug_color = Color(0.88235295, 0.58431375, 0.2509804, 0.3529412)
 
 [node name="Inventory_UI" parent="." unique_id=1649050622 instance=ExtResource("17_8sa4y")]
 z_index = 1
-offset_left = 31.0
-offset_top = -91.0
-offset_right = 141.0
-offset_bottom = -6.0
+offset_left = 42.0
+offset_top = -80.0
+offset_right = 152.0
+offset_bottom = 5.0

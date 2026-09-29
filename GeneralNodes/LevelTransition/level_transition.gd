@@ -4,9 +4,6 @@ class_name LevelTransition extends Area2D
 @export var target_spawn_name: String = ""
 @export var next_level_music: AudioStream
 
-@export_category("Audio Settings")
-@export var keep_current_music: bool = false
-
 @export_category("Dungeon Settings")
 @export var is_dungeon_entrance: bool = false
 @export var is_dungeon_exit: bool = false
