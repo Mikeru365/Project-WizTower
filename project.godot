@@ -14,6 +14,10 @@ config/name="Project ModulesMagic"
 run/main_scene="uid://2kotabbev3nr"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://f23fera4854k"
+
 [autoload]
 
 LevelManager="*uid://5fnjuniofqnl"
@@ -22,6 +26,7 @@ GameManager="*uid://cdt6k1mruig40"
 SaveManager="*uid://bcqgf641q4tk1"
 DungeonManager="*uid://drumyxmik0fai"
 SpellManager="*uid://colta3qoskuo"
+AudioManager="*uid://bess2pdgi8ohf"
 
 [display]
 
