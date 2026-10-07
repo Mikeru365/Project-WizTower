@@ -57,4 +57,5 @@ func exit_dungeon() -> void:
 	dungeon_exited.emit()
 
 func trigger_contamination_damage() -> void:
-ss	PlayerManager.player.take_contamination_damage()
+	if PlayerManager.player:
+		PlayerManager.player.take_contamination_damage()
