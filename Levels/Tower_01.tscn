@@ -12,11 +12,14 @@
 [ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="9_shnx0"]
 [ext_resource type="Resource" uid="uid://drv7da82r208b" path="res://Items/Craftable_Items/Blue_gem_craft.tres" id="10_shnx0"]
 [ext_resource type="Resource" uid="uid://5wjny0hbajvi" path="res://Items/Craftable_Items/slime_drop.tres" id="10_vvn27"]
+[ext_resource type="Texture2D" uid="uid://p62hroaxq5ck" path="res://Props/Tables/AlchemyTable/jawelry table.png" id="12_7v62n"]
 [ext_resource type="PackedScene" uid="uid://rn2sq7ypluoo" path="res://Props/Tables/MainTable/main_table.tscn" id="13_vvn27"]
 [ext_resource type="Script" uid="uid://d3i0cf8nxcd71" path="res://Props/Tables/MainTable/MainTableLevelData.gd" id="14_mvj7o"]
+[ext_resource type="Texture2D" uid="uid://c84um4jtijs08" path="res://Props/Tables/AlchemyTable/woodwork table.png" id="14_n3bop"]
 [ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="15_eatak"]
 [ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="16_w6edt"]
 [ext_resource type="PackedScene" uid="uid://ctykg8xyvbjhe" path="res://UI/Scenes/MainTableUI/MainTableUI.tscn" id="17_vi5q4"]
+[ext_resource type="Texture2D" uid="uid://c8eytjp1hdpfg" path="res://Props/Tables/MainTable/main_table.png" id="18_vi5q4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ntrve"]
 size = Vector2(30, 8)
@@ -1129,22 +1132,24 @@ position = Vector2(224, 52)
 levels = Array[ExtResource("8_twwro")]([SubResource("Resource_mvj7o"), SubResource("Resource_eatak"), SubResource("Resource_lrpsq")])
 
 [node name="AlchemyTable1" type="Sprite2D" parent="AlchemyTable1" unique_id=16596925]
-texture = ExtResource("8_3o0la")
+position = Vector2(0, 2)
+texture = ExtResource("12_7v62n")
 
 [node name="AlchemyTable2" parent="." unique_id=1800842137 instance=ExtResource("7_kmulc")]
-position = Vector2(273, 52)
+position = Vector2(290, 52)
 levels = Array[ExtResource("8_twwro")]([SubResource("Resource_shnx0"), SubResource("Resource_w6edt"), SubResource("Resource_vi5q4")])
 
 [node name="AlchemyTable2" type="Sprite2D" parent="AlchemyTable2" unique_id=1372375543]
+position = Vector2(0, 1)
 texture = ExtResource("8_3o0la")
 
 [node name="AlchemyTable3" parent="." unique_id=663699557 instance=ExtResource("7_kmulc")]
-position = Vector2(321, 51)
+position = Vector2(356, 54)
 levels = Array[ExtResource("8_twwro")]([SubResource("Resource_vvn27"), SubResource("Resource_7v62n"), SubResource("Resource_n3bop")])
 
 [node name="AlchemyTable3" type="Sprite2D" parent="AlchemyTable3" unique_id=1680761289]
-position = Vector2(0, 1)
-texture = ExtResource("8_3o0la")
+position = Vector2(0, -5)
+texture = ExtResource("14_n3bop")
 
 [node name="MainTable" parent="." unique_id=1623586684 instance=ExtResource("13_vvn27")]
 position = Vector2(167, 52)
@@ -1152,4 +1157,4 @@ levels = Array[ExtResource("14_mvj7o")]([SubResource("Resource_smitr"), SubResou
 main_table_ui_scene = ExtResource("17_vi5q4")
 
 [node name="MainTable" type="Sprite2D" parent="MainTable" unique_id=1998533175]
-texture = ExtResource("8_3o0la")
+texture = ExtResource("18_vi5q4")
