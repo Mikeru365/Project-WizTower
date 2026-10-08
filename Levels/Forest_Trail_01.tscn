@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://jhji2hh5fg5l"]
+
+[ext_resource type="PackedScene" uid="uid://ckt3ie3w861tg" path="res://Player/Player.tscn" id="1_8xkv1"]
+[ext_resource type="PackedScene" uid="uid://di0i38wh6xoxp" path="res://HUD/Scenes/player_hud.tscn" id="2_3u7ld"]
+[ext_resource type="PackedScene" uid="uid://dq671btfga48p" path="res://Tile Maps/Walls_01.tscn" id="3_2bvdm"]
+
+[node name="ForestTrail01" type="Node2D" unique_id=587878420]
+
+[node name="Player" parent="." unique_id=1685239699 instance=ExtResource("1_8xkv1")]
+
+[node name="PlayerHUD" parent="." unique_id=865397483 instance=ExtResource("2_3u7ld")]
+
+[node name="Walls-01" parent="." unique_id=1165114419 instance=ExtResource("3_2bvdm")]
