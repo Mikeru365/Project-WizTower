@@ -3,7 +3,7 @@ class_name Sign extends StaticBody2D
 @export_category("Table UI")
 @export var sign_ui_scene: PackedScene
 @export var ui_spawn_position: Marker2D
-@export var detection_range: float = 30.0
+@export var detection_range: float = 15.0
 
 @export_category("Tutorial Content")
 @export_multiline var tutorial_text: String = ""

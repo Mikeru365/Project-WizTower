@@ -32,7 +32,7 @@ debug_color = Color(0.96344036, 0.16489664, 0.23412326, 0.41960785)
 [node name="Area2D" type="Area2D" parent="." unique_id=26421406]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2099177966]
-position = Vector2(0, 2)
+position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_l17vg")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=413982463]
