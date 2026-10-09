@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cmgb504ayke0i"]
+
+[ext_resource type="PackedScene" uid="uid://ckt3ie3w861tg" path="res://Player/Player.tscn" id="2_r6u1n"]
+[ext_resource type="PackedScene" uid="uid://di0i38wh6xoxp" path="res://HUD/Scenes/player_hud.tscn" id="3_5nek7"]
+
+[node name="Dungeon_tutorial_01" type="Node2D" unique_id=2096144062]
+y_sort_enabled = true
+
+[node name="SpawnFromFTrail_01" type="Marker2D" parent="." unique_id=1905171598]
+position = Vector2(193, 241)
+
+[node name="Player" parent="." unique_id=1685239699 instance=ExtResource("2_r6u1n")]
+
+[node name="PlayerHUD" parent="." unique_id=865397483 instance=ExtResource("3_5nek7")]

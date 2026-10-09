@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cs6hkilg1vq6v"]
+
+[ext_resource type="Texture2D" uid="uid://p522wcrtnlyi" path="res://Tile Maps/Sprites/Set 1.png" id="1_02urp"]
+[ext_resource type="Texture2D" uid="uid://xs8nlnktee45" path="res://Tile Maps/Sprites/Set 4.04.png" id="1_qj7py"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_svwgf"]
+texture = ExtResource("1_02urp")
+5:18/size_in_atlas = Vector2i(1, 2)
+5:18/0 = 0
+5:18/0/y_sort_origin = 5
+5:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, 3, 6, 3, 6, 14, -6, 14)
+6:18/size_in_atlas = Vector2i(1, 2)
+6:18/0 = 0
+6:18/0/y_sort_origin = 5
+6:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, 3, 6, 3, 6, 14, -6, 14)
+7:18/size_in_atlas = Vector2i(1, 2)
+7:18/0 = 0
+7:18/0/y_sort_origin = 5
+7:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, 3, 6, 3, 6, 14, -6, 14)
+8:18/size_in_atlas = Vector2i(1, 2)
+8:18/0 = 0
+8:18/0/y_sort_origin = 5
+8:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, 3, 6, 3, 6, 14, -6, 14)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2eajb"]
+texture = ExtResource("1_qj7py")
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/y_sort_origin = 6
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -1, 5, -1, 5, 9, -5, 9)
+1:0/size_in_atlas = Vector2i(1, 2)
+1:0/0 = 0
+1:0/0/y_sort_origin = 6
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -1, 5, -1, 5, 9, -5, 9)
+2:0/size_in_atlas = Vector2i(1, 2)
+2:0/0 = 0
+2:0/0/y_sort_origin = 6
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -1, 5, -1, 5, 9, -5, 9)
+3:0/size_in_atlas = Vector2i(1, 2)
+3:0/0 = 0
+3:0/0/y_sort_origin = 6
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -1, 5, -1, 5, 9, -5, 9)
+4:0/size_in_atlas = Vector2i(1, 2)
+4:0/0 = 0
+4:0/0/y_sort_origin = 6
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5, -1, 5, -1, 5, 9, -5, 9)
+0:2/size_in_atlas = Vector2i(1, 2)
+0:2/0 = 0
+0:2/0/y_sort_origin = 6
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 3, -5, 2, 5, 2, 7, 3, 7, 13, -7, 13)
+1:2/size_in_atlas = Vector2i(1, 2)
+1:2/0 = 0
+1:2/0/y_sort_origin = 6
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 3, -5, 2, 5, 2, 7, 3, 7, 13, -7, 13)
+2:2/size_in_atlas = Vector2i(1, 2)
+2:2/0 = 0
+2:2/0/y_sort_origin = 6
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 3, -5, 2, 5, 2, 7, 3, 7, 13, -7, 13)
+3:2/size_in_atlas = Vector2i(1, 2)
+3:2/0 = 0
+3:2/0/y_sort_origin = 6
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 3, -5, 2, 5, 2, 7, 3, 7, 13, -7, 13)
+5:1/size_in_atlas = Vector2i(1, 3)
+5:1/0 = 0
+5:1/0/y_sort_origin = 12
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 11, -5, 10, 5, 10, 7, 11, 7, 21, -7, 21)
+6:1/size_in_atlas = Vector2i(1, 3)
+6:1/0 = 0
+6:1/0/y_sort_origin = 12
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 11, -5, 10, 5, 10, 7, 11, 7, 21, -7, 21)
+7:1/size_in_atlas = Vector2i(1, 3)
+7:1/0 = 0
+7:1/0/y_sort_origin = 12
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 11, -5, 10, 5, 10, 7, 11, 7, 21, -7, 21)
+8:1/size_in_atlas = Vector2i(1, 3)
+8:1/0 = 0
+8:1/0/y_sort_origin = 12
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 11, -5, 10, 5, 10, 7, 11, 7, 21, -7, 21)
+9:1/size_in_atlas = Vector2i(1, 3)
+9:1/0 = 0
+9:1/0/y_sort_origin = 12
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 11, -5, 10, 5, 10, 7, 11, 7, 21, -7, 21)
+11:1/size_in_atlas = Vector2i(1, 3)
+11:1/0 = 0
+11:1/0/y_sort_origin = 12
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, 11, -5, 10, 5, 10, 7, 11, 7, 21, -7, 21)
+10:1/0 = 0
+10:1/0/y_sort_origin = 12
+
+[sub_resource type="TileSet" id="TileSet_ibvji"]
+physics_layer_0/collision_layer = 16
+sources/3 = SubResource("TileSetAtlasSource_2eajb")
+sources/0 = SubResource("TileSetAtlasSource_svwgf")
+
+[node name="Dun_Props-01" type="TileMapLayer" unique_id=1988623721]
+y_sort_enabled = true
+tile_set = SubResource("TileSet_ibvji")

@@ -20,6 +20,7 @@ texture = ExtResource("1_atxin")
 [node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("2_e71d2")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1089215097]
+y_sort_enabled = true
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_e71d2")
 debug_color = Color(0.7277863, 0.47251457, 0.13695216, 0.41960785)
