@@ -108,13 +108,22 @@ func try_progress_table() -> void:
 
 
 func spawn_reward(item: Item, count: int) -> void:
-	var current_scene = get_tree().current_scene
-
-	for i in range(count):
-		var pickup = item_pickup_scene.instantiate()
-		var random_offset = Vector2(randf_range(-1, 15), randf_range(-1, 15))
-		pickup.global_position = global_position + random_offset
-		
-		pickup.item = item
-		pickup.count = 1
-		current_scene.add_child(pickup)
+	var pickup = item_pickup_scene.instantiate() as Pickup_Area
+	
+	pickup.item = item
+	pickup.count = count
+	
+	var player_pos = PlayerManager.player.global_position if PlayerManager.player else global_position
+	var spawn_direction: Vector2
+	
+	if player_pos.x > global_position.x:
+		spawn_direction = Vector2.LEFT
+	elif player_pos.x < global_position.x:
+		spawn_direction = Vector2.RIGHT
+	else:
+		spawn_direction = Vector2.LEFT if randf() > 0.5 else Vector2.RIGHT
+	
+	var drop_distance: float = 20.0
+	pickup.global_position = global_position + (spawn_direction * drop_distance)
+	
+	get_tree().current_scene.add_child(pickup)

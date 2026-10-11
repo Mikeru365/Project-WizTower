@@ -99,7 +99,7 @@ position = Vector2(372, -30)
 position = Vector2(-66, -6)
 
 [node name="BlueOre" parent="." unique_id=1207356337 instance=ExtResource("8_88iwc")]
-position = Vector2(82, 150)
+position = Vector2(-1335, 224)
 
 [node name="ItemRequirementDoor" parent="." unique_id=440031228 instance=ExtResource("9_3noik")]
 position = Vector2(104, 62)
