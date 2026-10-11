@@ -8,8 +8,8 @@ signal ManaChanged
 @export var inv: Inventory
 
 var invulnerable : bool = false
-var hp : int = 16
-var max_hp : int = 16
+var hp : int = 6
+var max_hp : int = 6
 var max_mana: int = 20
 var mana: int = 20
 
@@ -102,10 +102,13 @@ func update_hp(amount: int) -> void:
 	HealthChanged.emit()
 	PlayerManager.player_health_changed.emit()
 	
-func increase_max_hp( amount : int = 2 ) -> void:
+func increase_max_hp( amount : int = 1 ) -> void:
 	max_hp += amount
-	hp += amount
+	hp = max_hp
+	PlayerManager.max_hp = max_hp
+	PlayerManager.hp = hp
 	HealthChanged.emit()
+	PlayerManager.player_health_changed.emit()
 
 func make_invulnerable( _duration : float = 1.0 ) -> void:
 	invulnerable = true

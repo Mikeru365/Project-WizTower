@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Half_Heart" format=3 uid="uid://dgkrty64himn7"]
+
+[ext_resource type="Script" uid="uid://d12ytopl8b6vv" path="res://Half_Heart.gd" id="1_6bl2l"]
+[ext_resource type="Texture2D" uid="uid://dxpt63wrlxau" path="res://HUD/Sprites/Heart.png" id="2_6bl2l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhu5b"]
+atlas = ExtResource("2_6bl2l")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_6bl2l")
+item_name = "Half Heart"
+texture = SubResource("AtlasTexture_bhu5b")
+max_stack_size = 1
+is_instant_use = true
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"
