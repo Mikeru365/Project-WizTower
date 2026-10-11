@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://4eywti6gs2wa"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_ixt0k"]
+[ext_resource type="Texture2D" uid="uid://dcah7lfcvlare" path="res://Items/Craftable_Items/Sprites/zombie extract.png" id="2_m6tg8"]
+
+[resource]
+script = ExtResource("1_ixt0k")
+item_name = "Zombie extract"
+texture = ExtResource("2_m6tg8")
+max_stack_size = 1
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

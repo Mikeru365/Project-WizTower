@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://3kr83cau3kvs"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_gl3op"]
+[ext_resource type="Texture2D" uid="uid://c3clvsnyt3x27" path="res://Items/Craftable_Items/Sprites/Skeleton dust.png" id="2_iiacm"]
+
+[resource]
+script = ExtResource("1_gl3op")
+item_name = "Skeleton dust"
+texture = ExtResource("2_iiacm")
+max_stack_size = 1
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

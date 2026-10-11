@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b3k8hdu3weshh"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_4d3j5"]
+[ext_resource type="Texture2D" uid="uid://7w03otihblmg" path="res://Items/Craftable_Items/Sprites/Slime extract.png" id="2_8d1a2"]
+
+[resource]
+script = ExtResource("1_4d3j5")
+item_name = "Slime extract"
+texture = ExtResource("2_8d1a2")
+max_stack_size = 1
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"
