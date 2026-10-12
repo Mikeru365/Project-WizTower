@@ -25,10 +25,10 @@ func _process(delta: float) -> void:
 		
 
 func open() -> void:
-	self.visible = true
+	get_parent().get_parent().visible = true
 	is_open = true
 
 func close() -> void:
-	visible = false
+	get_parent().get_parent().visible = false
 	is_open = false
 	

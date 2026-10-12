@@ -1728,8 +1728,18 @@ position = Vector2(0, -6)
 shape = SubResource("CapsuleShape2D_7uipr")
 debug_color = Color(0.88235295, 0.58431375, 0.2509804, 0.3529412)
 
-[node name="Inventory_UI" parent="." unique_id=1649050622 instance=ExtResource("17_8sa4y")]
-offset_left = 42.0
-offset_top = -80.0
-offset_right = 152.0
-offset_bottom = 5.0
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=15656738]
+z_index = 2
+offset_left = 19.0
+offset_top = -92.0
+offset_right = 129.0
+offset_bottom = 1.0
+size_flags_horizontal = 8
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=605245730]
+handle_input_locally = false
+size = Vector2i(110, 93)
+render_target_update_mode = 4
+
+[node name="Inventory_UI" parent="SubViewportContainer/SubViewport" unique_id=1649050622 instance=ExtResource("17_8sa4y")]
+offset_bottom = 90.0
