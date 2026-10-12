@@ -30,7 +30,6 @@ layout_mode = 2
 [node name="item_display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=1747077736]
 
 [node name="count_display" type="Label" parent="CenterContainer/Panel" unique_id=710278000]
-z_index = 1
 z_as_relative = false
 custom_minimum_size = Vector2(14, 18)
 layout_mode = 0

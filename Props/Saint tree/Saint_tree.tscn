@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://baruothdfb0dk"]
+
+[ext_resource type="Script" uid="uid://b3ju4yg3upk5f" path="res://Props/Saint tree/saint_tree.gd" id="1_mo03k"]
+[ext_resource type="Resource" uid="uid://viodvjvho2nu" path="res://Items/Craftable_Items/Saint_tree_drop.tres" id="2_aj1mb"]
+[ext_resource type="Texture2D" uid="uid://dwbnibctjxxo7" path="res://Props/Saint tree/Saint tree.png" id="2_mo03k"]
+[ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="4_s7fpr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mo03k"]
+radius = 7.0
+height = 22.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aj1mb"]
+radius = 7.0
+height = 14.0
+
+[node name="SaintTree" type="Node2D" unique_id=1207356337]
+script = ExtResource("1_mo03k")
+item_to_drop = ExtResource("2_aj1mb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1199329582]
+y_sort_enabled = true
+texture = ExtResource("2_mo03k")
+offset = Vector2(0, -2.5)
+
+[node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("4_s7fpr")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1970602120]
+position = Vector2(-1, -1)
+shape = SubResource("CapsuleShape2D_mo03k")
+debug_color = Color(0.94562274, 0, 0.173538, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1298534571]
+position = Vector2(4, -6)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=447291865]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(-5, 6)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aj1mb")
