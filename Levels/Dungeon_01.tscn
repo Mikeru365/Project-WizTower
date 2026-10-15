@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://dotgu8731lij7" path="res://Props/Levers/Lever.tscn" id="20_rdajs"]
 [ext_resource type="PackedScene" uid="uid://dejrxkmcpahah" path="res://Props/Doors/LeverDoors/LeverDoor.tscn" id="21_s7nnb"]
 [ext_resource type="PackedScene" uid="uid://baruothdfb0dk" path="res://Props/Saint tree/Saint_tree.tscn" id="24_mov2h"]
+[ext_resource type="PackedScene" uid="uid://b86jw7imv080j" path="res://Props/Spikes/moving_spikes.tscn" id="25_0oepa"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
@@ -158,3 +159,12 @@ connection_color = Color(0.79607844, 0.015686275, 0.24313726, 1)
 
 [node name="SaintTree" parent="." unique_id=95405442 instance=ExtResource("24_mov2h")]
 position = Vector2(-1579, -33)
+
+[node name="MovingSpikes" parent="." unique_id=613169673 instance=ExtResource("25_0oepa")]
+position = Vector2(-1366, 141)
+active_duration = 2.0
+
+[node name="MovingSpikes2" parent="." unique_id=1951414013 instance=ExtResource("25_0oepa")]
+position = Vector2(-1350, 141)
+start_delay = 5.0
+active_duration = 4.0
