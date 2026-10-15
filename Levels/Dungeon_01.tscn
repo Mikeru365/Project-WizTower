@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://x8quxkm46wav" path="res://Props/Ores/Blue_Ore.tscn" id="8_88iwc"]
 [ext_resource type="PackedScene" uid="uid://ccl23e87i078w" path="res://Tile Maps/dun_floor_01.tscn" id="8_glvj4"]
 [ext_resource type="PackedScene" uid="uid://cyl43102ubv1w" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoor.tscn" id="9_3noik"]
+[ext_resource type="PackedScene" uid="uid://bwpopwctkquxt" path="res://Tile Maps/dun_puddle_01.tscn" id="9_70b2w"]
 [ext_resource type="PackedScene" uid="uid://cs6hkilg1vq6v" path="res://Tile Maps/dun_props_01.tscn" id="9_mov2h"]
 [ext_resource type="PackedScene" uid="uid://lqcltv1i62ec" path="res://Tile Maps/dun_walls_01.tscn" id="10_0oepa"]
 [ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="10_hvc0q"]
@@ -25,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dejrxkmcpahah" path="res://Props/Doors/LeverDoors/LeverDoor.tscn" id="21_s7nnb"]
 [ext_resource type="PackedScene" uid="uid://baruothdfb0dk" path="res://Props/Saint tree/Saint_tree.tscn" id="24_mov2h"]
 [ext_resource type="PackedScene" uid="uid://b86jw7imv080j" path="res://Props/Spikes/moving_spikes.tscn" id="25_0oepa"]
+[ext_resource type="PackedScene" uid="uid://b6l05krcmktrc" path="res://Props/Status tiles/PoisonArea.tscn" id="27_2eajb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
 
@@ -42,6 +44,9 @@ region = Rect2(49, 51, 14, 10)
 [sub_resource type="AtlasTexture" id="AtlasTexture_glvj4"]
 atlas = ExtResource("19_rdajs")
 region = Rect2(49, 35, 14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aclp4"]
+size = Vector2(47, 47)
 
 [node name="Dungeon01" type="Node2D" unique_id=2096144062]
 y_sort_enabled = true
@@ -88,6 +93,9 @@ required_count = 3
 [node name="Dun_Floor-01" parent="." unique_id=528320358 instance=ExtResource("8_glvj4")]
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AACY//3/AwACAAcAAACY//7/AwAIAA0AAACY////AwAIAA0AAACY/wAAAwAIAA0AAACY/wEAAwAIAA0AAACZ//3/AwACAAcAAACZ//7/AwAIAA0AAACZ////AwAIAA0AAACZ/wAAAwAIAA0AAACZ/wEAAwAIAA0AAACa//3/AwACAAcAAACa//7/AwAIAA0AAACa////AwAIAA0AAACa/wAAAwAIAA0AAACa/wEAAwAIAA0AAACb//3/AwACAAcAAACb//7/AwAIAA0AAACb////AwAIAA0AAACb/wAAAwAIAA0AAACb/wEAAwAIAA0AAACc//3/AwACAAcAAACc//7/AwAIAA0AAACc////AwAIAA0AAACc/wAAAwAIAA0AAACc/wEAAwAIAA0AAACd//3/AwACAAcAAACd//7/AwAIAA0AAACd////AwAIAA0AAACd/wAAAwAIAA0AAACd/wEAAwAIAA0AAACe//3/AwACAAcAAACe//7/AwAIAA0AAACe////AwAIAA0AAACe/wAAAwAIAA0AAACe/wEAAwAIAA0AAACf//3/AwADAAcAAACf////AwACAAkAAACf/wAAAwAIAA0AAACf/wEAAwAIAA0AAACg////AwADAAcAAACg/wAAAwACAAkAAACg/wEAAwAIAA0AAACh/wAAAwADAAcAAACh/wEAAwACAAkAAACh/wIAAwAIAA0AAACi/wEAAwADAAcAAACi/wIAAwACAAkAAACi/wMAAwAIAA0AAACj/wIAAwADAAcAAACj/wMAAwACAAkAAACj/wQAAwAIAA0AAACk/wMAAwACAAcAAACk/wQAAwAIAA0AAACl/wMAAwADAAcAAACl/wQAAwACAAkAAACm/wQAAwACAAcAAACn/wQAAwACAAcAAACo/wEAAwABAAcAAACo/wIAAwABAAgAAACo/wMAAwABAAgAAACo/wQAAwADAAkAAACo/wUAAwADAAoAAACo/wYAAwABAAgAAACo/wcAAwABAAgAAACo/wgAAwABAAgAAACo/wkAAwABAAgAAACo/woAAwABAAgAAACo/wsAAwABAAgAAACo/wwAAwABAAgAAACo/w0AAwABAAgAAACo/w4AAwABAAgAAACo/w8AAwABAAgAAACo/xAAAwABAAgAAACo/xEAAwABAAgAAACo/xIAAwABAAgAAACp/wEAAwACAAcAAACp/wIAAwAIAA0AAACp/wMAAwAIAA0AAACp/wQAAwAIAA0AAACp/wUAAwAIAA0AAACp/wYAAwAIAA0AAACp/wcAAwAIAA0AAACp/wgAAwAIAA0AAACp/wkAAwAIAA0AAACp/woAAwAIAA0AAACp/wsAAwAIAA0AAACp/wwAAwAIAA0AAACp/w0AAwAIAA0AAACp/w4AAwAIAA0AAACp/w8AAwAIAA0AAACp/xAAAwAIAA0AAACp/xEAAwAIAA0AAACp/xIAAwAIAA0AAACq/wEAAwACAAcAAACq/wIAAwAIAA0AAACq/wMAAwAIAA0AAACq/wQAAwAIAA0AAACq/wUAAwAIAA0AAACq/wYAAwAIAA0AAACq/wcAAwAIAA0AAACq/wgAAwAIAA0AAACq/wkAAwAIAA0AAACq/woAAwAIAA0AAACq/wsAAwAIAA0AAACq/wwAAwAIAA0AAACq/w0AAwAIAA0AAACq/w4AAwAIAA0AAACq/w8AAwAIAA0AAACq/xAAAwAIAA0AAACq/xEAAwAIAA0AAACq/xIAAwAIAA0AAACr/wEAAwACAAcAAACr/wIAAwAIAA0AAACr/wMAAwAIAA0AAACr/wQAAwAIAA0AAACr/wUAAwAIAA0AAACr/wYAAwAIAA0AAACr/wcAAwAIAA0AAACr/wgAAwAIAA0AAACr/wkAAwAIAA0AAACr/woAAwAIAA0AAACr/wsAAwAIAA0AAACr/wwAAwAIAA0AAACr/w0AAwAIAA0AAACr/w4AAwAIAA0AAACr/w8AAwAIAA0AAACr/xAAAwAIAA0AAACr/xEAAwAIAA0AAACr/xIAAwAIAA0AAACs////AAAIAAQAAACs/wAAAAAIAAQAAACs/wEAAwACAAcAAACs/wIAAwAIAA0AAACs/wMAAwAIAA0AAACs/wQAAwAIAA0AAACs/wUAAwAIAA0AAACs/wYAAwAIAA0AAACs/wcAAwAIAA0AAACs/wgAAwAIAA0AAACs/wkAAwAIAA0AAACs/woAAwAIAA0AAACs/wsAAwAIAA0AAACs/wwAAwAIAA0AAACs/w0AAwAIAA0AAACs/w4AAwAIAA0AAACs/w8AAwAIAA0AAACs/xAAAwAIAA0AAACs/xEAAwAIAA0AAACs/xIAAwAIAA0AAACt////AAAIAAQAAACt/wEAAwACAAcAAACt/wIAAwAIAA0AAACt/wMAAwAIAA0AAACt/wQAAwAIAA0AAACt/wUAAwAIAA0AAACt/wYAAwAIAA0AAACt/wcAAwAIAA0AAACt/wgAAwAIAA0AAACt/wkAAwAIAA0AAACt/woAAwAIAA0AAACt/wsAAwAIAA0AAACt/wwAAwAIAA0AAACt/w0AAwAIAA0AAACt/w4AAwAIAA0AAACt/w8AAwAIAA0AAACt/xAAAwAIAA0AAACt/xEAAwAIAA0AAACt/xIAAwAIAA0AAACu/wEAAwACAAcAAACu/wIAAwAIAA0AAACu/wMAAwAIAA0AAACu/wQAAwAIAA0AAACu/wUAAwAIAA0AAACu/wYAAwAIAA0AAACu/wcAAwAIAA0AAACu/wgAAwAIAA0AAACu/wkAAwAIAA0AAACu/woAAwAIAA0AAACu/wsAAwAIAA0AAACu/wwAAwAIAA0AAACu/w0AAwAIAA0AAACu/w4AAwAIAA0AAACu/w8AAwAIAA0AAACu/xAAAwAIAA0AAACu/xEAAwAIAA0AAACu/xIAAwAIAA0AAACv/wEAAwACAAcAAACv/wIAAwAIAA0AAACv/wMAAwAIAA0AAACv/wQAAwAIAA0AAACv/wUAAwAIAA0AAACv/wYAAwAIAA0AAACv/wcAAwAIAA0AAACv/wgAAwAIAA0AAACv/wkAAwAIAA0AAACv/woAAwAIAA0AAACv/wsAAwAIAA0AAACv/wwAAwAIAA0AAACv/w0AAwAIAA0AAACv/w4AAwAIAA0AAACv/w8AAwAIAA0AAACv/xAAAwAIAA0AAACv/xEAAwAIAA0AAACv/xIAAwAIAA0AAACw/wEAAwADAAcAAACw/wIAAwADAAgAAACw/wMAAwADAAgAAACw/wQAAwADAAgAAACw/wUAAwADAAgAAACw/wYAAwADAAgAAACw/wcAAwADAAgAAACw/wgAAwACAAkAAACw/wkAAwAIAA0AAACw/woAAwACAAoAAACw/wsAAwADAAgAAACw/wwAAwADAAgAAACw/w0AAwADAAgAAACw/w4AAwADAAgAAACw/w8AAwADAAgAAACw/xAAAwADAAgAAACw/xEAAwADAAgAAACw/xIAAwADAAgAAACx/wgAAwACAAcAAACx/wkAAwAIAA0AAACy/wgAAwACAAcAAACy/wkAAwAIAA0AAACz/wYAAwABAAcAAACz/wcAAwABAAgAAACz/wgAAwADAAkAAACz/wkAAwAIAA0AAAC0/wYAAwACAAcAAAC0/wcAAwAIAA0AAAC0/wgAAwAIAA0AAAC0/wkAAwAIAA0AAAC1/wYAAwADAAcAAAC1/wcAAwADAAgAAAC1/wgAAwADAAgAAAC1/wkAAwADAAgAAACf//7/AwADAAgAAACr////AAAIAAQAAACm/wMAAAAIAAQAAACk/wIAAAAIAAQAAACj/wEAAAAIAAQAAACi/wAAAAAIAAQAAACg/wIAAAAIAAQAAACh/wMAAAAIAAQAAACi/wQAAAAIAAQAAACn/wUAAAAIAAQAAACn/wMAAAAIAAQAAACy/wcAAAAIAAQAAACx/wcAAAAIAAQAAACx/woAAAAIAAQAAACg//7/AAAIAAQAAACh////AAAIAAQAAAA=")
+
+[node name="Dun_Puddle-01" parent="." unique_id=660650285 instance=ExtResource("9_70b2w")]
+tile_map_data = PackedByteArray("AACk/wMAAAAaAAkAAACj/wMAAAAUAAoAAACj/wIAAAAZAAkAAACj/wQAAAAVAAwAAACk/wQAAAAWAAwAAACl/wQAAAAXAAwAAACl/wMAAAAbAAkAAAA=")
 
 [node name="Dun_Props-01" parent="." unique_id=1988623721 instance=ExtResource("9_mov2h")]
 tile_map_data = PackedByteArray("AACp/xAAAwAFAAEAAACv/xAAAwAFAAEAAACp/wsAAwAFAAEAAACv/wsAAwAGAAEAAACv/wYAAwAHAAEAAACp/wYAAwAGAAEAAACp/wIAAwABAAAAAACv/wIAAwACAAAAAAA=")
@@ -168,3 +176,9 @@ active_duration = 2.0
 position = Vector2(-1350, 141)
 start_delay = 5.0
 active_duration = 4.0
+
+[node name="PoisonArea" parent="." unique_id=865264343 instance=ExtResource("27_2eajb")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea" unique_id=237342107]
+position = Vector2(-1463.5, 55.5)
+shape = SubResource("RectangleShape2D_aclp4")

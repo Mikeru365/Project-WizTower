@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b6l05krcmktrc"]
+
+[ext_resource type="Script" uid="uid://r1li04xqfea7" path="res://Props/Status tiles/poison_area.gd" id="1_k0kg8"]
+
+[node name="PoisonArea" type="Area2D" unique_id=865264343]
+script = ExtResource("1_k0kg8")
+
+[node name="Timer" type="Timer" parent="." unique_id=1829301302]
