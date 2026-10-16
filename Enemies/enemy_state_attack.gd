@@ -1,7 +1,7 @@
 class_name EnemyStateAttack extends EnemyState
 
 @export var anim_name : String = "walk"
-@export var dash_speed : float = 200.0
+@export var dash_speed : float = 150.0
 @export var decelerate_speed : float = 5.0
 
 @export_category("AI")

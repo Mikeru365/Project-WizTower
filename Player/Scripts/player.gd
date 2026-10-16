@@ -8,8 +8,8 @@ signal ManaChanged
 @export var inv: Inventory
 
 var invulnerable : bool = false
-var hp : int = 6
-var max_hp : int = 6
+var hp : int = 16
+var max_hp : int = 16
 var max_mana: int = 20
 var mana: int = 20
 

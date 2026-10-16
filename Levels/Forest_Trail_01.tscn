@@ -320,7 +320,7 @@ position = Vector2(0, 300)
 [node name="PlayerHUD" parent="." unique_id=865397483 instance=ExtResource("4_ygfxu")]
 
 [node name="Start" type="Marker2D" parent="." unique_id=939029988]
-position = Vector2(1650, 95)
+position = Vector2(150, 30)
 
 [node name="Sign" parent="." unique_id=712451015 instance=ExtResource("12_j00mn")]
 y_sort_enabled = true
