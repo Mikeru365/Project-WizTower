@@ -109,7 +109,6 @@ position = Vector2(52, 30)
 target_level = "uid://cmgb504ayke0i"
 target_spawn_name = "SpawnFromTutorial_02"
 is_dungeon_entrance = true
-new_contamination_rate = 1000.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=814223171]
 position = Vector2(260.5, 258)
@@ -119,8 +118,8 @@ shape = SubResource("RectangleShape2D_yuspe")
 position = Vector2(-48, -28)
 target_level = "uid://bi7fghipblioh"
 target_spawn_name = "SpawnFromTutorial_02_2"
-is_dungeon_exit = true
-new_contamination_rate = 2000.0
+is_dungeon_entrance = true
+new_contamination_rate = 50.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=1005940271]
 position = Vector2(104.5, 31)
@@ -155,68 +154,68 @@ position = Vector2(-411, 115)
 [node name="Slime3" parent="." unique_id=262959809 instance=ExtResource("6_t2i0w")]
 position = Vector2(-513, 103)
 
-[node name="Chest" parent="." unique_id=1674457388 instance=ExtResource("7_cb1nv")]
+[node name="ChestTutorial02" parent="." unique_id=1674457388 instance=ExtResource("7_cb1nv")]
 position = Vector2(-432, -177)
 item_to_drop = ExtResource("8_n68j1")
 drop_count = 2
 
-[node name="LeverDoor" parent="." unique_id=1482975238 instance=ExtResource("9_qti1d")]
+[node name="LeverDoorTutorial02" parent="." unique_id=1482975238 instance=ExtResource("9_qti1d")]
 position = Vector2(-232, 88)
 required_lever_ids = Array[String](["Green_lever_tutorial_1"])
 connection_color = Color(0.1643253, 0.6670996, 0.36083132, 1)
 
-[node name="ItemRequirementDoor" parent="." unique_id=440031228 instance=ExtResource("10_k68ww")]
+[node name="ItemRequirementDoorTutorial02" parent="." unique_id=440031228 instance=ExtResource("10_k68ww")]
 position = Vector2(-608, 39)
 required_item = ExtResource("11_ur7vv")
 
-[node name="ItemRequirementDoorSprite" type="Sprite2D" parent="ItemRequirementDoor" unique_id=1962339233]
+[node name="ItemRequirementDoorSprite" type="Sprite2D" parent="ItemRequirementDoorTutorial02" unique_id=1962339233]
 position = Vector2(0, -1)
 texture = ExtResource("12_q5dda")
 
-[node name="Lever" parent="." unique_id=1072303011 instance=ExtResource("13_43egh")]
+[node name="LeverTutorial02" parent="." unique_id=1072303011 instance=ExtResource("13_43egh")]
 position = Vector2(-513, -18)
 lever_id = "Green_lever_tutorial_1"
 connection_color = Color(0.16470589, 0.6666667, 0.36078432, 1)
 
-[node name="Chest2" parent="." unique_id=1484010740 instance=ExtResource("7_cb1nv")]
+[node name="Chest2Tutorial02" parent="." unique_id=1484010740 instance=ExtResource("7_cb1nv")]
 position = Vector2(-704, -177)
 item_to_drop = ExtResource("8_n68j1")
 
-[node name="KeyRequiermentDoors" parent="." unique_id=1420759539 instance=ExtResource("15_us70r")]
+[node name="KeyRequiermentDoorsTutorial02" parent="." unique_id=1420759539 instance=ExtResource("15_us70r")]
 position = Vector2(-512, 8)
 required_item = ExtResource("8_n68j1")
 required_count = 1
 
-[node name="AlchemyTable" parent="." unique_id=1492422166 instance=ExtResource("17_6e8f6")]
+[node name="AlchemyTableTutorial02" parent="." unique_id=1492422166 instance=ExtResource("17_6e8f6")]
 position = Vector2(-96, -111)
 levels = Array[ExtResource("17_43egh")]([SubResource("Resource_nmu50")])
 
-[node name="WoodworkTable" type="Sprite2D" parent="AlchemyTable" unique_id=442308492]
+[node name="WoodworkTable" type="Sprite2D" parent="AlchemyTableTutorial02" unique_id=442308492]
 position = Vector2(0, -5)
 texture = ExtResource("22_qti1d")
 
-[node name="AlchemyTable2" parent="." unique_id=1203644774 instance=ExtResource("17_6e8f6")]
+[node name="AlchemyTable2Tutorial02" parent="." unique_id=1203644774 instance=ExtResource("17_6e8f6")]
 position = Vector2(-161, -82)
 levels = Array[ExtResource("17_43egh")]([SubResource("Resource_nwkfa"), SubResource("Resource_dbjhg"), SubResource("Resource_w8ttk")])
 
-[node name="AlchemyTable4" type="Sprite2D" parent="AlchemyTable2" unique_id=1519118363]
+[node name="AlchemyTable4" type="Sprite2D" parent="AlchemyTable2Tutorial02" unique_id=1519118363]
 position = Vector2(0, 1)
 texture = ExtResource("20_cb1nv")
 
-[node name="AlchemyTable3" parent="." unique_id=1363755485 instance=ExtResource("17_6e8f6")]
+[node name="AlchemyTable3Tutorial02" parent="." unique_id=1363755485 instance=ExtResource("17_6e8f6")]
 position = Vector2(-246, -82)
 levels = Array[ExtResource("17_43egh")]([SubResource("Resource_nndxp"), SubResource("Resource_0sl03"), SubResource("Resource_8rsiy")])
 
-[node name="JawelryTable" type="Sprite2D" parent="AlchemyTable3" unique_id=1298549426]
+[node name="JawelryTable" type="Sprite2D" parent="AlchemyTable3Tutorial02" unique_id=1298549426]
 position = Vector2(0, 2)
 texture = ExtResource("21_n68j1")
 
-[node name="MainTable" parent="." unique_id=1623586684 instance=ExtResource("18_m13ei")]
+[node name="MainTableTutorial02" parent="." unique_id=1623586684 instance=ExtResource("18_m13ei")]
 position = Vector2(6, 32)
 levels = Array[ExtResource("23_us70r")]([SubResource("Resource_kaobw")])
 main_table_ui_scene = ExtResource("25_d6lhk")
 
-[node name="MainTableSprite" type="Sprite2D" parent="MainTable" unique_id=1599541717]
+[node name="MainTableSprite" type="Sprite2D" parent="MainTableTutorial02" unique_id=1599541717]
 position = Vector2(0, -6)
 texture = ExtResource("19_sd3wf")
 

@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://uwl72kpgie4v" path="res://Props/Chests/Chest.tscn" id="7_asmsa"]
 [ext_resource type="Resource" uid="uid://cgk21pbw6ywhg" path="res://Items/Keys/BlueKey.tres" id="8_4o8bo"]
 [ext_resource type="Script" uid="uid://d12ytopl8b6vv" path="res://Items/Consumable_Items/Scripts/Half_Heart.gd" id="10_vrna5"]
-[ext_resource type="Script" uid="uid://r1li04xqfea7" path="res://Props/Status tiles/poison_area.gd" id="13_w82gs"]
 [ext_resource type="PackedScene" uid="uid://b6l05krcmktrc" path="res://Props/Status tiles/PoisonArea.tscn" id="14_bn5hp"]
 [ext_resource type="PackedScene" uid="uid://oom1yfeqn2d3" path="res://Props/Doors/KeyRequiermentDoors/KeyRequiermentDoors.tscn" id="15_tphr2"]
 [ext_resource type="PackedScene" uid="uid://dt32muwg6ht6a" path="res://GeneralNodes/LevelTransition/LevelTransition.tscn" id="16_5fvik"]
@@ -25,47 +24,47 @@ size = Vector2(26, 22)
 script = ExtResource("10_vrna5")
 metadata/_custom_type_script = "uid://d12ytopl8b6vv"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uyi7o"]
-size = Vector2(63, 59)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ghrr5"]
-size = Vector2(75, 33)
+size = Vector2(75, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w82gs"]
-size = Vector2(27, 63.5)
+size = Vector2(27, 59)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bn5hp"]
-size = Vector2(44, 29)
+size = Vector2(44, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c3c8k"]
-size = Vector2(60, 51)
+size = Vector2(60, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkeng"]
-size = Vector2(46, 50)
+size = Vector2(46, 46)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ui886"]
-size = Vector2(43, 57)
+size = Vector2(43, 53)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u7c57"]
-size = Vector2(28, 26)
+size = Vector2(28, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_asmsa"]
 size = Vector2(60, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4o8bo"]
-size = Vector2(92, 44)
+size = Vector2(89, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xoqae"]
-size = Vector2(75, 43)
+size = Vector2(71, 43)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iivko"]
 size = Vector2(40, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rprds"]
-size = Vector2(14, 20)
+size = Vector2(13, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sfm85"]
-size = Vector2(15, 19)
+size = Vector2(12, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6ugq"]
+size = Vector2(60, 55)
 
 [node name="Dungeon_tutorial_03" type="Node2D" unique_id=2096144062]
 y_sort_enabled = true
@@ -73,6 +72,7 @@ y_sort_enabled = true
 [node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("16_5fvik")]
 target_level = "uid://ywgoty8dpqby"
 target_spawn_name = "SpawnFromTutorial_03"
+is_dungeon_entrance = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=814223171]
 position = Vector2(105, 211)
@@ -80,6 +80,7 @@ shape = SubResource("RectangleShape2D_yuspe")
 
 [node name="LevelTransition2" parent="." unique_id=406886075 instance=ExtResource("16_5fvik")]
 target_level = "uid://pxwxctkt32qp"
+target_spawn_name = "SpawnFromTutorial_03"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=2134633013]
 position = Vector2(552, 98)
@@ -102,6 +103,7 @@ position = Vector2(-187, 385)
 tile_map_data = PackedByteArray("AAAiAAsAAAAIAAQAAAA=")
 
 [node name="Dun_Puddle-01" parent="." unique_id=660650285 instance=ExtResource("6_e5v3u")]
+z_index = -1
 tile_map_data = PackedByteArray("AAAMAAAAAAAZAAgAAAANAAAAAAAaAAgAAAANAAEAAAAWAAsAAAAMAAEAAAAaAAgAAGAMAAIAAAAaAAgAAGANAAIAAAAWAAsAAAAOAAIAAAAYAAoAAAAOAAEAAAAYAAoAAAAOAAAAAAAbAAgAAAAMAAMAAAAaAAgAAGANAAMAAAAXAAsAAAAOAAMAAAAYAAsAAAARAAAAAAAZAAgAAAARAAEAAAAUAAoAAAARAAIAAAAUAAoAAAASAAIAAAAWAAsAAAATAAIAAAAWAAkAAAATAAEAAAAVAAoAAAASAAEAAAAXAAoAAAASAAAAAAAaAAgAAAATAAAAAAAaAAgAAAAUAAAAAAAbAAgAAAAUAAEAAAAaAAgAAFAUAAIAAAAaAAgAAFARAAMAAAAUAAsAAAASAAMAAAAVAAsAAAATAAMAAAAWAAoAAAAUAAMAAAAaAAgAAFAPAAwAAAAZAAgAADAPAAsAAAAYAAoAAAAPAAoAAAAYAAoAAAAPAAkAAAAXAAsAAAAPAAgAAAAXAAoAAAAOAAgAAAAWAAoAAAAOAAcAAAAWAAgAAAAOAAkAAAAWAAoAAAANAAcAAAAWAAgAAAANAAgAAAAVAAoAAAAMAAgAAAAaAAgAAGAMAAkAAAAaAAgAAGAMAAoAAAAaAAgAAGAMAAsAAAAaAAgAAGANAAsAAAAWAAkAAAANAAwAAAAaAAgAADANAAoAAAAXAAoAAAANAAkAAAAWAAoAAAAMAAwAAAAZAAgAAGAOAAoAAAAWAAkAAAAOAAsAAAAXAAoAAAAOAAwAAAAaAAgAADAMAAcAAAAbAAgAAGAPAAcAAAAWAAgAAAAQAAcAAAAXAAgAAAAQAAgAAAAYAAoAAAAQAAkAAAAYAAsAAAATAAcAAAAUAAoAAAATAAgAAAAUAAoAAAATAAkAAAAVAAkAAAAUAAgAAAAaAAgAAFAUAAcAAAAaAAgAAFAUAAkAAAAaAAgAAFAUAAoAAAAaAAgAAFAUAAsAAAAaAAgAAFATAAsAAAAVAAoAAAATAAoAAAAVAAoAAAATAAwAAAAaAAgAADAUAAwAAAAbAAgAAFATAAQAAAAWAAsAAAATAAUAAAAVAAsAAAATAAYAAAAUAAoAAAAUAAYAAAAaAAgAAFAUAAUAAAAaAAgAAFAUAAQAAAAaAAgAAFASAAQAAAAUAAoAAAASAAUAAAAUAAsAAAAMAAQAAAAZAAgAAGANAAQAAAAXAAwAAAASAAkAAAAUAAkAAAASAAoAAAAUAAoAAAASAAsAAAAUAAoAAAASAAwAAAAbAAgAADAHAPr/AAAaAAgAAGAIAPr/AAAWAAkAAAAIAPv/AAAWAAoAAAAJAPv/AAAXAAoAAAAIAPz/AAAaAAgAADAHAPz/AAAZAAgAAGAHAPv/AAAaAAgAAGAJAPz/AAAaAAgAADAKAPz/AAAZAAgAADAJAPr/AAAWAAkAAAAKAPn/AAAXAAgAAAAJAPn/AAAWAAgAAAAIAPn/AAAWAAgAAAAWAPz/AAAaAAgAADAWAPv/AAAVAAoAAAAWAPr/AAAVAAoAAAAXAPr/AAAWAAkAAAAXAPn/AAAWAAgAAAAWAPn/AAAWAAgAAAAYAPr/AAAaAAgAAFAYAPv/AAAaAAgAAFAYAPz/AAAZAAgAADAXAPz/AAAaAAgAADAXAPv/AAAXAAoAAAAVAPv/AAAUAAoAAAAVAPz/AAAbAAgAADAHAPX/AAAVAAwAAAAIAPX/AAAWAAwAAAAJAPX/AAAWAAwAAAAJAPT/AAAWAAoAAAAIAPT/AAAXAAoAAAAJAPP/AAAaAAgAAAAIAPP/AAAaAAgAAAAHAPP/AAAZAAgAAAAHAPT/AAAUAAoAAAALAPT/AAAWAAoAAAALAPX/AAAWAAwAAAAKAPX/AAAWAAwAAAAKAPT/AAAXAAoAAAAKAPP/AAAaAAgAAAALAPP/AAAaAAgAAAAMAPT/AAAXAAsAAAAMAPP/AAAaAAgAAAANAPP/AAAbAAgAAAATAPP/AAAZAAgAAAATAPT/AAAUAAsAAAAUAPT/AAAVAAsAAAAVAPT/AAAWAAoAAAAWAPX/AAAWAAwAAAAWAPT/AAAWAAkAAAAVAPX/AAAWAAwAAAAXAPX/AAAWAAwAAAAXAPT/AAAXAAoAAAAXAPP/AAAaAAgAAAAWAPP/AAAaAAgAAAAVAPP/AAAaAAgAAAAUAPP/AAAaAAgAAAAYAPP/AAAbAAgAAAAYAPT/AAAaAAgAAFAYAPX/AAAbAAgAAFAPAPP/AAAZAAgAAAAPAPT/AAAVAAwAAAAQAPT/AAAWAAwAAAARAPT/AAAXAAwAAAARAPP/AAAbAAgAAAAQAPP/AAAaAAgAAAANAPT/AAAYAAsAAAAUAPX/AAAVAAwAAAAMAPX/AAAXAAwAAAAKAPr/AAAYAAoAAAAKAPv/AAAYAAoAAAAVAPn/AAAVAAgAAAAVAPr/AAAUAAoAAAAYAPn/AAAZAAgAAFAHAPn/AAAbAAgAAGA=")
 
 [node name="Dun_Floor-02" parent="." unique_id=1818165367 instance=ExtResource("4_gkeng")]
@@ -133,76 +135,65 @@ position = Vector2(229, -549)
 [node name="Slime6" parent="." unique_id=59727165 instance=ExtResource("6_u7c57")]
 position = Vector2(127, -508)
 
-[node name="Chest" parent="." unique_id=1674457388 instance=ExtResource("7_asmsa")]
+[node name="ChestTutorial03" parent="." unique_id=1674457388 instance=ExtResource("7_asmsa")]
 position = Vector2(456, -130)
 item_to_drop = ExtResource("8_4o8bo")
-drop_count = 2
 
-[node name="Chest2" parent="." unique_id=1484010740 instance=ExtResource("7_asmsa")]
+[node name="Chest2Tutorial03" parent="." unique_id=1484010740 instance=ExtResource("7_asmsa")]
 position = Vector2(393, 21)
 item_to_drop = SubResource("Resource_e5v3u")
-
-[node name="KeyRequiermentDoors" parent="." unique_id=1420759539 instance=ExtResource("15_tphr2")]
-position = Vector2(448, 56)
-required_item = ExtResource("8_4o8bo")
-required_count = 1
 
 [node name="KeyRequiermentDoors2" parent="." unique_id=344791712 instance=ExtResource("15_tphr2")]
 position = Vector2(401, 56)
 required_item = ExtResource("8_4o8bo")
 required_count = 1
 
-[node name="PoisonArea" type="Area2D" parent="." unique_id=485720893]
-script = ExtResource("13_w82gs")
-metadata/_custom_type_script = "uid://r1li04xqfea7"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea" unique_id=1934071454]
-position = Vector2(223.5, 178.5)
-shape = SubResource("RectangleShape2D_uyi7o")
+[node name="KeyRequiermentDoorsTutorial03" parent="." unique_id=1420759539 instance=ExtResource("15_tphr2")]
+position = Vector2(448, 56)
 
 [node name="PoisonArea2" parent="." unique_id=865264343 instance=ExtResource("14_bn5hp")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea2" unique_id=1011834316]
-position = Vector2(230.5, 131.5)
+position = Vector2(230.5, 129.5)
 shape = SubResource("RectangleShape2D_ghrr5")
 
 [node name="PoisonArea3" parent="." unique_id=779049174 instance=ExtResource("14_bn5hp")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea3" unique_id=740675074]
-position = Vector2(320.5, 117.25)
+position = Vector2(320.5, 116.5)
 shape = SubResource("RectangleShape2D_w82gs")
 
 [node name="PoisonArea4" parent="." unique_id=1028113630 instance=ExtResource("14_bn5hp")]
 position = Vector2(84, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea4" unique_id=1640518104]
-position = Vector2(229, 37.5)
+position = Vector2(229, 36)
 shape = SubResource("RectangleShape2D_bn5hp")
 
 [node name="PoisonArea5" parent="." unique_id=619741979 instance=ExtResource("14_bn5hp")]
 position = Vector2(21, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea5" unique_id=1130796423]
-position = Vector2(284, 16.5)
+position = Vector2(284, 15)
 shape = SubResource("RectangleShape2D_c3c8k")
 
 [node name="PoisonArea6" parent="." unique_id=1814584763 instance=ExtResource("14_bn5hp")]
 position = Vector2(218, 55)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea6" unique_id=799654114]
-position = Vector2(-3, -30)
+position = Vector2(-3, -32)
 shape = SubResource("RectangleShape2D_gkeng")
 
 [node name="PoisonArea7" parent="." unique_id=1136886218 instance=ExtResource("14_bn5hp")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea7" unique_id=1779608977]
-position = Vector2(313.5, 179.5)
+position = Vector2(313.5, 181.5)
 shape = SubResource("RectangleShape2D_ui886")
 
 [node name="PoisonArea8" parent="." unique_id=1083705086 instance=ExtResource("14_bn5hp")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea8" unique_id=1787109942]
-position = Vector2(206, 64)
+position = Vector2(206, 65)
 shape = SubResource("RectangleShape2D_u7c57")
 
 [node name="PoisonArea9" parent="." unique_id=2076248219 instance=ExtResource("14_bn5hp")]
@@ -220,14 +211,14 @@ shape = SubResource("RectangleShape2D_asmsa")
 [node name="PoisonArea11" parent="." unique_id=1432531079 instance=ExtResource("14_bn5hp")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea11" unique_id=1398682410]
-position = Vector2(158, -186)
+position = Vector2(156.5, -186)
 shape = SubResource("RectangleShape2D_4o8bo")
 
 [node name="PoisonArea12" parent="." unique_id=1873374762 instance=ExtResource("14_bn5hp")]
 position = Vector2(22, -22)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea12" unique_id=2121395558]
-position = Vector2(339.5, -163.5)
+position = Vector2(341.5, -163.5)
 shape = SubResource("RectangleShape2D_xoqae")
 
 [node name="PoisonArea13" parent="." unique_id=1014358150 instance=ExtResource("14_bn5hp")]
@@ -240,12 +231,18 @@ shape = SubResource("RectangleShape2D_iivko")
 [node name="PoisonArea14" parent="." unique_id=1863503359 instance=ExtResource("14_bn5hp")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea14" unique_id=1308499602]
-position = Vector2(213, -198)
+position = Vector2(213.5, -198)
 shape = SubResource("RectangleShape2D_rprds")
 
 [node name="PoisonArea15" parent="." unique_id=1553200289 instance=ExtResource("14_bn5hp")]
 position = Vector2(5, -4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea15" unique_id=518546501]
-position = Vector2(309.5, -193.5)
+position = Vector2(308, -193.5)
 shape = SubResource("RectangleShape2D_sfm85")
+
+[node name="PoisonArea" parent="." unique_id=678409579 instance=ExtResource("14_bn5hp")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea" unique_id=611440002]
+position = Vector2(223, 180.5)
+shape = SubResource("RectangleShape2D_q6ugq")

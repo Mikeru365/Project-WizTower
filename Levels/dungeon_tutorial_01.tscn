@@ -28,14 +28,13 @@ y_sort_enabled = true
 target_level = "uid://ywgoty8dpqby"
 target_spawn_name = "SpawnFromTutorial_01"
 is_dungeon_entrance = true
-new_contamination_rate = 1000.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=814223171]
 position = Vector2(87.5, -702.5)
 shape = SubResource("RectangleShape2D_yuspe")
 
 [node name="SpawnFromFTrail_01" type="Marker2D" parent="." unique_id=1905171598]
-position = Vector2(189.11, 255.43)
+position = Vector2(146.415, -634.975)
 
 [node name="SpawnFromTutorial_02" type="Marker2D" parent="." unique_id=850966443]
 position = Vector2(114, -694)
@@ -78,34 +77,34 @@ position = Vector2(229, -549)
 [node name="Slime6" parent="." unique_id=59727165 instance=ExtResource("6_j4k6j")]
 position = Vector2(127, -508)
 
-[node name="Chest" parent="." unique_id=1674457388 instance=ExtResource("7_by8uq")]
+[node name="ChestTutorial01" parent="." unique_id=1674457388 instance=ExtResource("7_by8uq")]
 position = Vector2(-71, -450)
 item_to_drop = ExtResource("8_m2h15")
 drop_count = 2
 
-[node name="LeverDoor" parent="." unique_id=1482975238 instance=ExtResource("8_fifvx")]
+[node name="LeverDoorTutorial01" parent="." unique_id=1482975238 instance=ExtResource("8_fifvx")]
 position = Vector2(-72, -408)
 required_lever_ids = Array[String](["LBlue_lever_tutorial_1"])
 connection_color = Color(0.2170128, 0.6082513, 0.79381114, 1)
 
-[node name="ItemRequirementDoor" parent="." unique_id=440031228 instance=ExtResource("10_ivnid")]
+[node name="ItemRequirementDoorTutorial01" parent="." unique_id=440031228 instance=ExtResource("10_ivnid")]
 position = Vector2(192, -202)
 required_item = ExtResource("11_iibr0")
 
-[node name="ItemRequirementDoorSprite" type="Sprite2D" parent="ItemRequirementDoor" unique_id=1962339233]
+[node name="ItemRequirementDoorSprite" type="Sprite2D" parent="ItemRequirementDoorTutorial01" unique_id=1962339233]
 position = Vector2(0, -1)
 texture = ExtResource("11_olywr")
 
-[node name="Lever" parent="." unique_id=1072303011 instance=ExtResource("12_olywr")]
+[node name="LeverTutorial01" parent="." unique_id=1072303011 instance=ExtResource("12_olywr")]
 position = Vector2(-97, -387)
 lever_id = "LBlue_lever_tutorial_1"
 connection_color = Color(0.21568628, 0.60784316, 0.7921569, 1)
 
-[node name="Chest2" parent="." unique_id=1484010740 instance=ExtResource("7_by8uq")]
+[node name="Chest2Tutorial01" parent="." unique_id=1484010740 instance=ExtResource("7_by8uq")]
 position = Vector2(41, -384)
 item_to_drop = ExtResource("14_6678a")
 
-[node name="KeyRequiermentDoors" parent="." unique_id=1420759539 instance=ExtResource("15_wvd5d")]
+[node name="KeyRequiermentDoorsTutorial01" parent="." unique_id=1420759539 instance=ExtResource("15_wvd5d")]
 position = Vector2(192, -408)
 required_item = ExtResource("8_m2h15")
 required_count = 1

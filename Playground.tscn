@@ -633,6 +633,9 @@ position = Vector2(-120, -103)
 [node name="SpawnFromTower" type="Marker2D" parent="." unique_id=1041780822]
 position = Vector2(551.385, 257.08)
 
+[node name="SpawnFromTutorial_03" type="Marker2D" parent="." unique_id=1827529446]
+position = Vector2(-878, -242)
+
 [node name="Player" parent="." unique_id=1685239699 instance=ExtResource("1_f3sb7")]
 position = Vector2(250, 117)
 
@@ -726,6 +729,3 @@ connection_color = Color(0.29029375, 0.48948884, 0.9158836, 1)
 [node name="Chest" parent="." unique_id=1083500240 instance=ExtResource("20_7esjq")]
 position = Vector2(-1071, -469)
 item_to_drop = ExtResource("21_y7b8a")
-
-[node name="SpawnFromTutorial_03" type="Marker2D" parent="." unique_id=1827529446]
-position = Vector2(-878, -242)
