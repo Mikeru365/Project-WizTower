@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwpopwctkquxt"]
 
 [ext_resource type="Texture2D" uid="uid://q5g05yl35rru" path="res://Tile Maps/Sprites/Set 4.3.png" id="1_icxf6"]
+[ext_resource type="Texture2D" uid="uid://cc2mxyv4iwrs6" path="res://Tile Maps/Sprites/Short waterfall poison.png" id="2_8u4uv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8u4uv"]
 texture = ExtResource("1_icxf6")
@@ -409,11 +410,26 @@ texture = ExtResource("1_icxf6")
 23:12/0/terrains_peering_bit/top_left_corner = 0
 23:12/0/terrains_peering_bit/top_side = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_744dg"]
+texture = ExtResource("2_8u4uv")
+5:2/size_in_atlas = Vector2i(1, 2)
+5:2/animation_columns = 5
+5:2/animation_speed = 3.0
+5:2/animation_frame_0/duration = 1.0
+5:2/animation_frame_1/duration = 1.0
+5:2/animation_frame_2/duration = 1.0
+5:2/animation_frame_3/duration = 1.0
+5:2/animation_frame_4/duration = 1.0
+5:2/0 = 0
+5:2/0/texture_origin = Vector2i(0, -8)
+
 [sub_resource type="TileSet" id="TileSet_744dg"]
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Pudddle"
 terrain_set_0/terrain_0/color = Color(0.7285942, 0.20662707, 0.33459017, 1)
 sources/0 = SubResource("TileSetAtlasSource_8u4uv")
+sources/1 = SubResource("TileSetAtlasSource_744dg")
 
 [node name="Dun_Puddle-01" type="TileMapLayer" unique_id=660650285]
+tile_map_data = PackedByteArray(0, 0, 7, 0, 247, 255, 1, 0, 5, 0, 2, 0, 0, 0)
 tile_set = SubResource("TileSet_744dg")
