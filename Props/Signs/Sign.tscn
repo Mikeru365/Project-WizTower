@@ -36,4 +36,4 @@ position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_l17vg")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=413982463]
-position = Vector2(-26, -35)
+position = Vector2(-34, -35)
