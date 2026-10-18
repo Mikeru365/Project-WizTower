@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bc3f1ndcemy82"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_ylji0"]
+[ext_resource type="Texture2D" uid="uid://e8vxvdy5mhbs" path="res://Items/Craftable_Items/Sprites/Saint_tree_extract.png" id="2_7msu6"]
+
+[resource]
+script = ExtResource("1_ylji0")
+item_name = "Saint tree extract"
+texture = ExtResource("2_7msu6")
+is_stackable = true
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

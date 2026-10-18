@@ -29,5 +29,5 @@ shape = SubResource("RectangleShape2D_rrsbs")
 debug_color = Color(0.8778167, 0.34127772, 0.080667056, 0.41960785)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=15311285]
-z_index = 3
+z_index = 2
 position = Vector2(-24, -37)

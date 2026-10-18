@@ -726,3 +726,6 @@ connection_color = Color(0.29029375, 0.48948884, 0.9158836, 1)
 [node name="Chest" parent="." unique_id=1083500240 instance=ExtResource("20_7esjq")]
 position = Vector2(-1071, -469)
 item_to_drop = ExtResource("21_y7b8a")
+
+[node name="SpawnFromTutorial_03" type="Marker2D" parent="." unique_id=1827529446]
+position = Vector2(-878, -242)

@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="14_6678a"]
 [ext_resource type="PackedScene" uid="uid://oom1yfeqn2d3" path="res://Props/Doors/KeyRequiermentDoors/KeyRequiermentDoors.tscn" id="15_wvd5d"]
 [ext_resource type="PackedScene" uid="uid://dt32muwg6ht6a" path="res://GeneralNodes/LevelTransition/LevelTransition.tscn" id="16_0iq6l"]
+[ext_resource type="PackedScene" uid="uid://x8quxkm46wav" path="res://Props/Ores/Blue_Ore.tscn" id="17_yuspe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yuspe"]
 size = Vector2(17, 37)
@@ -23,8 +24,18 @@ size = Vector2(17, 37)
 [node name="Dungeon_tutorial_01" type="Node2D" unique_id=2096144062]
 y_sort_enabled = true
 
+[node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("16_0iq6l")]
+target_level = "uid://ywgoty8dpqby"
+target_spawn_name = "SpawnFromTutorial_01"
+is_dungeon_entrance = true
+new_contamination_rate = 1000.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=814223171]
+position = Vector2(87.5, -702.5)
+shape = SubResource("RectangleShape2D_yuspe")
+
 [node name="SpawnFromFTrail_01" type="Marker2D" parent="." unique_id=1905171598]
-position = Vector2(128.765, -659.915)
+position = Vector2(189.11, 255.43)
 
 [node name="SpawnFromTutorial_02" type="Marker2D" parent="." unique_id=850966443]
 position = Vector2(114, -694)
@@ -99,10 +110,12 @@ position = Vector2(192, -408)
 required_item = ExtResource("8_m2h15")
 required_count = 1
 
-[node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("16_0iq6l")]
-target_level = "uid://ywgoty8dpqby"
-target_spawn_name = "SpawnFromTutorial_01"
+[node name="BlueOre" parent="." unique_id=1207356337 instance=ExtResource("17_yuspe")]
+position = Vector2(148, -535)
+min_drop_count = 5
+max_drop_count = 10
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=814223171]
-position = Vector2(87.5, -702.5)
-shape = SubResource("RectangleShape2D_yuspe")
+[node name="BlueOre2" parent="." unique_id=241003896 instance=ExtResource("17_yuspe")]
+position = Vector2(213, -522)
+min_drop_count = 5
+max_drop_count = 10

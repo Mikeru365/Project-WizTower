@@ -1850,7 +1850,7 @@ shape = SubResource("CapsuleShape2D_7uipr")
 debug_color = Color(0.88235295, 0.58431375, 0.2509804, 0.3529412)
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=15656738]
-z_index = 2
+z_index = 3
 offset_left = 19.0
 offset_top = -92.0
 offset_right = 129.0

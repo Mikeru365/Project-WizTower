@@ -78,4 +78,5 @@ shape = SubResource("RectangleShape2D_5fkrx")
 debug_color = Color(0.9742587, 0.12354755, 0.26977673, 0.41960785)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1793301654]
+z_index = 2
 position = Vector2(-24, -34)

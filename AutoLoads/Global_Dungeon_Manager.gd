@@ -6,7 +6,7 @@ signal contamination_updated(current: float, max_val: float)
 
 var is_in_dungeon: bool = false
 var contamination_level: float = 0.0
-@export var max_contamination: float = 100.0
+@export var max_contamination: float = 1000.0
 @export var contamination_rate: float = 10.0
 @export var damage_interval: float = 2.0 
 var damage_timer: float = 0.0
