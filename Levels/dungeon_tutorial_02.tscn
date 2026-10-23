@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://dejrxkmcpahah" path="res://Props/Doors/LeverDoors/LeverDoor.tscn" id="9_qti1d"]
 [ext_resource type="PackedScene" uid="uid://cyl43102ubv1w" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoor.tscn" id="10_k68ww"]
 [ext_resource type="Resource" uid="uid://5wjny0hbajvi" path="res://Items/Craftable_Items/slime_drop.tres" id="11_ur7vv"]
-[ext_resource type="Texture2D" uid="uid://byta7armaht50" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoorSprite.png" id="12_q5dda"]
 [ext_resource type="PackedScene" uid="uid://dotgu8731lij7" path="res://Props/Levers/Lever.tscn" id="13_43egh"]
 [ext_resource type="PackedScene" uid="uid://oom1yfeqn2d3" path="res://Props/Doors/KeyRequiermentDoors/KeyRequiermentDoors.tscn" id="15_us70r"]
 [ext_resource type="PackedScene" uid="uid://dt32muwg6ht6a" path="res://GeneralNodes/LevelTransition/LevelTransition.tscn" id="16_2xugp"]
@@ -181,10 +180,6 @@ connection_color = Color(0.1643253, 0.6670996, 0.36083132, 1)
 [node name="ItemRequirementDoorTutorial02" parent="." unique_id=440031228 instance=ExtResource("10_k68ww")]
 position = Vector2(-608, 39)
 required_item = ExtResource("11_ur7vv")
-
-[node name="ItemRequirementDoorSprite" type="Sprite2D" parent="ItemRequirementDoorTutorial02" unique_id=1962339233]
-position = Vector2(0, -1)
-texture = ExtResource("12_q5dda")
 
 [node name="LeverTutorial02" parent="." unique_id=1072303011 instance=ExtResource("13_43egh")]
 position = Vector2(-513, -18)

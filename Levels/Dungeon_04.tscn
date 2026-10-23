@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dvq72045wlvuy"]
+
+[ext_resource type="PackedScene" uid="uid://dt32muwg6ht6a" path="res://GeneralNodes/LevelTransition/LevelTransition.tscn" id="1_1xbew"]
+[ext_resource type="AudioStream" uid="uid://de0y81gt8kxdt" path="res://Music/big_reggie-zelda-style-343928.mp3" id="2_81lxe"]
+[ext_resource type="AudioStream" uid="uid://b7w3t3nyfqxyc" path="res://Music/samuelfjohanns-crawling-danger-303228.mp3" id="3_q2n8w"]
+[ext_resource type="PackedScene" uid="uid://ckt3ie3w861tg" path="res://Player/Player.tscn" id="4_es4oa"]
+[ext_resource type="PackedScene" uid="uid://di0i38wh6xoxp" path="res://HUD/Scenes/player_hud.tscn" id="5_w24tx"]
+[ext_resource type="PackedScene" uid="uid://cs6hkilg1vq6v" path="res://Tile Maps/dun_props_01.tscn" id="6_ndn5l"]
+[ext_resource type="PackedScene" uid="uid://ccl23e87i078w" path="res://Tile Maps/dun_floor_01.tscn" id="7_oj5jr"]
+[ext_resource type="PackedScene" uid="uid://bwpopwctkquxt" path="res://Tile Maps/dun_puddle_01.tscn" id="8_u5nv1"]
+[ext_resource type="PackedScene" uid="uid://lqcltv1i62ec" path="res://Tile Maps/dun_walls_01.tscn" id="9_qdkrk"]
+[ext_resource type="PackedScene" uid="uid://x8quxkm46wav" path="res://Props/Ores/Blue_Ore.tscn" id="10_u2i5u"]
+[ext_resource type="PackedScene" uid="uid://cyl43102ubv1w" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoor.tscn" id="11_jiiwe"]
+[ext_resource type="Resource" uid="uid://d1oxpoch4epv2" path="res://Items/Craftable_Items/blue_gem.tres" id="12_laiaq"]
+[ext_resource type="PackedScene" uid="uid://uwl72kpgie4v" path="res://Props/Chests/Chest.tscn" id="13_c0tru"]
+[ext_resource type="Resource" uid="uid://cgk21pbw6ywhg" path="res://Items/Keys/BlueKey.tres" id="14_a3qin"]
+[ext_resource type="PackedScene" uid="uid://dotgu8731lij7" path="res://Props/Levers/Lever.tscn" id="15_5gb3x"]
+[ext_resource type="PackedScene" uid="uid://dejrxkmcpahah" path="res://Props/Doors/LeverDoors/LeverDoor.tscn" id="16_xb3ji"]
+[ext_resource type="PackedScene" uid="uid://baruothdfb0dk" path="res://Props/Saint tree/Saint_tree.tscn" id="17_f0ofi"]
+[ext_resource type="PackedScene" uid="uid://b6l05krcmktrc" path="res://Props/Status tiles/PoisonArea.tscn" id="18_il5ul"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bemcp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7nnb"]
+size = Vector2(12.999939, 10.010002)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aclp4"]
+size = Vector2(16, 29)
+
+[node name="Dungeon04" type="Node2D" unique_id=2096144062]
+y_sort_enabled = true
+
+[node name="LevelTransition" parent="." unique_id=1262659102 instance=ExtResource("1_1xbew")]
+position = Vector2(-118.637665, -101.05129)
+target_level = "uid://pxwxctkt32qp"
+target_spawn_name = "SpawnFromCave"
+next_level_music = ExtResource("2_81lxe")
+is_dungeon_exit = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=2032579837]
+position = Vector2(-1216.8, 413.011)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bemcp")
+
+[node name="LevelTransition2" parent="." unique_id=372683929 instance=ExtResource("1_1xbew")]
+target_level = "uid://vj31eyxtocbt"
+target_spawn_name = "SpawnFromDungeon_01"
+next_level_music = ExtResource("3_q2n8w")
+is_dungeon_entrance = true
+new_contamination_rate = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=1769604494]
+position = Vector2(-1207.5, 89.965)
+shape = SubResource("RectangleShape2D_s7nnb")
+debug_color = Color(0.2424007, 0.6502573, 0.2546191, 0.41960785)
+
+[node name="SpawnFromDungeon_02" type="Marker2D" parent="." unique_id=1166594516]
+position = Vector2(-1207.5, 105)
+
+[node name="SpawnFromWorld" type="Marker2D" parent="." unique_id=1905171598]
+position = Vector2(-1335, 288)
+
+[node name="Player" parent="." unique_id=1685239699 instance=ExtResource("4_es4oa")]
+
+[node name="PlayerHUD" parent="." unique_id=865397483 instance=ExtResource("5_w24tx")]
+
+[node name="Dun_Props-01" parent="." unique_id=1988623721 instance=ExtResource("6_ndn5l")]
+
+[node name="Dun_Floor-01" parent="." unique_id=528320358 instance=ExtResource("7_oj5jr")]
+y_sort_enabled = true
+
+[node name="Dun_Floor-02" parent="." unique_id=530689860 instance=ExtResource("7_oj5jr")]
+z_index = -2
+y_sort_enabled = true
+
+[node name="Dun_Puddle-01" parent="." unique_id=660650285 instance=ExtResource("8_u5nv1")]
+z_index = -1
+tile_map_data = PackedByteArray()
+
+[node name="Dun_Puddle-02" parent="." unique_id=844818038 instance=ExtResource("8_u5nv1")]
+tile_map_data = PackedByteArray()
+
+[node name="Dun_Walls-01" parent="." unique_id=273187781 instance=ExtResource("9_qdkrk")]
+y_sort_enabled = true
+
+[node name="Dun_Walls-02" parent="." unique_id=1526637497 instance=ExtResource("9_qdkrk")]
+z_index = 1
+
+[node name="BlueOre" parent="." unique_id=1207356337 instance=ExtResource("10_u2i5u")]
+position = Vector2(-1335, 224)
+
+[node name="ItemRequirementDoor" parent="." unique_id=440031228 instance=ExtResource("11_jiiwe")]
+position = Vector2(104, 62)
+required_item = ExtResource("12_laiaq")
+required_count = 110
+
+[node name="Chest" parent="." unique_id=1674457388 instance=ExtResource("13_c0tru")]
+position = Vector2(152, 88)
+item_to_drop = ExtResource("14_a3qin")
+
+[node name="Chest2" parent="." unique_id=595406993 instance=ExtResource("13_c0tru")]
+position = Vector2(184, 88)
+item_to_drop = ExtResource("14_a3qin")
+
+[node name="Chest3" parent="." unique_id=307209049 instance=ExtResource("13_c0tru")]
+position = Vector2(216, 88)
+item_to_drop = ExtResource("14_a3qin")
+
+[node name="Lever" parent="." unique_id=1072303011 instance=ExtResource("15_5gb3x")]
+position = Vector2(248, 122)
+connection_color = Color(0.7976438, 0.015678136, 0.24509278, 1)
+
+[node name="Lever2" parent="." unique_id=363720388 instance=ExtResource("15_5gb3x")]
+position = Vector2(255, -32)
+connection_color = Color(0.79607844, 0.015686275, 0.24313726, 1)
+
+[node name="LeverDoor" parent="." unique_id=1482975238 instance=ExtResource("16_xb3ji")]
+position = Vector2(-1336, 8)
+connection_color = Color(0.79607844, 0.015686275, 0.24313726, 1)
+
+[node name="SaintTree" parent="." unique_id=95405442 instance=ExtResource("17_f0ofi")]
+position = Vector2(-1579, -33)
+
+[node name="PoisonArea" parent="." unique_id=865264343 instance=ExtResource("18_il5ul")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonArea" unique_id=237342107]
+position = Vector2(-1190, 145.5)
+shape = SubResource("RectangleShape2D_aclp4")

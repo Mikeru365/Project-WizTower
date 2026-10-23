@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cotutoeodu6mb" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoor.gd" id="1_rrsbs"]
 [ext_resource type="PackedScene" uid="uid://dq6sl7j5ktrut" path="res://UI/Scenes/DoorsUI/DoorUI.tscn" id="2_iglf3"]
+[ext_resource type="Texture2D" uid="uid://byta7armaht50" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoorSprite.png" id="3_iglf3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fu6xr"]
 size = Vector2(48, 22)
@@ -31,3 +32,6 @@ debug_color = Color(0.8778167, 0.34127772, 0.080667056, 0.41960785)
 [node name="Marker2D" type="Marker2D" parent="." unique_id=15311285]
 z_index = 2
 position = Vector2(-24, -37)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=759004145]
+texture = ExtResource("3_iglf3")

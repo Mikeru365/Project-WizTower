@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://fbmcjofyc8kp"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_3p5dq"]
+[ext_resource type="Texture2D" uid="uid://cbq2s7c61bdr0" path="res://Items/Keys/Set 2.1 no shadow.png" id="2_cr5ns"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_low0c"]
+atlas = ExtResource("2_cr5ns")
+region = Rect2(129, 98, 14, 10)
+
+[resource]
+script = ExtResource("1_3p5dq")
+item_name = "Golden Key"
+texture = SubResource("AtlasTexture_low0c")
+max_stack_size = 1
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

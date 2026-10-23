@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bjoyfmstmcx74"]
+
+[ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="1_onobo"]
+[ext_resource type="Texture2D" uid="uid://cbq2s7c61bdr0" path="res://Items/Keys/Set 2.1 no shadow.png" id="2_fleih"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3me05"]
+atlas = ExtResource("2_fleih")
+region = Rect2(129, 65, 14, 10)
+
+[resource]
+script = ExtResource("1_onobo")
+item_name = "Green Key"
+texture = SubResource("AtlasTexture_3me05")
+max_stack_size = 1
+metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

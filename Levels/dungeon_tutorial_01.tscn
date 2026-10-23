@@ -11,7 +11,6 @@
 [ext_resource type="Resource" uid="uid://cgk21pbw6ywhg" path="res://Items/Keys/BlueKey.tres" id="8_m2h15"]
 [ext_resource type="PackedScene" uid="uid://cyl43102ubv1w" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoor.tscn" id="10_ivnid"]
 [ext_resource type="Resource" uid="uid://5wjny0hbajvi" path="res://Items/Craftable_Items/slime_drop.tres" id="11_iibr0"]
-[ext_resource type="Texture2D" uid="uid://byta7armaht50" path="res://Props/Doors/ItemRequiermentDoors/ItemRequirementDoorSprite.png" id="11_olywr"]
 [ext_resource type="PackedScene" uid="uid://dotgu8731lij7" path="res://Props/Levers/Lever.tscn" id="12_olywr"]
 [ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="14_6678a"]
 [ext_resource type="PackedScene" uid="uid://oom1yfeqn2d3" path="res://Props/Doors/KeyRequiermentDoors/KeyRequiermentDoors.tscn" id="15_wvd5d"]
@@ -118,10 +117,6 @@ connection_color = Color(0.2170128, 0.6082513, 0.79381114, 1)
 [node name="ItemRequirementDoorTutorial01" parent="." unique_id=440031228 instance=ExtResource("10_ivnid")]
 position = Vector2(176, -601)
 required_item = ExtResource("11_iibr0")
-
-[node name="ItemRequirementDoorSprite" type="Sprite2D" parent="ItemRequirementDoorTutorial01" unique_id=1962339233]
-position = Vector2(0, -1)
-texture = ExtResource("11_olywr")
 
 [node name="LeverTutorial01" parent="." unique_id=1072303011 instance=ExtResource("12_olywr")]
 position = Vector2(-97, -387)
