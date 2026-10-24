@@ -20,14 +20,14 @@ position = Vector2(-118.637665, -101.05129)
 target_level = "uid://c53giqk30v37"
 target_spawn_name = "SpawnFromDungeon_07"
 next_level_music = ExtResource("2_dvnsn")
-is_dungeon_exit = true
+is_dungeon_entrance = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=2032579837]
 position = Vector2(117.637665, 132.0513)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_mbcjg")
 
-[node name="SpawnFromDungeon_01" type="Marker2D" parent="." unique_id=1166594516]
+[node name="SpawnFromDungeon_01_C" type="Marker2D" parent="." unique_id=1166594516]
 
 [node name="Player" parent="." unique_id=1685239699 instance=ExtResource("4_sjd5k")]
 
