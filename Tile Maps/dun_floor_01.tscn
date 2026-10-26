@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://hjrntqmu0ti4" path="res://Tile Maps/Sprites/Set 1.2.png" id="1_qyf1r"]
 [ext_resource type="Texture2D" uid="uid://p522wcrtnlyi" path="res://Tile Maps/Sprites/Set 1.png" id="2_evbxj"]
 [ext_resource type="Texture2D" uid="uid://c5ukaog6sfpts" path="res://Tile Maps/Sprites/Set 1.5.png" id="2_g8klc"]
+[ext_resource type="Texture2D" uid="uid://dpttxr8pq2lhj" path="res://Tile Maps/Sprites/Set 4 all.png" id="3_g8klc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qekoa"]
 texture = ExtResource("1_qyf1r")
@@ -21,7 +22,9 @@ texture = ExtResource("1_qyf1r")
 12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -6, -6, -6, -6, 8, -8, 8)
 13:0/0 = 0
 14:0/0 = 0
+14:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -6, -8, -6)
 15:0/0 = 0
+15:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 7, 6, 7, 6, -6, -8, -6)
 0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
@@ -30,9 +33,11 @@ texture = ExtResource("1_qyf1r")
 6:1/0 = 0
 7:1/0 = 0
 8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -6, -8, -6, 8, -8, 8)
 9:1/0 = 0
 10:1/0 = 0
 11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(6, -8, 8, -8, 8, 8, 6, 8)
 12:1/0 = 0
 13:1/0 = 0
 14:1/0 = 0
@@ -45,9 +50,11 @@ texture = ExtResource("1_qyf1r")
 6:2/0 = 0
 7:2/0 = 0
 8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -6, -8, -6, 8, -8, 8)
 9:2/0 = 0
 10:2/0 = 0
 11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(6, -8, 8, -8, 8, 8, 6, 8)
 12:2/0 = 0
 13:2/0 = 0
 14:2/0 = 0
@@ -68,6 +75,7 @@ texture = ExtResource("1_qyf1r")
 13:3/0 = 0
 14:3/0 = 0
 15:3/0 = 0
+15:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(6, -8, 8, -8, 8, 8, -7, 8, -7, 6, 6, 6)
 1:4/0 = 0
 2:4/0 = 0
 4:4/0 = 0
@@ -180,6 +188,12 @@ texture = ExtResource("2_g8klc")
 5:1/0 = 0
 5:0/0 = 0
 4:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2773b"]
+texture = ExtResource("3_g8klc")
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mov2h"]
 texture = ExtResource("2_evbxj")
@@ -559,12 +573,14 @@ texture = ExtResource("2_evbxj")
 
 [sub_resource type="TileSet" id="TileSet_j1og5"]
 physics_layer_0/collision_layer = 16
+physics_layer_0/collision_mask = 257
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "shadows"
 terrain_set_0/terrain_0/color = Color(0.16261935, 0.114370845, 0.019533372, 1)
 sources/0 = SubResource("TileSetAtlasSource_qekoa")
 sources/3 = SubResource("TileSetAtlasSource_mov2h")
 sources/1 = SubResource("TileSetAtlasSource_wbdn0")
+sources/2 = SubResource("TileSetAtlasSource_2773b")
 
 [node name="Dun_Floor-01" type="TileMapLayer" unique_id=528320358]
 z_index = -1
