@@ -124,59 +124,59 @@ position = Vector2(-2401, -30)
 [node name="BlueOre3" parent="." unique_id=2081787225 instance=ExtResource("8_88iwc")]
 position = Vector2(-2273, -57)
 
-[node name="ItemRequirementDoor" parent="." unique_id=440031228 instance=ExtResource("9_3noik")]
+[node name="ItemRequirementDoorDungeon1-01" parent="." unique_id=440031228 instance=ExtResource("9_3noik")]
 position = Vector2(-2096, -57)
 required_item = ExtResource("12_mov2h")
 required_count = 20
 
-[node name="Chest" parent="." unique_id=1674457388 instance=ExtResource("19_x2eoa")]
+[node name="ChestDungeon1-01" parent="." unique_id=1674457388 instance=ExtResource("19_x2eoa")]
 position = Vector2(-2120, -327)
 item_to_drop = ExtResource("14_mov2h")
 
-[node name="Chest2" parent="." unique_id=595406993 instance=ExtResource("19_x2eoa")]
+[node name="Chest2Dungeon1-01" parent="." unique_id=595406993 instance=ExtResource("19_x2eoa")]
 position = Vector2(-1896, 54)
 item_to_drop = ExtResource("20_70b2w")
 
-[node name="Chest3" parent="." unique_id=307209049 instance=ExtResource("19_x2eoa")]
+[node name="Chest3Dungeon1-01" parent="." unique_id=307209049 instance=ExtResource("19_x2eoa")]
 position = Vector2(-2096, -94)
 item_to_drop = ExtResource("16_0oepa")
 
-[node name="Lever" parent="." unique_id=1072303011 instance=ExtResource("20_rdajs")]
+[node name="LeverDungeon1-01" parent="." unique_id=1072303011 instance=ExtResource("20_rdajs")]
 position = Vector2(-1996, -215)
 lever_id = "Blue_lever_Dun1_1"
 connection_color = Color(0.2828019, 0.33736104, 0.91477424, 1)
 
-[node name="Lever2" parent="." unique_id=161934994 instance=ExtResource("20_rdajs")]
+[node name="Lever2Dungeon1-01" parent="." unique_id=161934994 instance=ExtResource("20_rdajs")]
 position = Vector2(-1967, -81)
 lever_id = "Red_lever_Dun1_1"
 connection_color = Color(0.9254902, 0.28235295, 0.28627452, 1)
 
-[node name="Lever3" parent="." unique_id=438342685 instance=ExtResource("20_rdajs")]
+[node name="Lever3Dungeon1-01" parent="." unique_id=438342685 instance=ExtResource("20_rdajs")]
 position = Vector2(-2304, 100)
 lever_id = "LPurple_lever_Dun1_1"
 connection_color = Color(0.7286172, 0.28255555, 0.7265079, 1)
 
-[node name="LeverDoor" parent="." unique_id=1482975238 instance=ExtResource("21_s7nnb")]
+[node name="LeverDoorDungeon1-01" parent="." unique_id=1482975238 instance=ExtResource("21_s7nnb")]
 position = Vector2(-2041, -215)
 required_lever_ids = Array[String](["Blue_lever_Dun1_1"])
 connection_color = Color(0.28235295, 0.3372549, 0.9137255, 1)
 
-[node name="LeverDoor2" parent="." unique_id=1882995337 instance=ExtResource("21_s7nnb")]
+[node name="LeverDoor2Dungeon1-01" parent="." unique_id=1882995337 instance=ExtResource("21_s7nnb")]
 position = Vector2(-2120, -279)
 required_lever_ids = Array[String](["Red_lever_Dun1_1"])
 connection_color = Color(0.92609996, 0.28253525, 0.2843905, 1)
 
-[node name="LeverDoor4" parent="." unique_id=985928299 instance=ExtResource("21_s7nnb")]
+[node name="LeverDoor4Dungeon1-01" parent="." unique_id=985928299 instance=ExtResource("21_s7nnb")]
 position = Vector2(-1944, -136)
 required_lever_ids = Array[String](["LPurple_lever_Dun1_1"])
 connection_color = Color(0.7294118, 0.28235295, 0.7254902, 1)
 
-[node name="KeyRequiermentDoors" parent="." unique_id=1420759539 instance=ExtResource("12_qs1g0")]
+[node name="KeyRequiermentDoorsDungeon1-01" parent="." unique_id=1420759539 instance=ExtResource("12_qs1g0")]
 position = Vector2(-1360, 26)
 required_item = ExtResource("16_0oepa")
 required_count = 3
 
-[node name="KeyRequiermentDoors2" parent="." unique_id=1940795861 instance=ExtResource("12_qs1g0")]
+[node name="KeyRequiermentDoors2Dungeon1-01" parent="." unique_id=1940795861 instance=ExtResource("12_qs1g0")]
 position = Vector2(-1952, -228)
 required_item = ExtResource("20_70b2w")
 required_count = 1

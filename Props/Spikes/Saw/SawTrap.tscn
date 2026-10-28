@@ -64,6 +64,7 @@ _data = {
 
 [node name="SawTrap" type="Node2D" unique_id=1088012423]
 script = ExtResource("1_ughtt")
+resting_frame = 9
 
 [node name="HurtBox" parent="." unique_id=354014473 instance=ExtResource("1_ayy76")]
 
