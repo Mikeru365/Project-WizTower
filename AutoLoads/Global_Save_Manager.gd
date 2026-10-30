@@ -31,7 +31,9 @@ var save_data: Dictionary = {
 		"max_contamination": 2000.0,
 		"contamination_rate": 10.0,
 		"current_zone": 1,
-		"bonus_time_from_potions": 0.0
+		"bonus_time_from_potions": 0.0,
+		"return_scene_path": "",
+		"return_spawn_name": ""
 	},
 	"tables": {},
 	"doors": {},
@@ -155,6 +157,8 @@ func update_dungeon_data() -> void:
 	save_data["dungeon"]["contamination_rate"] = DungeonManager.contamination_rate
 	save_data["dungeon"]["current_zone"] = DungeonManager.current_zone
 	save_data["dungeon"]["bonus_time_from_potions"] = DungeonManager.bonus_minutes_from_potions
+	save_data["dungeon"]["return_scene_path"] = DungeonManager.return_scene_path
+	save_data["dungeon"]["return_spawn_name"] = DungeonManager.return_spawn_name
 
 
 func load_dungeon_data() -> void:
@@ -165,6 +169,8 @@ func load_dungeon_data() -> void:
 	var cont_rate = dungeon_data.get("contamination_rate", 10.0)
 	var zone = dungeon_data.get("current_zone", 1)
 	var bonus_time = dungeon_data.get("bonus_time_from_potions", 0.0)
+	DungeonManager.return_scene_path = dungeon_data.get("return_scene_path", "res://Playground.tscn")
+	DungeonManager.return_spawn_name = dungeon_data.get("return_spawn_name", "SpawnFromCave")
 	
 	if in_dungeon:
 		DungeonManager.load_dungeon_state(true, cont_level, max_cont, zone, bonus_time)

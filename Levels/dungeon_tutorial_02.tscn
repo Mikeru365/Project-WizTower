@@ -134,7 +134,7 @@ position = Vector2(-48, -28)
 target_level = "uid://bi7fghipblioh"
 target_spawn_name = "SpawnFromTutorial_02_2"
 is_dungeon_entrance = true
-dungeon_zone_level = 2
+dungeon_zone_level = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=1005940271]
 position = Vector2(104.5, 31)

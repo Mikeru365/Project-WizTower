@@ -11,6 +11,9 @@ var max_contamination: float = 2000.0
 var contamination_rate: float = 10.0
 @export var damage_interval: float = 2.0 
 var damage_timer: float = 0.0
+var return_scene_path: String = "res://Playground.tscn"
+var return_spawn_name: String = "SpawnFromCave"
+var return_music: AudioStream = null
 
 var current_zone: int = 1
 var bonus_minutes_from_potions: float = 0.0
@@ -41,18 +44,26 @@ func load_dungeon_state(in_dungeon: bool, cont_level: float, max_cont: float, zo
 	else:
 		dungeon_exited.emit()
 
-func enter_dungeon(zone_level: int) -> void:
+func enter_dungeon(zone_level: int, custom_return_scene: String = "", custom_spawn_name: String = "", custom_music: AudioStream = null) -> void:
 	current_zone = max(1, zone_level)
 	update_contamination_rate_for_zone()
 	
 	if is_in_dungeon:
-		print("[DungeonManager] Zmiana strefy na: ", current_zone)
+		print("[DungeonManager] Zmiana strefy/planszy wewnątrz dungeonu na: ", current_zone)
 	else:
 		is_in_dungeon = true
 		contamination_level = 0.0
 		damage_timer = 0.0
+
+		if custom_return_scene != "":
+			return_scene_path = custom_return_scene
+		if custom_spawn_name != "":
+			return_spawn_name = custom_spawn_name
+		if custom_music != null:
+			return_music = custom_music
+			
 		dungeon_entered.emit()
-		print("(Strefa ", current_zone, ")")
+		print("[DungeonManager] Wejście aktywne! Punkt powrotu to: ", return_scene_path, " -> Spawn: ", return_spawn_name)
 		
 	contamination_updated.emit(contamination_level, max_contamination)
 

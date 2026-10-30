@@ -155,11 +155,19 @@ func take_contamination_damage() -> void:
 func teleport_to_cave_entrance() -> void:
 	DungeonManager.exit_dungeon()
 	
-	var main_world_scene = "res://Playground.tscn" 
-	var world_music = preload("res://Music/foggysunrise-glass-gardens-loop-371924.mp3") 
+	var target_scene = DungeonManager.return_scene_path
+	var spawn_name = DungeonManager.return_spawn_name
+	var music = DungeonManager.return_music
 	
-	LevelManager.target_spawn_name = "SpawnFromCave"
-	LevelManager.load_new_level(main_world_scene, "SpawnFromCave", world_music)
+	if target_scene == "":
+		target_scene = "res://Playground.tscn"
+	if spawn_name == "":
+		spawn_name = "SpawnFromCave"
+		
+	print("[Player] Ewakuacja z dungeonu do: ", target_scene, " na spawn: ", spawn_name)
+	
+	LevelManager.target_spawn_name = spawn_name
+	LevelManager.load_new_level(target_scene, spawn_name, music)
 	
 func consume_mana(amount: int) -> bool:
 	if mana >= amount:
