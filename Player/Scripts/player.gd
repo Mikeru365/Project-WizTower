@@ -92,7 +92,7 @@ func _take_damage(hurt_box: HurtBox) -> void:
 		PlayerDamaged.emit(hurt_box)
 		HealthChanged.emit()
 		PlayerManager.player_health_changed.emit()
-	
+
 	if hp <= 0:
 		state_machine.ChangeState(state_machine.get_node("Death"))
 
@@ -142,12 +142,15 @@ func _teleport_to_spawn_point() -> void:
 	LevelManager.target_spawn_name = ""
 	
 func take_contamination_damage() -> void:
-	update_hp(-1)
-	print("[Player] Skażenie zadało obrażenia! Aktualne HP: ", hp)
+	var is_contamination_max = DungeonManager.contamination_level >= DungeonManager.max_contamination
 	
-	if hp <= 1:
+	if is_contamination_max and hp <= 1:
 		hp = 1
+		print("[Player] Osiągnięto maksymalne skażenie przy 1 HP – ewakuacja do jaskini!")
 		teleport_to_cave_entrance()
+	else:
+		update_hp(-1)
+		print("[Player] Skażenie zadało obrażenia! Aktualne HP: ", hp)
 
 func teleport_to_cave_entrance() -> void:
 	DungeonManager.exit_dungeon()

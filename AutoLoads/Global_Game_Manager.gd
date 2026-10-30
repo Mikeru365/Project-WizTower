@@ -41,7 +41,6 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	await get_tree().process_frame
 	AudioManager.play_music(menu_music)
-	
 
 
 ## Handles unhandled input events

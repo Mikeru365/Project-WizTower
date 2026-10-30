@@ -48,6 +48,9 @@ func load_new_level(level_path: String, spawn_name: String, target_music: AudioS
 			SaveManager.save_data["scene_music_path"] = AudioManager.current_level_music.resource_path
 		else:
 			SaveManager.save_data["scene_music_path"] = ""
+			
+	SaveManager.save()
+	print("[LevelManager] Wykonano automatyczny zapis gry", level_path)
 
 	await get_tree().create_timer(0.1).timeout
 	
