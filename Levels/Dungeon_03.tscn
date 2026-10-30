@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://k72xvuhvpkxo" path="res://Props/Spikes/Saw/SawTrap.tscn" id="19_k80tn"]
 [ext_resource type="PackedScene" uid="uid://bd1d3vlry0cxu" path="res://Enemies/Zombie/Zombie.tscn" id="19_tp2g3"]
 [ext_resource type="PackedScene" uid="uid://5j0xwd2mvjgu" path="res://Enemies/Slime/Slime.tscn" id="20_tp2g3"]
+[ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="21_gmfnq"]
+[ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="22_gmfnq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4fv2"]
 size = Vector2(39, 20)
@@ -40,6 +42,7 @@ target_level = "uid://vj31eyxtocbt"
 target_spawn_name = "SpawnFromDungeon_03_L"
 next_level_music = ExtResource("2_tp2g3")
 is_dungeon_entrance = true
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=2032579837]
 position = Vector2(85.637665, 102.05129)
@@ -51,7 +54,7 @@ target_level = "uid://vj31eyxtocbt"
 target_spawn_name = "SpawnFromDungeon_03_T"
 next_level_music = ExtResource("3_i1ivd")
 is_dungeon_entrance = true
-new_contamination_rate = 100.0
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=1769604494]
 position = Vector2(97, -266)
@@ -208,3 +211,11 @@ position = Vector2(74, -422)
 
 [node name="Slime2" parent="." unique_id=1629887258 instance=ExtResource("20_tp2g3")]
 position = Vector2(93, -391)
+
+[node name="PickupArea" parent="." unique_id=397673611 instance=ExtResource("21_gmfnq")]
+position = Vector2(47, -596)
+item = ExtResource("22_gmfnq")
+
+[node name="PickupArea2" parent="." unique_id=549209222 instance=ExtResource("21_gmfnq")]
+position = Vector2(145, -596)
+item = ExtResource("22_gmfnq")

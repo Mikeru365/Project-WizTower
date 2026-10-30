@@ -28,8 +28,10 @@ var save_data: Dictionary = {
 	"dungeon": {
 		"is_in_dungeon": false,
 		"contamination_level": 0.0,
-		"max_contamination": 100.0,
-		"contamination_rate": 10.0
+		"max_contamination": 2000.0,
+		"contamination_rate": 10.0,
+		"current_zone": 1,
+		"bonus_time_from_potions": 0.0
 	},
 	"tables": {},
 	"doors": {},
@@ -51,8 +53,6 @@ func save() -> void:
 	var json = JSON.stringify( save_data )
 	file.store_line( json )
 	game_saved.emit()
-	
-	pass
 
 
 ## Reads the save file from disk, parses its JSON content, restores player data, changes scene, and resumes play.
@@ -92,19 +92,20 @@ func load() -> void:
 		print("Gra została wczytana pomyślnie!")
 	else:
 		print("Błąd parsowania pliku JSON: ", json.get_error_message())
-		
+
 
 ## Updates the save_data dictionary with the player's current health, max health, and 2D world coordinates.
 func update_player_data() -> void:
 	var p : Player = PlayerManager.player
-	save_data["player"]["hp"] = p.hp
-	save_data["player"]["max_hp"] = p.max_hp
-	save_data["player"]["mana"] = p.mana
-	save_data["player"]["max_mana"] = p.max_mana
-	save_data["player"]["pos_x"] = p.global_position.x
-	save_data["player"]["pos_y"] = p.global_position.y
-	
-	
+	if p:
+		save_data["player"]["hp"] = p.hp
+		save_data["player"]["max_hp"] = p.max_hp
+		save_data["player"]["mana"] = p.mana
+		save_data["player"]["max_mana"] = p.max_mana
+		save_data["player"]["pos_x"] = p.global_position.x
+		save_data["player"]["pos_y"] = p.global_position.y
+
+
 func update_inventory_data() -> void:
 	if not PlayerManager.player or not PlayerManager.player.inv:
 		return
@@ -129,7 +130,6 @@ func update_inventory_data() -> void:
 
 func load_inventory_data() -> void:
 	var inventory = inventory_resource
-
 	var saved_inventory = save_data.get("inventory", [])
 
 	for i in range(inventory.items.size()):
@@ -153,20 +153,23 @@ func update_dungeon_data() -> void:
 	save_data["dungeon"]["contamination_level"] = DungeonManager.contamination_level
 	save_data["dungeon"]["max_contamination"] = DungeonManager.max_contamination
 	save_data["dungeon"]["contamination_rate"] = DungeonManager.contamination_rate
+	save_data["dungeon"]["current_zone"] = DungeonManager.current_zone
+	save_data["dungeon"]["bonus_time_from_potions"] = DungeonManager.bonus_minutes_from_potions
 
 
 func load_dungeon_data() -> void:
 	var dungeon_data = save_data.get("dungeon", {})
 	var in_dungeon = dungeon_data.get("is_in_dungeon", false)
 	var cont_level = dungeon_data.get("contamination_level", 0.0)
-	var max_cont = dungeon_data.get("max_contamination", 100.0)
+	var max_cont = dungeon_data.get("max_contamination", 2000.0)
 	var cont_rate = dungeon_data.get("contamination_rate", 10.0)
-	
+	var zone = dungeon_data.get("current_zone", 1)
+	var bonus_time = dungeon_data.get("bonus_time_from_potions", 0.0)
 	
 	if in_dungeon:
-		DungeonManager.load_dungeon_state(true, cont_level, max_cont,cont_rate)
+		DungeonManager.load_dungeon_state(true, cont_level, max_cont, zone, bonus_time)
 	else:
-		DungeonManager.load_dungeon_state(false, 0.0, max_cont, cont_rate)
+		DungeonManager.load_dungeon_state(false, 0.0, max_cont, 1, bonus_time)
 
 
 ## Updates the save_data dictionary with the file path of the currently active scene tree node.
@@ -179,7 +182,8 @@ func update_scene_data() -> void:
 		save_data["scene_music_path"] = AudioManager.current_level_music.resource_path
 	else:
 		save_data["scene_music_path"] = ""
-		
+
+
 func update_tables_data() -> void:
 	var tables_dict = save_data.get("tables", {})
 	var tables = get_tree().get_nodes_in_group("saved_tables")
@@ -197,8 +201,8 @@ func update_tables_data() -> void:
 		tables_dict[table.name] = t_data
 		
 	save_data["tables"] = tables_dict
-	
-	
+
+
 func update_doors_data() -> void:
 	var doors_dict = save_data.get("doors", {})
 	var doors = get_tree().get_nodes_in_group("saved_doors")
@@ -224,8 +228,8 @@ func update_chests_data() -> void:
 		chests_dict[chest.name] = c_data
 		
 	save_data["chests"] = chests_dict
-	
-	
+
+
 func update_levers_data() -> void:
 	var levers_dict = save_data.get("levers", {})
 	var levers = get_tree().get_nodes_in_group("saved_levers")
@@ -235,16 +239,15 @@ func update_levers_data() -> void:
 			levers_dict[lever.lever_id] = lever.is_active
 			
 	save_data["levers"] = levers_dict
-	
-	
+
+
 func set_lever_state(lever_id: String, is_active: bool) -> void:
 	if not save_data.has("levers"):
 		save_data["levers"] = {}
 	save_data["levers"][lever_id] = is_active
 	lever_state_changed.emit(lever_id, is_active)
-	
-	
+
+
 func get_lever_state(lever_id: String) -> bool:
 	var levers_dict = save_data.get("levers", {})
 	return levers_dict.get(lever_id, false)
-	

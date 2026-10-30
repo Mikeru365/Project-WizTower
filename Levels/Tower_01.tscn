@@ -14,12 +14,19 @@
 [ext_resource type="Resource" uid="uid://5wjny0hbajvi" path="res://Items/Craftable_Items/slime_drop.tres" id="10_vvn27"]
 [ext_resource type="Texture2D" uid="uid://p62hroaxq5ck" path="res://Props/Tables/AlchemyTable/jawelry table.png" id="12_7v62n"]
 [ext_resource type="PackedScene" uid="uid://rn2sq7ypluoo" path="res://Props/Tables/MainTable/main_table.tscn" id="13_vvn27"]
+[ext_resource type="Resource" uid="uid://d3hmbbld46t0k" path="res://Items/Craftable_Items/zombie_drop.tres" id="14_cjip4"]
 [ext_resource type="Script" uid="uid://d3i0cf8nxcd71" path="res://Props/Tables/MainTable/MainTableLevelData.gd" id="14_mvj7o"]
 [ext_resource type="Texture2D" uid="uid://c84um4jtijs08" path="res://Props/Tables/AlchemyTable/woodwork table.png" id="14_n3bop"]
 [ext_resource type="Script" uid="uid://cpmjyh4kkkkmm" path="res://Items/item.gd" id="15_eatak"]
-[ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="16_w6edt"]
+[ext_resource type="Resource" uid="uid://4eywti6gs2wa" path="res://Items/Craftable_Items/zombie_extract.tres" id="15_q8qbv"]
+[ext_resource type="Resource" uid="uid://bxmjiamuuj152" path="res://Items/Craftable_Items/skeleton_drop.tres" id="16_wr1gr"]
+[ext_resource type="Resource" uid="uid://viodvjvho2nu" path="res://Items/Craftable_Items/Saint_tree_drop.tres" id="17_q8qbv"]
 [ext_resource type="PackedScene" uid="uid://ctykg8xyvbjhe" path="res://UI/Scenes/MainTableUI/MainTableUI.tscn" id="17_vi5q4"]
+[ext_resource type="Resource" uid="uid://b3k8hdu3weshh" path="res://Items/Craftable_Items/slime_exctract.tres" id="18_4tffn"]
+[ext_resource type="Resource" uid="uid://b0wisvh4dkpxm" path="res://Items/Consumable_Items/resilience_potion.tres" id="18_smitr"]
 [ext_resource type="Texture2D" uid="uid://c8eytjp1hdpfg" path="res://Props/Tables/MainTable/main_table.png" id="18_vi5q4"]
+[ext_resource type="Resource" uid="uid://bc3f1ndcemy82" path="res://Items/Craftable_Items/Saint_tree_extract.tres" id="19_pqu07"]
+[ext_resource type="Resource" uid="uid://3kr83cau3kvs" path="res://Items/Craftable_Items/skeleton_dust.tres" id="24_6ah23"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ntrve"]
 size = Vector2(30, 8)
@@ -1012,86 +1019,186 @@ sources/0 = SubResource("TileSetAtlasSource_8s3b2")
 [sub_resource type="Resource" id="Resource_mvj7o"]
 script = ExtResource("8_twwro")
 required_item = ExtResource("9_shnx0")
+required_count = 20
 reward_item = ExtResource("10_shnx0")
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_eatak"]
 script = ExtResource("8_twwro")
 required_item = ExtResource("9_shnx0")
-required_count = 10
-reward_item = ExtResource("10_vvn27")
-reward_count = 2
+required_count = 20
+reward_item = ExtResource("10_shnx0")
 level_name = "Level 2"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_lrpsq"]
 script = ExtResource("8_twwro")
 required_item = ExtResource("9_shnx0")
+required_count = 25
 reward_item = ExtResource("10_shnx0")
+level_name = "Level 3"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_6ah23"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 25
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 4"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_wr1gr"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 25
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 5"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_wbuxj"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 25
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 6"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_po7ij"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 25
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 7"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_gdi5x"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 25
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 8"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_1jc2v"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 25
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 9"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_l8yji"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("9_shnx0")
+required_count = 25
+reward_item = ExtResource("10_shnx0")
+level_name = "Level 10"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_shnx0"]
 script = ExtResource("8_twwro")
 required_item = ExtResource("10_vvn27")
-reward_item = ExtResource("10_shnx0")
+required_count = 10
+reward_item = ExtResource("18_4tffn")
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_w6edt"]
 script = ExtResource("8_twwro")
-required_item = ExtResource("9_shnx0")
-required_count = 50
-reward_item = ExtResource("10_shnx0")
+required_item = ExtResource("10_vvn27")
+required_count = 10
+reward_item = ExtResource("18_4tffn")
 level_name = "Level 2"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_vi5q4"]
 script = ExtResource("8_twwro")
-required_item = ExtResource("9_shnx0")
-reward_item = ExtResource("10_shnx0")
+required_item = ExtResource("14_cjip4")
+required_count = 18
+reward_item = ExtResource("15_q8qbv")
 level_name = "Level 3"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_gwvia"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("14_cjip4")
+required_count = 18
+reward_item = ExtResource("15_q8qbv")
+level_name = "Level 4"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_jhs2b"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("14_cjip4")
+required_count = 18
+reward_item = ExtResource("15_q8qbv")
+level_name = "Level 5"
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_bmoyk"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("16_wr1gr")
+required_count = 10
+reward_item = ExtResource("24_6ah23")
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_ehkn1"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("16_wr1gr")
+required_count = 10
+reward_item = ExtResource("24_6ah23")
+metadata/_custom_type_script = "uid://b5uhra8pp8jem"
+
+[sub_resource type="Resource" id="Resource_bogvi"]
+script = ExtResource("8_twwro")
+required_item = ExtResource("16_wr1gr")
+required_count = 10
+reward_item = ExtResource("24_6ah23")
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_vvn27"]
 script = ExtResource("8_twwro")
-required_item = ExtResource("9_shnx0")
-reward_item = ExtResource("10_shnx0")
+required_item = ExtResource("17_q8qbv")
+required_count = 30
+reward_item = ExtResource("19_pqu07")
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_7v62n"]
 script = ExtResource("8_twwro")
-required_item = ExtResource("9_shnx0")
-reward_item = ExtResource("10_shnx0")
+required_item = ExtResource("17_q8qbv")
+required_count = 35
+reward_item = ExtResource("19_pqu07")
 level_name = "Level 2"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_n3bop"]
 script = ExtResource("8_twwro")
-required_item = ExtResource("9_shnx0")
-reward_item = ExtResource("10_shnx0")
+required_item = ExtResource("17_q8qbv")
+required_count = 40
+reward_item = ExtResource("19_pqu07")
 level_name = "Level 3"
 metadata/_custom_type_script = "uid://b5uhra8pp8jem"
 
 [sub_resource type="Resource" id="Resource_smitr"]
 script = ExtResource("14_mvj7o")
-required_items = Array[ExtResource("15_eatak")]([ExtResource("9_shnx0"), ExtResource("10_shnx0"), ExtResource("10_vvn27")])
-required_counts = Array[int]([1, 1, 1])
-reward_item = ExtResource("16_w6edt")
+required_items = Array[ExtResource("15_eatak")]([ExtResource("10_shnx0"), ExtResource("18_4tffn"), ExtResource("19_pqu07")])
+required_counts = Array[int]([2, 2, 1])
+reward_item = ExtResource("18_smitr")
 metadata/_custom_type_script = "uid://d3i0cf8nxcd71"
 
 [sub_resource type="Resource" id="Resource_4tffn"]
 script = ExtResource("14_mvj7o")
-required_items = Array[ExtResource("15_eatak")]([ExtResource("9_shnx0"), ExtResource("10_shnx0"), ExtResource("10_vvn27")])
-required_counts = Array[int]([2, 2, 2])
-reward_item = ExtResource("16_w6edt")
-reward_count = 2
+required_items = Array[ExtResource("15_eatak")]([ExtResource("10_shnx0"), ExtResource("15_q8qbv"), ExtResource("19_pqu07")])
+required_counts = Array[int]([4, 3, 1])
+reward_item = ExtResource("18_smitr")
+level_name = "Level 2"
 metadata/_custom_type_script = "uid://d3i0cf8nxcd71"
 
 [sub_resource type="Resource" id="Resource_pqu07"]
 script = ExtResource("14_mvj7o")
-required_items = Array[ExtResource("15_eatak")]([ExtResource("9_shnx0"), ExtResource("10_shnx0"), ExtResource("10_vvn27")])
-required_counts = Array[int]([3, 3, 3])
-reward_item = ExtResource("16_w6edt")
-reward_count = 3
+required_items = Array[ExtResource("15_eatak")]([ExtResource("10_shnx0"), ExtResource("24_6ah23"), ExtResource("19_pqu07")])
+required_counts = Array[int]([4, 3, 1])
+reward_item = ExtResource("18_smitr")
+level_name = "Level 3"
 metadata/_custom_type_script = "uid://d3i0cf8nxcd71"
 
 [node name="Tower_01" type="Node2D" unique_id=288684762]
@@ -1129,7 +1236,7 @@ tile_set = SubResource("TileSet_rn3p8")
 
 [node name="AlchemyTable1" parent="." unique_id=1492422166 instance=ExtResource("7_kmulc")]
 position = Vector2(224, 52)
-levels = Array[ExtResource("8_twwro")]([SubResource("Resource_mvj7o"), SubResource("Resource_eatak"), SubResource("Resource_lrpsq")])
+levels = Array[ExtResource("8_twwro")]([SubResource("Resource_mvj7o"), SubResource("Resource_eatak"), SubResource("Resource_lrpsq"), SubResource("Resource_6ah23"), SubResource("Resource_wr1gr"), SubResource("Resource_wbuxj"), SubResource("Resource_po7ij"), SubResource("Resource_gdi5x"), SubResource("Resource_1jc2v"), SubResource("Resource_l8yji")])
 
 [node name="AlchemyTable1" type="Sprite2D" parent="AlchemyTable1" unique_id=16596925]
 position = Vector2(0, 2)
@@ -1137,7 +1244,7 @@ texture = ExtResource("12_7v62n")
 
 [node name="AlchemyTable2" parent="." unique_id=1800842137 instance=ExtResource("7_kmulc")]
 position = Vector2(290, 52)
-levels = Array[ExtResource("8_twwro")]([SubResource("Resource_shnx0"), SubResource("Resource_w6edt"), SubResource("Resource_vi5q4")])
+levels = Array[ExtResource("8_twwro")]([SubResource("Resource_shnx0"), SubResource("Resource_w6edt"), SubResource("Resource_vi5q4"), SubResource("Resource_gwvia"), SubResource("Resource_jhs2b"), SubResource("Resource_bmoyk"), SubResource("Resource_ehkn1"), SubResource("Resource_bogvi")])
 
 [node name="AlchemyTable2" type="Sprite2D" parent="AlchemyTable2" unique_id=1372375543]
 position = Vector2(0, 1)

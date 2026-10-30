@@ -4,9 +4,9 @@ extends Node
 var player: Player
 
 ## Current health points of the player. Defaults to 6.
-var hp: int = 16
+var hp: int = 6
 ## Maximum health points capacity of the player. Defaults to 6.
-var max_hp: int = 16
+var max_hp: int = 6
 var mana: int = 10
 var max_mana: int = 10
 ## The 2D world position loaded from a save file, used to restore player placement.

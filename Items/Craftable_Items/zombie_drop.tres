@@ -7,5 +7,6 @@
 script = ExtResource("1_xfdy2")
 item_name = "Zombie Heart"
 texture = ExtResource("2_inwap")
+max_stack_size = 20
 is_stackable = true
 metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

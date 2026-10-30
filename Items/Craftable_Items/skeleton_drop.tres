@@ -11,5 +11,6 @@ region = Rect2(11, 14, 10, 5)
 script = ExtResource("1_n0yrq")
 item_name = "Bone"
 texture = SubResource("AtlasTexture_a30dq")
+max_stack_size = 20
 is_stackable = true
 metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

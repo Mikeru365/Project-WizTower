@@ -7,5 +7,6 @@
 script = ExtResource("1_cxwsi")
 item_name = "Saint tree tear"
 texture = ExtResource("2_s34kp")
+max_stack_size = 20
 is_stackable = true
 metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

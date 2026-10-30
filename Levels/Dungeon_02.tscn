@@ -19,6 +19,8 @@
 [ext_resource type="Resource" uid="uid://c5p6acnv8v8ig" path="res://Items/Keys/SilverKey.tres" id="17_3v6c7"]
 [ext_resource type="PackedScene" uid="uid://5j0xwd2mvjgu" path="res://Enemies/Slime/Slime.tscn" id="17_lxqwp"]
 [ext_resource type="PackedScene" uid="uid://bd1d3vlry0cxu" path="res://Enemies/Zombie/Zombie.tscn" id="19_3v6c7"]
+[ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="20_lvpmk"]
+[ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="21_lvpmk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3v6c7"]
 size = Vector2(30.000002, 50)
@@ -44,6 +46,7 @@ target_level = "uid://c53giqk30v37"
 target_spawn_name = "SpawnFromDungeon_02_1"
 next_level_music = ExtResource("2_3v6c7")
 is_dungeon_entrance = true
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=2032579837]
 position = Vector2(119.637665, 185.0513)
@@ -55,7 +58,7 @@ target_level = "uid://bogm6kl0e7iku"
 target_spawn_name = "SpawnFromDungeon_02_L"
 next_level_music = ExtResource("3_x6rr7")
 is_dungeon_entrance = true
-new_contamination_rate = 100.0
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=1769604494]
 position = Vector2(-597.5, -128.5)
@@ -66,6 +69,7 @@ debug_color = Color(0.2424007, 0.6502573, 0.2546191, 0.41960785)
 target_level = "uid://bogm6kl0e7iku"
 target_spawn_name = "SpawnFromDungeon_02_T"
 is_dungeon_entrance = true
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition3" unique_id=1448319622]
 position = Vector2(-400.5, -399)
@@ -75,6 +79,7 @@ shape = SubResource("RectangleShape2D_x6rr7")
 target_level = "uid://dvq72045wlvuy"
 target_spawn_name = "SpawnFromDungeon_02_UP"
 is_dungeon_entrance = true
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition4" unique_id=507777284]
 position = Vector2(13, -306)
@@ -84,6 +89,7 @@ shape = SubResource("RectangleShape2D_w6l3m")
 target_level = "uid://dvq72045wlvuy"
 target_spawn_name = "SpawnFromDungeon_02_P"
 is_dungeon_entrance = true
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition5" unique_id=1531653095]
 position = Vector2(288, -130)
@@ -205,3 +211,11 @@ position = Vector2(-193, -457)
 
 [node name="Slime" parent="." unique_id=2017623349 instance=ExtResource("17_lxqwp")]
 position = Vector2(-162, -311)
+
+[node name="PickupArea" parent="." unique_id=397673611 instance=ExtResource("20_lvpmk")]
+position = Vector2(-383, -178)
+item = ExtResource("21_lvpmk")
+
+[node name="PickupArea2" parent="." unique_id=1793841650 instance=ExtResource("20_lvpmk")]
+position = Vector2(83, -84)
+item = ExtResource("21_lvpmk")

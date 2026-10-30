@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://b86jw7imv080j" path="res://Props/Spikes/moving_spikes.tscn" id="21_es4oa"]
 [ext_resource type="PackedScene" uid="uid://oom1yfeqn2d3" path="res://Props/Doors/KeyRequiermentDoors/KeyRequiermentDoors.tscn" id="22_w24tx"]
 [ext_resource type="Resource" uid="uid://bjoyfmstmcx74" path="res://Items/Keys/GreenKey.tres" id="23_ndn5l"]
+[ext_resource type="PackedScene" uid="uid://deotggec65m70" path="res://GeneralNodes/PickupArea/PickupArea.tscn" id="24_u5nv1"]
+[ext_resource type="Resource" uid="uid://mfpoye16wun0" path="res://Items/Consumable_Items/healing_potion.tres" id="25_u5nv1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_81lxe"]
 size = Vector2(41, 29)
@@ -42,6 +44,7 @@ target_level = "uid://vj31eyxtocbt"
 target_spawn_name = "SpawnFromDungeon_04_1"
 next_level_music = ExtResource("2_81lxe")
 is_dungeon_entrance = true
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition" unique_id=2032579837]
 position = Vector2(60.637665, 83.05129)
@@ -53,7 +56,7 @@ target_level = "uid://vj31eyxtocbt"
 target_spawn_name = "SpawnFromDungeon_04_2"
 next_level_music = ExtResource("3_q2n8w")
 is_dungeon_entrance = true
-new_contamination_rate = 100.0
+dungeon_zone_level = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition2" unique_id=1769604494]
 position = Vector2(-164.25, -496)
@@ -64,6 +67,7 @@ debug_color = Color(0.2424007, 0.6502573, 0.2546191, 0.41960785)
 target_level = "uid://cl8m533hjeb33"
 target_spawn_name = "SpawnFromDungeon_04_3"
 is_dungeon_entrance = true
+dungeon_zone_level = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTransition3" unique_id=1097939064]
 position = Vector2(1027.5, -224)
@@ -774,3 +778,11 @@ connection_color = Color(0.36862746, 0.88235295, 0.42352942, 1)
 position = Vector2(608, -792)
 required_item = ExtResource("23_ndn5l")
 required_count = 1
+
+[node name="PickupArea" parent="." unique_id=397673611 instance=ExtResource("24_u5nv1")]
+position = Vector2(660, -751)
+item = ExtResource("25_u5nv1")
+
+[node name="PickupArea2" parent="." unique_id=1939928165 instance=ExtResource("24_u5nv1")]
+position = Vector2(527, -734)
+item = ExtResource("25_u5nv1")
