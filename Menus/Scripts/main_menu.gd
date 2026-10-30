@@ -5,16 +5,42 @@ class_name Main_Menu extends Control
 @onready var option_button: Button = $ButtonsContainer/OptionButton
 @onready var leave_button: Button = $ButtonsContainer/LeaveButton
 
+@onready var load_submenu: VBoxContainer = $ButtonsContainer/LoadButton/LoadSubMenu
+@onready var load_auto_button: Button =$ButtonsContainer/LoadButton/LoadSubMenu/LoadAutoButton
+@onready var load_manual_button: Button =$ButtonsContainer/LoadButton/LoadSubMenu/LoadManualButton
+
 const GameState = GameManager.GameState
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	continue_button.pressed.connect(_continue_game)
-	load_button.pressed.connect(_load_save_file)
+	load_button.pressed.connect(_toggle_load_submenu)
 	option_button.pressed.connect(_option_menu)
 	leave_button.pressed.connect(_quit_game)
+
+	load_auto_button.pressed.connect(_load_autosave)
+	load_manual_button.pressed.connect(_load_player_save)
+	
+	if load_submenu:
+		load_submenu.visible = false
+		
 	continue_button.grab_focus()
-	pass
+
+
+func _toggle_load_submenu() -> void:
+	if load_submenu:
+		load_submenu.visible = not load_submenu.visible
+		if load_submenu.visible:
+			load_auto_button.grab_focus() 
+
+
+func _load_autosave() -> void:
+	print("[Menu] Wczytywanie autosave...")
+	SaveManager.load_save_file(false)
+
+
+func _load_player_save() -> void:
+	print("[Menu] Wczytywanie zapisu gracza...")
+	SaveManager.load_save_file(true)
 
 
 func _continue_game() -> void:
@@ -25,6 +51,3 @@ func _quit_game() -> void:
 	
 func _option_menu() -> void:
 	GameManager.change_state(GameState.OPTIONS_MENU)
-	
-func _load_save_file() -> void:
-	SaveManager.load()

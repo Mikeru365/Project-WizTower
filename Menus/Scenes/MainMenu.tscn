@@ -72,6 +72,33 @@ theme_type_variation = &"LoadButton"
 theme_override_font_sizes/font_size = 16
 text = " "
 
+[node name="LoadSubMenu" type="VBoxContainer" parent="ButtonsContainer/LoadButton" unique_id=225196083]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -17.0
+offset_right = 79.0
+offset_bottom = 17.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("3_0jrdo")
+
+[node name="LoadAutoButton" type="Button" parent="ButtonsContainer/LoadButton/LoadSubMenu" unique_id=1064608951]
+layout_mode = 2
+theme = ExtResource("3_0jrdo")
+theme_type_variation = &"GameMenuButton"
+text = "Autosave"
+
+[node name="LoadManualButton" type="Button" parent="ButtonsContainer/LoadButton/LoadSubMenu" unique_id=1313368223]
+layout_mode = 2
+theme = ExtResource("3_0jrdo")
+theme_type_variation = &"GameMenuButton"
+text = "PLayer Save"
+
 [node name="OptionButton" type="Button" parent="ButtonsContainer" unique_id=123767427]
 layout_mode = 2
 theme = ExtResource("3_0jrdo")

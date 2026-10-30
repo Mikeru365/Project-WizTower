@@ -1,7 +1,8 @@
 extends Node
 
 ## Constant defining the base directory path used for saving files (user data folder).
-const FILE_PATH: String = "user://"
+const AUTO_SAVE_FILE: String = "user://AUTO_SAVE.sav"
+const PLAYER_SAVE_FILE: String = "user://PLAYER_SAVE.sav"
 
 ## Signal emitted when the game state has been successfully saved to disk.
 signal game_saved
@@ -42,7 +43,7 @@ var save_data: Dictionary = {
 }
 
 ## Gathers current player and scene data, serializes the dictionary to JSON, and writes it to the save file.
-func save() -> void:
+func save(is_manual: bool = false) -> void:
 	update_player_data()
 	update_inventory_data()
 	update_scene_data()
@@ -51,21 +52,28 @@ func save() -> void:
 	update_doors_data()
 	update_chests_data()
 	update_levers_data()
-	var file := FileAccess.open( FILE_PATH + "SAVE.sav", FileAccess.WRITE)
-	var json = JSON.stringify( save_data )
-	file.store_line( json )
+	
+	var target_path = PLAYER_SAVE_FILE if is_manual else AUTO_SAVE_FILE
+	var file := FileAccess.open(target_path, FileAccess.WRITE)
+	var json = JSON.stringify(save_data)
+	file.store_line(json)
+	
+	if is_manual:
+		print("[SaveManager] Zapisano grę ręcznie (PLAYER_SAVE).")
+	else:
+		print("[SaveManager] Wykonano autosave (AUTO_SAVE).")
+		
 	game_saved.emit()
 
 
-## Reads the save file from disk, parses its JSON content, restores player data, changes scene, and resumes play.
-func load() -> void:
-	var full_path = FILE_PATH + "SAVE.sav"
+func load_save_file(is_manual: bool = false) -> void:
+	var target_path = PLAYER_SAVE_FILE if is_manual else AUTO_SAVE_FILE
 	
-	if not FileAccess.file_exists(full_path):
-		print("Brak pliku zapisu!")
+	if not FileAccess.file_exists(target_path):
+		print("[SaveManager] Brak pliku zapisu: ", target_path)
 		return
 		
-	var file := FileAccess.open(full_path, FileAccess.READ)
+	var file := FileAccess.open(target_path, FileAccess.READ)
 	var json_string := file.get_line()
 	file.close()
 	
@@ -91,11 +99,13 @@ func load() -> void:
 		GameManager.change_state(GameManager.GameState.PLAYING)
 		
 		game_loaded.emit()
-		print("Gra została wczytana pomyślnie!")
+		print("[Game] Pomyślnie wczytano grę z: ", target_path)
 	else:
-		print("Błąd parsowania pliku JSON: ", json.get_error_message())
+		print("[SaveManager] Błąd parsowania pliku JSON: ", json.get_error_message())
 
-
+func load() -> void:
+	load_save_file(false)
+	
 ## Updates the save_data dictionary with the player's current health, max health, and 2D world coordinates.
 func update_player_data() -> void:
 	var p : Player = PlayerManager.player

@@ -21,13 +21,12 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -51.75
-offset_top = -75.375
-offset_right = 51.75
-offset_bottom = 75.375
+offset_left = -119.0
+offset_top = -108.5
+offset_right = 119.0
+offset_bottom = 108.5
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("2_xxcqa")
 
@@ -65,3 +64,27 @@ text = "Save "
 layout_mode = 2
 theme_type_variation = &"GameMenuButton"
 text = "Load"
+
+[node name="LoadSubMenu" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/LoadButton" unique_id=1741584173]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 1.75
+offset_top = -25.0
+offset_right = 82.75
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="LoadAutoButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/LoadButton/LoadSubMenu" unique_id=2107817804]
+layout_mode = 2
+theme_type_variation = &"GameMenuButton"
+text = "Autosave"
+
+[node name="LoadManualButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/LoadButton/LoadSubMenu" unique_id=538671555]
+layout_mode = 2
+theme_type_variation = &"GameMenuButton"
+text = "Player Save"

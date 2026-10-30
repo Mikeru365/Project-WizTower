@@ -2,6 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://0hqn50xun6no" path="res://Menus/Menu system.png" id="1_t64k2"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx7qt"]
+atlas = ExtResource("1_t64k2")
+region = Rect2(240, 47, 48, 17)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a30mj"]
+texture = SubResource("AtlasTexture_cx7qt")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3dxgn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_glfr2"]
@@ -176,6 +183,7 @@ texture = SubResource("AtlasTexture_klv3w")
 texture = SubResource("AtlasTexture_klv3w")
 
 [resource]
+Button/styles/focus = SubResource("StyleBoxTexture_a30mj")
 Button/styles/normal = SubResource("StyleBoxTexture_3dxgn")
 ExitButton/base_type = &"Button"
 ExitButton/styles/focus = SubResource("StyleBoxTexture_eqc8o")
@@ -183,6 +191,7 @@ ExitButton/styles/hover = SubResource("StyleBoxTexture_r80sb")
 ExitButton/styles/normal = SubResource("StyleBoxTexture_n8icg")
 ExitButton/styles/pressed = SubResource("StyleBoxTexture_42cq0")
 GameMenuButton/base_type = &"Button"
+GameMenuButton/font_sizes/font_size = 24
 GameMenuButton/styles/focus = SubResource("StyleBoxTexture_jxn03")
 GameMenuButton/styles/hover = SubResource("StyleBoxTexture_cx7qt")
 GameMenuButton/styles/normal = SubResource("StyleBoxTexture_lel4p")
