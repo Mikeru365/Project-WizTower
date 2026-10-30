@@ -267,3 +267,40 @@ func set_lever_state(lever_id: String, is_active: bool) -> void:
 func get_lever_state(lever_id: String) -> bool:
 	var levers_dict = save_data.get("levers", {})
 	return levers_dict.get(lever_id, false)
+	
+func reset_save_data() -> void:
+	save_data = {
+		"player": {
+			"hp": 6,
+			"max_hp": 6,
+			"mana": 20,
+			"max_mana": 20,
+			"pos_x": 0.0,
+			"pos_y": 0.0
+		},
+		"inventory": [],
+		"scene_path": "",
+		"scene_music_path": "",
+		"dungeon": {
+			"is_in_dungeon": false,
+			"contamination_level": 0.0,
+			"max_contamination": 2000.0,
+			"contamination_rate": 10.0,
+			"current_zone": 1,
+			"bonus_time_from_potions": 0.0,
+			"return_scene_path": "",
+			"return_spawn_name": ""
+		},
+		"tables": {},
+		"doors": {},
+		"chests": {},
+		"levers": {}
+	}
+	
+	if DungeonManager:
+		DungeonManager.exit_dungeon()
+		DungeonManager.bonus_minutes_from_potions = 0.0
+		DungeonManager.max_contamination = DungeonManager.base_max_contamination
+		DungeonManager.update_contamination_rate_for_zone()
+
+	print("[SaveManager] Wyczyszczono dane zapisu do stanu początkowego nowej gry.")

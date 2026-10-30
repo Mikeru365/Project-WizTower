@@ -10,8 +10,8 @@ signal ManaChanged
 var invulnerable : bool = false
 var hp : int = 6
 var max_hp : int = 6
-var max_mana: int = 20
-var mana: int = 20
+var max_mana: int = 10
+var mana: int = 10
 
 var direction : Vector2 = Vector2.ZERO
 var cardinal_direction : Vector2 = Vector2.DOWN

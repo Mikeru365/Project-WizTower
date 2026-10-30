@@ -93,3 +93,23 @@ func load_player_data(data: Dictionary) -> void:
 		
 		if player:
 			player.global_position = loaded_position
+			
+func reset_to_default() -> void:
+	hp = 6
+	max_hp = 6
+	mana = 10
+	max_mana = 10
+	loaded_position = Vector2.ZERO
+	has_loaded_position = false
+	
+	if player:
+		player.hp = hp
+		player.max_hp = max_hp
+		player.mana = mana
+		player.max_mana = max_mana
+		player.HealthChanged.emit()
+		player.ManaChanged.emit()
+		
+	player_health_changed.emit()
+	player_mana_changed.emit()
+	print("[PlayerManager] Zresetowano statysty gracza do stanu początkowego.")

@@ -44,8 +44,28 @@ func _load_player_save() -> void:
 
 
 func _continue_game() -> void:
-	GameManager.change_state(GameState.PLAYING)
+	print("[Menu] Rozpoczynanie czystej, nowej gry od zera...")
 	
+	if SaveManager:
+		SaveManager.reset_save_data()
+	
+	if PlayerManager:
+		PlayerManager.reset_to_default()
+	
+	_reset_player_inventory_to_default()
+	
+	GameManager.change_state(GameState.PLAYING)
+
+
+func _reset_player_inventory_to_default() -> void:
+	var inventory: Inventory = preload("res://UI/Scenes/player_inventory.tres")
+	if inventory:
+		for i in range(inventory.items.size()):
+			inventory.items[i] = ItemStack.new(null, 0)
+		inventory.inventory_updated.emit()
+		print("[Menu] Ekwipunek został wyczyszczony do stanu początkowego.")
+
+
 func _quit_game() -> void:
 	get_tree().quit()
 	
