@@ -15,8 +15,8 @@
 [ext_resource type="Script" uid="uid://bc6ea4k1gh7s8" path="res://Enemies/Zombie/Scripts/zombie_state_wander.gd" id="9_2ecm5"]
 [ext_resource type="Script" uid="uid://bawpod4sn35mh" path="res://Enemies/Zombie/Scripts/zombie_state_idle.gd" id="10_itln7"]
 [ext_resource type="Script" uid="uid://c166034hvu1na" path="res://Enemies/Scripts/enemy_state_stun.gd" id="11_5jyxy"]
-[ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="12_u3pa8"]
 [ext_resource type="Script" uid="uid://55rx8p3katsp" path="res://Enemies/Zombie/Scripts/zombie_state_chase.gd" id="13_u3pa8"]
+[ext_resource type="Script" uid="uid://rhkadwfti7kx" path="res://Enemies/Zombie/zombie_state_destory.gd" id="16_8tvyn"]
 
 [sub_resource type="Resource" id="Resource_t7frv"]
 script = ExtResource("2_8tvyn")
@@ -889,7 +889,7 @@ script = ExtResource("11_5jyxy")
 next_state = NodePath("../Idle")
 
 [node name="Destory" type="Node" parent="EnemyStateMachine" unique_id=1291904206]
-script = ExtResource("12_u3pa8")
+script = ExtResource("16_8tvyn")
 
 [node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=152196237 node_paths=PackedStringArray("lost_state")]
 script = ExtResource("13_u3pa8")

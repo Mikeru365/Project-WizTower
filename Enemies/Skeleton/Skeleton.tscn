@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://bo3hj05j5n06b" path="res://Enemies/Skeleton/Scripts/skeleton_state_wander.gd" id="7_and3r"]
 [ext_resource type="Script" uid="uid://grkqsdxxhdom" path="res://Enemies/Skeleton/Scripts/skeleton_state_chase.gd" id="7_v7rdr"]
 [ext_resource type="Script" uid="uid://c166034hvu1na" path="res://Enemies/Scripts/enemy_state_stun.gd" id="8_vb502"]
-[ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="9_jyjs1"]
 [ext_resource type="Script" uid="uid://c2dwscctkc2gf" path="res://Enemies/Skeleton/Scripts/skeleton_state_shoot.gd" id="11_jyjs1"]
+[ext_resource type="Script" uid="uid://dnisiialrqwrc" path="res://Enemies/Skeleton/skeleton_state_destroy.gd" id="12_jjepw"]
 [ext_resource type="PackedScene" uid="uid://djd1n51tdeixk" path="res://Enemies/EnemyArrow.tscn" id="12_qqoon"]
 
 [sub_resource type="Resource" id="Resource_r768l"]
@@ -383,7 +383,7 @@ script = ExtResource("8_vb502")
 next_state = NodePath("../Idle")
 
 [node name="Destroy" type="Node" parent="EnemyStateMachine" unique_id=977529897]
-script = ExtResource("9_jyjs1")
+script = ExtResource("12_jjepw")
 
 [node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=56028836 node_paths=PackedStringArray("lost_state", "shoot_state")]
 script = ExtResource("7_v7rdr")
