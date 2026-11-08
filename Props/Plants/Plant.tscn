@@ -4,6 +4,67 @@
 [ext_resource type="Texture2D" uid="uid://5um5dchkg8tk" path="res://Props/Sprites/Bush.png" id="1_atxin"]
 [ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_e71d2"]
 
+[sub_resource type="Animation" id="Animation_akllp"]
+resource_name = "Destroy"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_atxin")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 4]
+}
+
+[sub_resource type="Animation" id="Animation_w3sfv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_atxin")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oun8e"]
+_data = {
+&"Destroy": SubResource("Animation_akllp"),
+&"RESET": SubResource("Animation_w3sfv")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e71d2"]
 size = Vector2(14, 16)
 
@@ -16,6 +77,10 @@ script = ExtResource("1_akllp")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1910317657]
 position = Vector2(0, -4)
 texture = ExtResource("1_atxin")
+hframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=137283191]
+libraries/ = SubResource("AnimationLibrary_oun8e")
 
 [node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("2_e71d2")]
 

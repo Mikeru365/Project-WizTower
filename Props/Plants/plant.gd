@@ -1,5 +1,6 @@
 class_name Plant extends Node2D
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,5 +9,6 @@ func _ready() -> void:
 
 
 func TakeDamage( _hurtbox : HurtBox ) -> void:
+	animation_player.play("Destroy")
+	await animation_player.animation_finished
 	queue_free()
-	pass

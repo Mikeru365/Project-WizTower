@@ -31,5 +31,5 @@ func _on_timer_timeout() -> void:
 		timer.stop()
 
 func _apply_damage() -> void:
-	if player_in_range and player_in_range.has_method("take_contamination_damage"):
-		player_in_range.take_contamination_damage()
+	if player_in_range:
+		player_in_range.take_poison_damage()

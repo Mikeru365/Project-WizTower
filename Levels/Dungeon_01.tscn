@@ -228,812 +228,812 @@ position = Vector2(-1716, -63)
 [node name="MovingSpikes" parent="." unique_id=613169673 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, -73)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes" unique_id=671093840 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes" unique_id=95625969 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes" unique_id=1182751332 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes" unique_id=1597718722 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes" unique_id=675089452 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes" unique_id=372629043 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes" unique_id=1338201982 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes" unique_id=1853059894 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes" unique_id=1972431 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes" unique_id=1081854859 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes" unique_id=73011116 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes" unique_id=356118693 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="." unique_id=1890153967 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, -57)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes2" unique_id=1905571295 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes2" unique_id=1362070204 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes2" unique_id=106962027 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes2" unique_id=562146898 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes2" unique_id=1849935808 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes2" unique_id=2004694650 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes2" unique_id=864748174 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes2" unique_id=727018502 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes2" unique_id=1864281563 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes2" unique_id=1979064563 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="." unique_id=1802576121 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, -42)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes3" unique_id=912657928 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes3" unique_id=309338887 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes3" unique_id=1251800535 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes3" unique_id=1263343227 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes3" unique_id=1695145113 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes3" unique_id=1790796285 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes3" unique_id=191031754 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes3" unique_id=1412990078 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes3" unique_id=701750861 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes3" unique_id=1994696287 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="." unique_id=1151409790 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, -27)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes4" unique_id=233919553 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes4" unique_id=238611213 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes4" unique_id=866693993 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes4" unique_id=605428341 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes4" unique_id=1240426963 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes4" unique_id=1603348877 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes4" unique_id=1035103028 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes4" unique_id=1145509458 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes4" unique_id=299464633 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes4" unique_id=745198239 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="." unique_id=534914366 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, -11)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes5" unique_id=18356196 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes5" unique_id=712223175 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes5" unique_id=440245293 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes5" unique_id=1741064235 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes5" unique_id=704839317 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes5" unique_id=1920685719 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes5" unique_id=1127506383 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes5" unique_id=693719956 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes5" unique_id=859942300 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes5" unique_id=408034008 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="." unique_id=1716893396 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 19)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes7" unique_id=379216740 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes7" unique_id=1754208766 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes7" unique_id=2081520207 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes7" unique_id=1523139214 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes7" unique_id=1359212913 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes7" unique_id=150393200 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes7" unique_id=1085855166 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes7" unique_id=411175345 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes7" unique_id=1393336597 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes7" unique_id=1306253856 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="." unique_id=1696225073 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 4)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes6" unique_id=1647380281 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes6" unique_id=1671837547 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes6" unique_id=2141283534 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes6" unique_id=426417353 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes6" unique_id=576883655 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes6" unique_id=306452746 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes6" unique_id=1458714453 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes6" unique_id=502961298 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes6" unique_id=259653726 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes6" unique_id=131604268 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes6" unique_id=1929100871 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes6" unique_id=1554175729 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="." unique_id=1612440720 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 33)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes8" unique_id=1410761108 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes8" unique_id=1274803892 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes8" unique_id=738471924 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes8" unique_id=2113610196 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes8" unique_id=894830005 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes8" unique_id=765859722 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes8" unique_id=1092519252 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes8" unique_id=1988556880 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes8" unique_id=164730656 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes8" unique_id=1920426429 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="." unique_id=27379204 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 47)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes9" unique_id=1920995687 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes9" unique_id=421314998 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes9" unique_id=853831554 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes9" unique_id=1810208151 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes9" unique_id=2009653684 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes9" unique_id=1920868434 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes9" unique_id=1858073622 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes9" unique_id=2090672489 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes9" unique_id=1950154753 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes9" unique_id=2109908278 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes9" unique_id=1521935041 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes9" unique_id=2044045598 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="." unique_id=1070367628 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 62)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes10" unique_id=1901041970 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes10" unique_id=1591117376 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes10" unique_id=322481770 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes10" unique_id=1567986554 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes10" unique_id=1264720413 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes10" unique_id=692874555 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes10" unique_id=2078032467 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes10" unique_id=1219215676 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes10" unique_id=1176619069 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes10" unique_id=1297474497 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="." unique_id=1025180541 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 78)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes11" unique_id=2070568126 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes11" unique_id=675532461 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes11" unique_id=181560594 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes11" unique_id=1915168039 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes11" unique_id=1251345429 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes11" unique_id=922220981 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes11" unique_id=1559301908 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes11" unique_id=1307510702 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes11" unique_id=1434485727 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes11" unique_id=1220821719 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="." unique_id=473982722 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 93)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes12" unique_id=1575172899 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes12" unique_id=1821881704 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes12" unique_id=1279223483 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes12" unique_id=734890105 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes12" unique_id=410494847 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes12" unique_id=305853255 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes12" unique_id=2050025511 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes12" unique_id=1579094798 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes12" unique_id=772407873 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes12" unique_id=1069870833 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="." unique_id=908515225 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 108)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes13" unique_id=1431467386 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes13" unique_id=792020251 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes13" unique_id=1258220124 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes13" unique_id=994606724 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes13" unique_id=1022459241 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes13" unique_id=1070448827 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes13" unique_id=223551482 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes13" unique_id=836843549 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes13" unique_id=194208829 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes13" unique_id=929144566 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes14" parent="." unique_id=1084204984 instance=ExtResource("25_0oepa")]
 position = Vector2(-2377, 122)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes2" parent="MovingSpikes14" unique_id=1832189662 instance=ExtResource("25_0oepa")]
 position = Vector2(-16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes3" parent="MovingSpikes14" unique_id=1140682667 instance=ExtResource("25_0oepa")]
 position = Vector2(-32, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes4" parent="MovingSpikes14" unique_id=836825852 instance=ExtResource("25_0oepa")]
 position = Vector2(-47, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes5" parent="MovingSpikes14" unique_id=1751945983 instance=ExtResource("25_0oepa")]
 position = Vector2(65, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes9" parent="MovingSpikes14" unique_id=1266378457 instance=ExtResource("25_0oepa")]
 position = Vector2(96, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes12" parent="MovingSpikes14" unique_id=1637406570 instance=ExtResource("25_0oepa")]
 position = Vector2(128, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes13" parent="MovingSpikes14" unique_id=722055971 instance=ExtResource("25_0oepa")]
 position = Vector2(144, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes11" parent="MovingSpikes14" unique_id=1412039448 instance=ExtResource("25_0oepa")]
 position = Vector2(112, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes10" parent="MovingSpikes14" unique_id=1905223403 instance=ExtResource("25_0oepa")]
 position = Vector2(80, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes6" parent="MovingSpikes14" unique_id=316090873 instance=ExtResource("25_0oepa")]
 position = Vector2(49, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes7" parent="MovingSpikes14" unique_id=1376271068 instance=ExtResource("25_0oepa")]
 position = Vector2(33, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="MovingSpikes8" parent="MovingSpikes14" unique_id=109862027 instance=ExtResource("25_0oepa")]
 position = Vector2(16, 0)
 active_duration = 2.0
-inactive_duration = 1.0
+inactive_duration = 2.5
 
 [node name="PickupArea" parent="." unique_id=397673611 instance=ExtResource("23_mov2h")]
 position = Vector2(-2286, -174)

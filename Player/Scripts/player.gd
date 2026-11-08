@@ -175,3 +175,18 @@ func consume_mana(amount: int) -> bool:
 		ManaChanged.emit()
 		return true
 	return false
+	
+func take_poison_damage() -> void:
+	var is_contamination_max = DungeonManager.contamination_level >= DungeonManager.max_contamination
+	
+	if is_contamination_max and hp <= 1:
+		hp = 1
+		teleport_to_cave_entrance()
+	else:
+		hp = clamp(hp - 1, 0, max_hp)
+		PlayerManager.hp = hp
+		HealthChanged.emit()
+		PlayerManager.player_health_changed.emit()
+
+		if hp <= 0:
+			state_machine.ChangeState(state_machine.get_node("Death"))
