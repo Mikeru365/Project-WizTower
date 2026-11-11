@@ -11,6 +11,8 @@ class_name ItemRequirementDoor extends StaticBody2D
 @export_category("Detection")
 @export var detection_range: float = 50.0
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 var is_opened: bool = false
 var player_in_range: bool = false
 var instantiated_ui: Node = null
@@ -67,9 +69,9 @@ func try_open_door() -> void:
 		is_opened = true
 		
 		inventory.remove_item(required_item, required_count)
-		
+		animation_player.play("open")
+		animation_player.animation_finished
 		$CollisionShape2D.set_deferred("disabled", true)
 		hide_door_ui()
-		queue_free()
 	else:
 		update_ui_values()

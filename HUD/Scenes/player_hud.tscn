@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://4lml4yieschg" path="res://HUD/Scripts/player_hud.gd" id="1_58jpf"]
 [ext_resource type="Texture2D" uid="uid://cokhu1ujekm7m" path="res://HUD/Sprites/Progress_Bar_Over.png" id="2_xx6jp"]
-[ext_resource type="Texture2D" uid="uid://4egbam28183g" path="res://HUD/Sprites/Progress_Bar.png" id="3_wsmxh"]
+[ext_resource type="Texture2D" uid="uid://datgwg4rusuph" path="res://HUD/Sprites/Progress_Bar.png" id="3_wsmxh"]
+[ext_resource type="Texture2D" uid="uid://4egbam28183g" path="res://HUD/Sprites/Progress_Bar_Mana.png" id="4_ntc8y"]
 [ext_resource type="Texture2D" uid="uid://df6lsj27kmurj" path="res://HUD/Sprites/SpellContainer.png" id="4_wsmxh"]
 
 [node name="PlayerHUD" type="CanvasLayer" unique_id=865397483]
@@ -29,13 +30,13 @@ texture_progress = ExtResource("3_wsmxh")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -233.0
-offset_top = 30.0
-offset_right = -169.0
-offset_bottom = 38.0
+offset_left = -239.0
+offset_top = 26.0
+offset_right = -175.0
+offset_bottom = 34.0
 grow_horizontal = 2
 texture_over = ExtResource("2_xx6jp")
-texture_progress = ExtResource("3_wsmxh")
+texture_progress = ExtResource("4_ntc8y")
 
 [node name="SpellContainer" type="VBoxContainer" parent="." unique_id=1770239608]
 anchors_preset = 3

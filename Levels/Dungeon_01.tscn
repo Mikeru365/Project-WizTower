@@ -130,7 +130,7 @@ position = Vector2(-2401, -30)
 position = Vector2(-2273, -57)
 
 [node name="ItemRequirementDoorDungeon1-01" parent="." unique_id=440031228 instance=ExtResource("9_3noik")]
-position = Vector2(-2096, -57)
+position = Vector2(-2096, -55)
 required_item = ExtResource("12_mov2h")
 required_count = 20
 
