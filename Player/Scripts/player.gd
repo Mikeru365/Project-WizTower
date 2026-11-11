@@ -12,6 +12,7 @@ var hp : int = 6
 var max_hp : int = 6
 var max_mana: int = 10
 var mana: int = 10
+var can_move: bool = true
 
 var direction : Vector2 = Vector2.ZERO
 var cardinal_direction : Vector2 = Vector2.DOWN
@@ -40,6 +41,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	#direction.x = Input.get_action_strength("right") - Input.get_action_strength("left")
 	#direction.y = Input.get_action_strength("down") - Input.get_action_strength("up")
+	if not can_move:
+		direction = Vector2.ZERO
+		return
 	direction = Vector2(
 		Input.get_axis("left","right"),
 		Input.get_axis("up","down")	

@@ -48,19 +48,17 @@ func _unhandled_input(event: InputEvent) -> void:
 func show_bin_ui() -> void:
 	if not trash_ui_scene:
 		return
-	instantiated_ui = trash_ui_scene.instantiate()
-	
-	if instantiated_ui.has_method("setup_bin"):
-		instantiated_ui.setup_bin(self)
 		
+	instantiated_ui = trash_ui_scene.instantiate()
+	instantiated_ui.setup_bin(self)
 	ui_spawn_position.add_child(instantiated_ui)
+	PlayerManager.player.can_move = false
 
 func hide_bin_ui() -> void:
-	if instantiated_ui:
-		instantiated_ui.queue_free()
-		instantiated_ui = null
+	instantiated_ui.queue_free()
+	instantiated_ui = null
+	PlayerManager.player.can_move = true
 
-# Główne wrzucanie: Przyjmuje DOWOLNY przedmiot, pod warunkiem, że ma is_craftable == true
 func deposit_item(item: Item, amount: int) -> void:
 	if not item or not item.is_craftable:
 		print("Ten przedmiot nie jest craftowalny i nie można go wrzucić do kosza!")
@@ -70,18 +68,15 @@ func deposit_item(item: Item, amount: int) -> void:
 	if not inventory.has_count(item, amount):
 		return
 		
-	# Zabieramy z ekwipunku gracza
 	inventory.remove_item(item, amount)
 	current_deposited_total += amount
 	
 	print("Wrzucono do kosza: ", item.item_name, " (", amount, " szt.). Łącznie w puli: ", current_deposited_total, "/", target_total_count)
 	
-	# Sprawdzamy czy pula kosza się zapełniła
 	if current_deposited_total >= target_total_count:
 		spawn_reward()
-		current_deposited_total = 0  # Resetujemy pulę (lub możesz oznaczyć kosz jako zakończony)
+		current_deposited_total = 0 
 		
-	# Odświeżamy UI kosza
 	if instantiated_ui and instantiated_ui.has_method("refresh_ui"):
 		instantiated_ui.refresh_ui()
 

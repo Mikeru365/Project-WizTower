@@ -19,8 +19,8 @@ offset_bottom = 40.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ColorRect" unique_id=57175633]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 221.0
+offset_bottom = 142.0
 
 [node name="Inventory_UI" parent="ColorRect/HBoxContainer" unique_id=1649050622 instance=ExtResource("2_u0cpi")]
 layout_mode = 2
@@ -28,6 +28,7 @@ is_embedded = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/HBoxContainer" unique_id=1412497230]
 layout_mode = 2
+size_flags_horizontal = 10
 
 [node name="Label" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1525652570]
 layout_mode = 2
