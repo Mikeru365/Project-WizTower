@@ -10,4 +10,5 @@ description = "Craftable Item "
 texture = ExtResource("2_2klju")
 max_stack_size = 99
 is_stackable = true
+is_craftable = true
 metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ctqctsjjgioib"]
+
+[ext_resource type="Script" uid="uid://cad0soc8tyj60" path="res://Props/TrashPin/trash_bin.gd" id="1_exddn"]
+[ext_resource type="Resource" uid="uid://dgkrty64himn7" path="res://Items/Consumable_Items/half_heart.tres" id="2_4gu8o"]
+[ext_resource type="Texture2D" uid="uid://ceffqnpwjhemj" path="res://Props/TrashPin/trashbin.png" id="2_olf0t"]
+[ext_resource type="PackedScene" uid="uid://b5ek0er2s0yrq" path="res://UI/Scenes/TrashBinUI/TrashBinUI.tscn" id="3_4gu8o"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4gu8o"]
+radius = 5.5
+height = 16.0
+
+[node name="TrashBin" type="StaticBody2D" unique_id=1894283377 node_paths=PackedStringArray("ui_spawn_position")]
+collision_layer = 16
+script = ExtResource("1_exddn")
+reward_item = ExtResource("2_4gu8o")
+trash_ui_scene = ExtResource("3_4gu8o")
+ui_spawn_position = NodePath("Marker2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2084918261]
+position = Vector2(0, -0.5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4gu8o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1099818523]
+texture = ExtResource("2_olf0t")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1533771747]
+z_index = 2
+position = Vector2(-101, -77)

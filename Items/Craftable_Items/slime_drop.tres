@@ -9,4 +9,5 @@ item_name = "Slime drop"
 texture = ExtResource("2_x5xfl")
 max_stack_size = 20
 is_stackable = true
+is_craftable = true
 metadata/_custom_type_script = "uid://cpmjyh4kkkkmm"

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b5ek0er2s0yrq"]
+
+[ext_resource type="Script" uid="uid://cybkquydixig0" path="res://UI/Scenes/TrashBinUI/trash_bin_ui.gd" id="1_2d843"]
+[ext_resource type="PackedScene" uid="uid://cgeohbs5lr4dy" path="res://UI/Scenes/inventory_ui.tscn" id="2_u0cpi"]
+
+[node name="TrashBinUi" type="Control" unique_id=1079581110]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2d843")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=168036496]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect" unique_id=57175633]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Inventory_UI" parent="ColorRect/HBoxContainer" unique_id=1649050622 instance=ExtResource("2_u0cpi")]
+layout_mode = 2
+is_embedded = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/HBoxContainer" unique_id=1412497230]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1525652570]
+layout_mode = 2
+text = "Bin"
+
+[node name="ProgressLabel" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=343534929]
+layout_mode = 2
+
+[node name="TrashProgressBar" type="ProgressBar" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=265166101]
+layout_mode = 2
+
+[node name="SelectedInfoLabel" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1039441314]
+layout_mode = 2
+
+[node name="AmountSlider" type="HSlider" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=2082339900]
+layout_mode = 2
+
+[node name="AmountLabel" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1297965254]
+layout_mode = 2
+
+[node name="DepositButton" type="Button" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1129071866]
+layout_mode = 2
+text = "Deposit"
