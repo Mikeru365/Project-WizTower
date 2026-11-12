@@ -11,54 +11,84 @@ extends Control
 
 var trash_bin_reference: TrashBin = null
 var selected_item: Item = null
+var selected_slot_index: int = -1
 var selected_amount: int = 1
 var max_available_amount: int = 1
+var progress_format: String = "%d / %d"
 
-func setup_bin(bin: TrashBin) -> void:
-	trash_bin_reference = bin
-	refresh_ui()
 
-	if PlayerManager.player:
-		PlayerManager.player.can_move = false
-	
-	call_deferred("_grab_initial_focus")
+func _init() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
-func _grab_initial_focus() -> void:
-	if deposit_button:
-		deposit_button.grab_focus()
 
 func _ready() -> void:
+	if progress_label and "%d" in progress_label.text:
+		progress_format = progress_label.text
+
 	if deposit_button:
 		deposit_button.pressed.connect(_on_deposit_pressed)
 		deposit_button.disabled = true
-		deposit_button.text = "Wrzuć do kosza"
-	
+		deposit_button.text = "Deposit"
+
 	if amount_slider:
 		amount_slider.value_changed.connect(_on_amount_slider_changed)
-		amount_slider.editable = false
+		amount_slider.step = 1
+		amount_slider.min_value = 1
+		amount_slider.max_value = 1
 		amount_slider.value = 1
-		# Konfiguracja kierunków fokusu suwaka, aby lewo/prawo na padzie zmieniało jego wartość
+		amount_slider.editable = false
+		amount_slider.focus_mode = Control.FOCUS_ALL
 		amount_slider.focus_neighbor_left = amount_slider.get_path()
 		amount_slider.focus_neighbor_right = amount_slider.get_path()
-		
+
 	if selected_info_label:
-		selected_info_label.text = "Wybierz przedmiot z ekwipunku"
-	
+		selected_info_label.text = "Choose an item from your inventory"
+
 	connect_inventory_slots()
+	refresh_ui()
+	call_deferred("_grab_initial_focus")
+
+
+func setup_bin(bin: TrashBin) -> void:
+	trash_bin_reference = bin
+
+	if PlayerManager.player:
+		PlayerManager.player.can_move = false
+
+	if is_node_ready():
+		refresh_ui()
+		call_deferred("_grab_initial_focus")
+
+
+func _get_slots_grid() -> Node:
+	if not player_inventory_ui:
+		return null
+	return player_inventory_ui.get_node_or_null("NinePatchRect/GridContainer")
+
+
+func _grab_initial_focus() -> void:
+	var grid = _get_slots_grid()
+	if grid and grid.get_child_count() > 0:
+		var first_slot = grid.get_child(0)
+		if first_slot is Control:
+			first_slot.grab_focus()
+			return
+	if deposit_button:
+		deposit_button.grab_focus()
+
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Zamknięcie menu za pomocą przycisku "close" (lub ui_cancel)
 	if event.is_action_pressed("close") or event.is_action_pressed("ui_cancel"):
 		if trash_bin_reference and trash_bin_reference.has_method("hide_bin_ui"):
 			trash_bin_reference.hide_bin_ui()
 		else:
+			get_tree().paused = false
 			if PlayerManager.player:
 				PlayerManager.player.can_move = true
 			queue_free()
 		get_viewport().set_input_as_handled()
 		return
 
-	# Obsługa zmiany suwaka za pomocą lewo/prawo na padzie/klawiaturze, gdy suwak ma focus
 	if amount_slider and amount_slider.has_focus() and amount_slider.editable:
 		if event.is_action_pressed("ui_left"):
 			amount_slider.value = max(amount_slider.min_value, amount_slider.value - 1)
@@ -67,76 +97,92 @@ func _unhandled_input(event: InputEvent) -> void:
 			amount_slider.value = min(amount_slider.max_value, amount_slider.value + 1)
 			get_viewport().set_input_as_handled()
 
+
 func refresh_ui() -> void:
 	if not trash_bin_reference:
 		return
-		
+
 	if progress_label:
-		var format_string = progress_label.text
-		if format_string == "" or not "%d" in format_string:
-			format_string = "%d / %d"
-		progress_label.text = format_string % [trash_bin_reference.current_deposited_total, trash_bin_reference.target_total_count]
-		
+		progress_label.text = progress_format % [
+			trash_bin_reference.current_deposited_total,
+			trash_bin_reference.target_total_count
+		]
+
 	if progress_bar:
 		progress_bar.max_value = trash_bin_reference.target_total_count
 		progress_bar.value = trash_bin_reference.current_deposited_total
 
+
 func connect_inventory_slots() -> void:
-	if not player_inventory_ui:
-		return
-		
-	var grid = player_inventory_ui.get_node_or_null("NinePatchRect/GridContainer")
+	var grid = _get_slots_grid()
 	if not grid:
 		return
-		
+
 	var slots = grid.get_children()
 	for i in range(slots.size()):
 		var slot_node = slots[i]
-		if slot_node is Control and not slot_node.is_connected("gui_input", _on_slot_gui_input):
-			slot_node.gui_input.connect(_on_slot_gui_input.bind(i))
+		if slot_node is Control:
+			slot_node.focus_mode = Control.FOCUS_ALL
+			if not slot_node.gui_input.is_connected(_on_slot_gui_input):
+				slot_node.gui_input.connect(_on_slot_gui_input.bind(i))
 
 	setup_inventory_focus()
-	
+
+
 func _on_slot_gui_input(event: InputEvent, slot_index: int) -> void:
-	if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or \
-	   (event is InputEventAction and event.pressed and (event.action_pressed("accept"))):
-		
-		if not PlayerManager.player or not PlayerManager.player.inv:
-			return
-			
-		var player_inv = PlayerManager.player.inv
-		if slot_index < player_inv.items.size():
-			var item_stack = player_inv.items[slot_index]
-			
-			if item_stack and item_stack.item != null:
-				if item_stack.item.is_craftable:
-					selected_item = item_stack.item
-					max_available_amount = item_stack.count
-					selected_amount = 1 
-					
-					if amount_slider:
-						amount_slider.min_value = 1
-						amount_slider.max_value = max_available_amount
-						amount_slider.value = 1
-						amount_slider.editable = true
-						amount_slider.visible = true
-						amount_slider.grab_focus()
-						
-					update_selection_text()
-					if deposit_button:
-						deposit_button.disabled = false
-				else:
-					if selected_info_label:
-						selected_info_label.text = "This item is not craftable"
-					disable_selection()
-			else:
-				if selected_info_label:
-					selected_info_label.text = "Empty slot."
-				disable_selection()
+	var is_mouse_click: bool = event is InputEventMouseButton \
+		and event.pressed \
+		and event.button_index == MOUSE_BUTTON_LEFT
+
+	var is_accept: bool = event.is_action_pressed("ui_accept") \
+		or event.is_action_pressed("accept")
+
+	if not (is_mouse_click or is_accept):
+		return
+
+	get_viewport().set_input_as_handled()
+
+	if not PlayerManager.player or not PlayerManager.player.inv:
+		return
+
+	var player_inv = PlayerManager.player.inv
+	if slot_index >= player_inv.items.size():
+		return
+
+	var item_stack = player_inv.items[slot_index]
+
+	if item_stack and item_stack.item != null:
+		if item_stack.item.is_craftable:
+			selected_item = item_stack.item
+			selected_slot_index = slot_index
+			max_available_amount = item_stack.count
+			selected_amount = 1
+
+			if amount_slider:
+				amount_slider.min_value = 1
+				amount_slider.max_value = max_available_amount
+				amount_slider.value = 1
+				amount_slider.editable = true
+				amount_slider.visible = true
+				amount_slider.grab_focus()
+
+			update_selection_text()
+			if deposit_button:
+				deposit_button.disabled = false
+		else:
+			if selected_info_label:
+				selected_info_label.text = "This item is not craftable"
+			disable_selection()
+	else:
+		if selected_info_label:
+			selected_info_label.text = "Empty slot."
+		disable_selection()
+
 
 func _on_amount_slider_changed(value: float) -> void:
 	selected_amount = int(value)
 	update_selection_text()
+
 
 func update_selection_text() -> void:
 	if selected_item:
@@ -145,8 +191,10 @@ func update_selection_text() -> void:
 		if amount_label:
 			amount_label.text = "Amount to deposit: %d / %d" % [selected_amount, max_available_amount]
 
+
 func disable_selection() -> void:
 	selected_item = null
+	selected_slot_index = -1
 	selected_amount = 1
 	if deposit_button:
 		deposit_button.disabled = true
@@ -156,48 +204,55 @@ func disable_selection() -> void:
 	if amount_label:
 		amount_label.text = ""
 
+
 func _on_deposit_pressed() -> void:
 	if selected_item and trash_bin_reference:
+		var slot_to_refocus := selected_slot_index
+
 		trash_bin_reference.deposit_item(selected_item, selected_amount)
 		disable_selection()
 		if selected_info_label:
 			selected_info_label.text = "Select an item from the inventory"
 		refresh_ui()
-		
+
+		var grid = _get_slots_grid()
+		if grid and slot_to_refocus >= 0 and slot_to_refocus < grid.get_child_count():
+			var slot = grid.get_child(slot_to_refocus)
+			if slot is Control:
+				slot.grab_focus()
+
+
 func setup_inventory_focus() -> void:
-	if not player_inventory_ui:
-		return
-		
-	var grid = player_inventory_ui.get_node_or_null("NinePatchRect/GridContainer")
+	var grid = _get_slots_grid()
 	if not grid:
 		return
-		
+
 	var slots = grid.get_children()
-	var columns = grid.columns
-	var total_slots = slots.size()
-	
+	var columns: int = grid.columns
+	var total_slots: int = slots.size()
+
 	for i in range(total_slots):
 		var current_slot = slots[i] as Control
 		if not current_slot:
 			continue
-			
+
 		current_slot.focus_mode = Control.FOCUS_ALL
-		
+
 		if i % columns > 0:
 			current_slot.focus_neighbor_left = slots[i - 1].get_path()
 		else:
 			current_slot.focus_neighbor_left = current_slot.get_path()
-			
+
 		if (i + 1) % columns > 0 and i + 1 < total_slots:
 			current_slot.focus_neighbor_right = slots[i + 1].get_path()
 		else:
 			current_slot.focus_neighbor_right = current_slot.get_path()
-			
+
 		if i - columns >= 0:
 			current_slot.focus_neighbor_top = slots[i - columns].get_path()
 		else:
 			current_slot.focus_neighbor_top = current_slot.get_path()
-			
+
 		if i + columns < total_slots:
 			current_slot.focus_neighbor_bottom = slots[i + columns].get_path()
 		else:
@@ -205,8 +260,15 @@ func setup_inventory_focus() -> void:
 				current_slot.focus_neighbor_bottom = amount_slider.get_path()
 			elif deposit_button:
 				current_slot.focus_neighbor_bottom = deposit_button.get_path()
-				
+
+	if amount_slider and total_slots > 0:
+		amount_slider.focus_neighbor_top = slots[max(0, total_slots - columns)].get_path()
+		if deposit_button:
+			amount_slider.focus_neighbor_bottom = deposit_button.get_path()
+
 	if deposit_button:
 		deposit_button.focus_mode = Control.FOCUS_ALL
-		if total_slots > 0:
+		if amount_slider and amount_slider.visible:
+			deposit_button.focus_neighbor_top = amount_slider.get_path()
+		elif total_slots > 0:
 			deposit_button.focus_neighbor_top = slots[0].get_path()

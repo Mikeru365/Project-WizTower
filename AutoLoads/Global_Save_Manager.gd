@@ -39,7 +39,8 @@ var save_data: Dictionary = {
 	"tables": {},
 	"doors": {},
 	"chests": {},
-	"levers": {}
+	"levers": {},
+	"trash_bins": {}
 }
 
 ## Gathers current player and scene data, serializes the dictionary to JSON, and writes it to the save file.
@@ -52,6 +53,7 @@ func save(is_manual: bool = false) -> void:
 	update_doors_data()
 	update_chests_data()
 	update_levers_data()
+	update_trash_bins_data()
 	
 	var target_path = PLAYER_SAVE_FILE if is_manual else AUTO_SAVE_FILE
 	var file := FileAccess.open(target_path, FileAccess.WRITE)
@@ -267,6 +269,18 @@ func set_lever_state(lever_id: String, is_active: bool) -> void:
 func get_lever_state(lever_id: String) -> bool:
 	var levers_dict = save_data.get("levers", {})
 	return levers_dict.get(lever_id, false)
+
+
+func update_trash_bins_data() -> void:
+	var bins_dict = save_data.get("trash_bins", {})
+	var bins = get_tree().get_nodes_in_group("saved_trash_bins")
+
+	for bin in bins:
+		bins_dict[bin.name] = {
+			"current_deposited_total": bin.current_deposited_total
+		}
+
+	save_data["trash_bins"] = bins_dict
 	
 func reset_save_data() -> void:
 	save_data = {
