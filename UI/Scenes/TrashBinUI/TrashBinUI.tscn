@@ -2,53 +2,77 @@
 
 [ext_resource type="Script" uid="uid://cybkquydixig0" path="res://UI/Scenes/TrashBinUI/trash_bin_ui.gd" id="1_2d843"]
 [ext_resource type="PackedScene" uid="uid://cgeohbs5lr4dy" path="res://UI/Scenes/inventory_ui.tscn" id="2_u0cpi"]
+[ext_resource type="Theme" uid="uid://c4ml3cqa30r1o" path="res://Menus/BinMenu.tres" id="2_ym4xu"]
+[ext_resource type="Theme" uid="uid://wmwvkq8kfvv7" path="res://Menus/MainTheme.tres" id="3_pwkvw"]
 
 [node name="TrashBinUi" type="Control" unique_id=1079581110]
+custom_minimum_size = Vector2(261, 131)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 0.544
+anchor_bottom = 0.5
+offset_right = -0.120025635
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2d843")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=168036496]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2063180938]
+custom_minimum_size = Vector2(261, 135)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.031
+offset_bottom = -0.06100464
+size_flags_horizontal = 4
+theme = ExtResource("2_ym4xu")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect" unique_id=57175633]
-layout_mode = 0
-offset_right = 221.0
-offset_bottom = 142.0
+[node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=168036496]
+custom_minimum_size = Vector2(257, 129)
+layout_mode = 2
+color = Color(0.4509804, 0.4509804, 0.4509804, 0)
 
-[node name="Inventory_UI" parent="ColorRect/HBoxContainer" unique_id=1649050622 instance=ExtResource("2_u0cpi")]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/ColorRect" unique_id=57175633]
+layout_mode = 0
+offset_right = 252.0
+offset_bottom = 123.0
+
+[node name="Inventory_UI" parent="PanelContainer/ColorRect/HBoxContainer" unique_id=1649050622 instance=ExtResource("2_u0cpi")]
 layout_mode = 2
 is_embedded = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/HBoxContainer" unique_id=1412497230]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/ColorRect/HBoxContainer" unique_id=1412497230]
 layout_mode = 2
 size_flags_horizontal = 10
+theme = ExtResource("3_pwkvw")
 
-[node name="Label" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1525652570]
+[node name="Label" type="Label" parent="PanelContainer/ColorRect/HBoxContainer/VBoxContainer" unique_id=1525652570]
+custom_minimum_size = Vector2(130, 15)
 layout_mode = 2
 text = "Bin"
+horizontal_alignment = 1
 
-[node name="ProgressLabel" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=343534929]
+[node name="TrashProgressBar" type="ProgressBar" parent="PanelContainer/ColorRect/HBoxContainer/VBoxContainer" unique_id=265166101]
+custom_minimum_size = Vector2(130, 19)
+layout_mode = 2
+theme = ExtResource("2_ym4xu")
+
+[node name="SelectedInfoLabel" type="Label" parent="PanelContainer/ColorRect/HBoxContainer/VBoxContainer" unique_id=1039441314]
+custom_minimum_size = Vector2(130, 15)
 layout_mode = 2
 
-[node name="TrashProgressBar" type="ProgressBar" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=265166101]
+[node name="AmountSlider" type="HSlider" parent="PanelContainer/ColorRect/HBoxContainer/VBoxContainer" unique_id=2082339900]
+custom_minimum_size = Vector2(130, 16)
 layout_mode = 2
+theme = ExtResource("2_ym4xu")
 
-[node name="SelectedInfoLabel" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1039441314]
+[node name="AmountLabel" type="Label" parent="PanelContainer/ColorRect/HBoxContainer/VBoxContainer" unique_id=1297965254]
+custom_minimum_size = Vector2(130, 15)
 layout_mode = 2
+horizontal_alignment = 1
 
-[node name="AmountSlider" type="HSlider" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=2082339900]
+[node name="DepositButton" type="Button" parent="PanelContainer/ColorRect/HBoxContainer/VBoxContainer" unique_id=1129071866]
+custom_minimum_size = Vector2(130, 23)
 layout_mode = 2
-
-[node name="AmountLabel" type="Label" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1297965254]
-layout_mode = 2
-
-[node name="DepositButton" type="Button" parent="ColorRect/HBoxContainer/VBoxContainer" unique_id=1129071866]
-layout_mode = 2
+theme = ExtResource("2_ym4xu")
+theme_type_variation = &"GameMenuButton"
 text = "Deposit"

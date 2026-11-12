@@ -1,13 +1,12 @@
 extends Control
 
-@onready var progress_label: Label = $ColorRect/HBoxContainer/VBoxContainer/ProgressLabel
-@onready var progress_bar: ProgressBar = $ColorRect/HBoxContainer/VBoxContainer/TrashProgressBar
-@onready var selected_info_label: Label = $ColorRect/HBoxContainer/VBoxContainer/SelectedInfoLabel
-@onready var deposit_button: Button = $ColorRect/HBoxContainer/VBoxContainer/DepositButton
+@onready var progress_bar: ProgressBar =$PanelContainer/ColorRect/HBoxContainer/VBoxContainer/TrashProgressBar
+@onready var selected_info_label: Label = $PanelContainer/ColorRect/HBoxContainer/VBoxContainer/SelectedInfoLabel
+@onready var deposit_button: Button = $PanelContainer/ColorRect/HBoxContainer/VBoxContainer/DepositButton
 
-@onready var amount_slider: HSlider = $ColorRect/HBoxContainer/VBoxContainer/AmountSlider
-@onready var amount_label: Label = $ColorRect/HBoxContainer/VBoxContainer/AmountLabel
-@onready var player_inventory_ui = $ColorRect/HBoxContainer/Inventory_UI
+@onready var amount_slider: HSlider = $PanelContainer/ColorRect/HBoxContainer/VBoxContainer/AmountSlider
+@onready var amount_label: Label = $PanelContainer/ColorRect/HBoxContainer/VBoxContainer/AmountLabel
+@onready var player_inventory_ui =$PanelContainer/ColorRect/HBoxContainer/Inventory_UI
 
 var trash_bin_reference: TrashBin = null
 var selected_item: Item = null
@@ -22,9 +21,6 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	if progress_label and "%d" in progress_label.text:
-		progress_format = progress_label.text
-
 	if deposit_button:
 		deposit_button.pressed.connect(_on_deposit_pressed)
 		deposit_button.disabled = true
@@ -101,12 +97,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func refresh_ui() -> void:
 	if not trash_bin_reference:
 		return
-
-	if progress_label:
-		progress_label.text = progress_format % [
-			trash_bin_reference.current_deposited_total,
-			trash_bin_reference.target_total_count
-		]
 
 	if progress_bar:
 		progress_bar.max_value = trash_bin_reference.target_total_count

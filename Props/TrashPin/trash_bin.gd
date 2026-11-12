@@ -1,7 +1,7 @@
 class_name TrashBin extends StaticBody2D
 
 @export_category("Bin Settings")
-@export var target_total_count: int = 200
+@export var target_total_count: int = 500
 @export var reward_item: Item
 @export var reward_count: int = 1
 
