@@ -20,8 +20,8 @@ func Enter() -> void:
 	player.animation_player.animation_finished.connect( _animation_finished )
 	
 	direction = player.global_position.direction_to( hurt_box.global_position )
-	player.velocity = direction * -knocback_speed
-	player.SetDirection()
+	var force : float = hurt_box.knockback_force if hurt_box.knockback_force > 0.0 else knocback_speed
+	player.velocity = direction * -force
 	
 	player.make_invulnerable( invulnerable_duration )
 	
