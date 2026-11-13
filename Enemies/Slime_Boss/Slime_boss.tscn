@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://b8woxmqlkiy87"]
+
+[ext_resource type="PackedScene" uid="uid://p17m6d4x61d5" path="res://GeneralNodes/HitBox/hit_box.tscn" id="1_mqv1h"]
+[ext_resource type="PackedScene" uid="uid://cpuc0lk3uxttd" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_kocfg"]
+[ext_resource type="Texture2D" uid="uid://xic3cf3r7gr4" path="res://Enemies/Slime_Boss/Slime King Idle & Hit 3.png" id="3_18dkl"]
+[ext_resource type="Script" uid="uid://cfgirthnrjkiq" path="res://Enemies/Scripts/enemy_state_machine.gd" id="3_kocfg"]
+[ext_resource type="Script" uid="uid://b8615qpnwxxmr" path="res://Enemies/Scripts/enemy_state_idle.gd" id="4_fwsfo"]
+[ext_resource type="Script" uid="uid://bkuxuub3gnymc" path="res://Enemies/Scripts/enemy_state_retreat.gd" id="5_6uakw"]
+[ext_resource type="Script" uid="uid://c166034hvu1na" path="res://Enemies/Scripts/enemy_state_stun.gd" id="5_hhb7e"]
+[ext_resource type="Script" uid="uid://28vorghskggp" path="res://Enemies/Scripts/enemy_state_wander.gd" id="5_o2n3m"]
+[ext_resource type="Script" uid="uid://v8a0eq4efu3b" path="res://Enemies/Scripts/enemy_state_destroy.gd" id="7_18dkl"]
+[ext_resource type="Script" uid="uid://dpoyo63e5a6jq" path="res://Enemies/Scripts/enemy_state_chase.gd" id="8_b43yo"]
+[ext_resource type="Script" uid="uid://pktfr57pf3kk" path="res://Enemies/enemy_state_attack.gd" id="9_tuhl3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mqv1h"]
+radius = 19.0
+height = 38.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fwsfo"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kocfg"]
+
+[sub_resource type="Animation" id="Animation_18dkl"]
+resource_name = "walk"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b43yo"]
+_data = {
+&"walk": SubResource("Animation_18dkl")
+}
+
+[node name="SlimeBoss" type="CharacterBody2D" unique_id=110589352]
+collision_layer = 256
+collision_mask = 16
+
+[node name="HitBox" parent="." unique_id=649667466 instance=ExtResource("1_mqv1h")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1886725771]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_mqv1h")
+
+[node name="HurtBox" parent="." unique_id=354014473 instance=ExtResource("2_kocfg")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1741917318]
+shape = SubResource("CapsuleShape2D_fwsfo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=681127141]
+texture = ExtResource("3_18dkl")
+hframes = 8
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1074632159]
+shape = SubResource("CapsuleShape2D_kocfg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1350039813]
+libraries/ = SubResource("AnimationLibrary_b43yo")
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=1486646360]
+script = ExtResource("3_kocfg")
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=538281976]
+script = ExtResource("4_fwsfo")
+
+[node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=1661875566]
+script = ExtResource("5_o2n3m")
+
+[node name="Stun" type="Node" parent="EnemyStateMachine" unique_id=2102002995]
+script = ExtResource("5_hhb7e")
+
+[node name="Destroy" type="Node" parent="EnemyStateMachine" unique_id=1028730461]
+script = ExtResource("7_18dkl")
+
+[node name="Chase" type="Node" parent="EnemyStateMachine" unique_id=1242771275]
+script = ExtResource("8_b43yo")
+
+[node name="Attack" type="Node" parent="EnemyStateMachine" unique_id=1299344884]
+script = ExtResource("9_tuhl3")
+
+[node name="Retreat" type="Node" parent="EnemyStateMachine" unique_id=1023618128]
+script = ExtResource("5_6uakw")
