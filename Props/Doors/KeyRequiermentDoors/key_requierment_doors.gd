@@ -13,6 +13,8 @@ class_name KeyRequiermentDoors extends StaticBody2D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+const OPEN_SFX = preload("res://SFX/Props/05_door_open_2.mp3")
+
 var is_opened: bool = false
 var player_in_range: bool = false
 var instantiated_ui: Node = null
@@ -94,6 +96,7 @@ func try_interact_with_door() -> void:
 
 func open_door() -> void:
 	is_opened = true
+	AudioManager.play_sfx(OPEN_SFX)
 	$CollisionShape2D.set_deferred("disabled", true)
 	hide_door_ui()
 	play_open_animation()

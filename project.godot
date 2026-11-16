@@ -49,6 +49,7 @@ folder_colors={
 "res://Music/": "blue",
 "res://Player/": "red",
 "res://Props/": "yellow",
+"res://SFX/": "pink",
 "res://Tile Maps/": "yellow",
 "res://UI/": "green"
 }

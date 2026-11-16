@@ -5,7 +5,7 @@ signal EnemyDamaged( hurt_box : HurtBox )
 signal EnemyDestroyed( hurt_box : HurtBox )
 
 const DIR_4 = [ Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP ]
-
+const DAMAGED_SFX = preload("res://SFX/Enemies/fish 9.wav")
 @export_category("Drop")
 @export var drops: Array[EnemyDropData] = []
 @export var item_pickup_scene: PackedScene = preload("res://GeneralNodes/PickupArea/PickupArea.tscn")
@@ -73,6 +73,7 @@ func _take_damage( hurt_box : HurtBox ) -> void:
 		return
 	hp -= hurt_box.damage
 	if hp > 0:
+		AudioManager.play_sfx(DAMAGED_SFX)
 		EnemyDamaged.emit( hurt_box )
 	else:
 		EnemyDestroyed.emit( hurt_box )

@@ -12,6 +12,8 @@ class_name Lever extends StaticBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer 
 @onready var color_indicator: Sprite2D = $ColorIndicator
 
+const OPEN_SFX = preload("res://SFX/Props/03_crate_open_1.wav")
+
 var is_active: bool = false
 var player_in_range: bool = false
 
@@ -41,8 +43,10 @@ func toggle_lever() -> void:
 	is_active = !is_active
 	
 	if is_active:
+		AudioManager.play_sfx(OPEN_SFX)
 		animation_player.play("on")
 	else:
+		AudioManager.play_sfx(OPEN_SFX)
 		animation_player.play("off")
 		
 	SaveManager.set_lever_state(lever_id, is_active)

@@ -8,6 +8,8 @@ class_name Chest extends StaticBody2D
 @export_category("Detection")
 @export var detection_range: float = 15.0
 
+const OPEN_SFX = preload("res://SFX/Props/01_chest_open_3.wav")
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var is_opened: bool = false
@@ -42,6 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open_chest() -> void:
 	is_opened = true
+	AudioManager.play_sfx(OPEN_SFX)
 	animation_player.play("open")
 	spawn_loot()
 

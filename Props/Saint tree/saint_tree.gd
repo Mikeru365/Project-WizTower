@@ -4,6 +4,8 @@ class_name Saint_Tree extends Node2D
 @export var min_drop_count: int = 10
 @export var max_drop_count: int = 20
 
+const BREAK_SFX = preload("res://SFX/Props/wood break 1.wav")
+
 @export var item_pickup_scene: PackedScene = preload("res://GeneralNodes/PickupArea/PickupArea.tscn")
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -11,6 +13,7 @@ func _ready() -> void:
 	$HitBox.Damaged.connect(TakeDamage)
 
 func TakeDamage(_hurtbox: HurtBox) -> void:
+	AudioManager.play_sfx(BREAK_SFX)
 	$HitBox.set_deferred("monitoring", false)
 	call_deferred("_execute_damage_sequence")
 

@@ -177,7 +177,7 @@ required_lever_ids = Array[String](["LPurple_lever_Dun1_1"])
 connection_color = Color(0.7294118, 0.28235295, 0.7254902, 1)
 
 [node name="KeyRequiermentDoorsDungeon1-01" parent="." unique_id=1420759539 instance=ExtResource("12_qs1g0")]
-position = Vector2(-1365, 20)
+position = Vector2(-1344, 8)
 required_item = ExtResource("16_0oepa")
 required_count = 3
 

@@ -4,8 +4,11 @@ class_name State_Stun extends State
 @export var decelerate_speed : float = 10.0
 @export var invulnerable_duration : float = 1.0
 
+const PDAMAGED_SFX = preload("res://SFX/Player/fish 14.wav")
+
 var hurt_box : HurtBox
 var direction : Vector2
+
 
 @onready var idle: State = $"../Idle"
 
@@ -16,6 +19,7 @@ func init() -> void:
 
 ## What happens when player enters this state
 func Enter() -> void:
+	AudioManager.play_sfx(PDAMAGED_SFX)
 	player.UpdateAnimation("stun")
 	player.animation_player.animation_finished.connect( _animation_finished )
 	
